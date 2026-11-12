@@ -1,0 +1,63 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  f74f96bf-567f-4afb-94d2-41c8c4b42fba:
+    cardThumbAlignment: end
+    cardThumbStyle: normal
+    tabs:
+      - elementCondition: null
+        elements:
+          - dateAdded: '2026-11-12T15:23:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-189b-7088-b26d-1c7bab9894df # Quote
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: ccd8de55-d31c-4b09-95ed-a10c352b9dcf
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-12T15:23:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-189d-70e4-ac99-356e7b89ebed # Attribution
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: fc8065ed-8371-45f0-9bd1-7bb8cd5d7340
+            userCondition: null
+            warning: null
+            width: 100
+        icon: null
+        name: Content
+        type: content
+        uid: 4d925094-54f4-4417-baf7-3113c226dd69
+        userCondition: null
+handle: quoteBlock
+hasTitleField: false
+icon: quote-left
+name: Quote
+showExpiryDateField: true
+showPostDateField: true
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: '{dateCreated|date("Y-m-d H:i")}'
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

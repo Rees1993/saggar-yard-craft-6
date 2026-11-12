@@ -1,0 +1,17 @@
+handle: summary
+instructions: null
+name: Summary
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: 300
+  code: false
+  initialRows: 3
+  multiline: true
+  placeholder: null
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\PlainText
+warning: null

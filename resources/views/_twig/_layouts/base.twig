@@ -1,0 +1,19 @@
+{#- Twig renderer base layout. Markup must match Blade/Inertia/Headless layouts (parity contract).
+    head()/beginBody()/endBody() are Craft's page-lifecycle hooks (registered assets, Live Preview);
+    Craft can add them implicitly, but explicit calls mirror the Blade layout and don't rely on compile-time injection. -#}
+<!DOCTYPE html>
+<html lang="{{ currentSite.language ?? 'en' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ showcase.name }}{% endblock %} · Twig</title>
+    {{ vite(['resources/css/app.css']) }}
+    {{ head() }}
+</head>
+<body>
+    {{ beginBody() }}
+    {% include '_twig/_partials/switcher' %}
+    {% block content %}{% endblock %}
+    {{ endBody() }}
+</body>
+</html>

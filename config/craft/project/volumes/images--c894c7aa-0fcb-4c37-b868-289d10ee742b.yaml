@@ -1,0 +1,68 @@
+altTranslationKeyFormat: null
+altTranslationMethod: none
+fieldLayouts:
+  daecb701-0f26-4189-93c5-9853913d7874:
+    cardThumbAlignment: end
+    cardThumbStyle: auto
+    tabs:
+      - elementCondition: null
+        elements:
+          - autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\Assets\AssetTitleField
+            uid: c1f92a33-259f-435b-a688-ba79e4e2cd8c
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-12T15:25:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05c-b8d0-717f-8189-0d75a434eefa # Credit
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: e0656a4e-39da-4eef-8bb4-9b2bc9330e89
+            userCondition: null
+            warning: null
+            width: 100
+        icon: null
+        name: Content
+        type: content
+        uid: 50a292e0-3717-4ced-b5b7-6e74195035ff
+        userCondition: null
+fs: public
+handle: images
+hasUrls: true
+name: Images
+propagationMethod: custom
+sortOrder: 1
+subpath: images
+titleTranslationKeyFormat: null
+titleTranslationMethod: site

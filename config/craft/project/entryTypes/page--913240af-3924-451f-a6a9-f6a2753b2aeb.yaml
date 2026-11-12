@@ -1,0 +1,108 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  030402a3-5d7f-407d-8f8f-3b3c0d2ca8ab:
+    cardThumbAlignment: end
+    cardThumbStyle: normal
+    tabs:
+      - elementCondition: null
+        elements:
+          - autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\Entries\EntryTitleField
+            uid: e20e60d9-6da2-40d2-98be-f593abbe55e1
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-12T15:23:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-187c-719e-b2d8-42c666656627 # Summary
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: a6a38e78-3fca-486d-8943-c30ae49ff88c
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-12T15:23:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-18b3-727f-9756-a3db4c260503 # Image
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: 61457098-d679-4a5f-b05f-c0bf93cafec0
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-12T15:23:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-191d-70b7-83b1-64e167266558 # Page builder
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: e1aad7ec-4dbc-48c3-9aae-8262201256ea
+            userCondition: null
+            warning: null
+            width: 100
+        icon: null
+        name: Content
+        type: content
+        uid: b1f95c25-0731-42ff-9ed3-f7c27f8bbf40
+        userCondition: null
+handle: page
+hasTitleField: true
+icon: file-lines
+name: Page
+showExpiryDateField: true
+showPostDateField: true
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

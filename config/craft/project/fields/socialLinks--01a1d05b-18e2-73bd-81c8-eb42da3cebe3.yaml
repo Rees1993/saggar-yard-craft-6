@@ -1,0 +1,40 @@
+handle: socialLinks
+instructions: null
+name: 'Social links'
+searchable: false
+settings:
+  addRowLabel: 'Add link'
+  columns:
+    __assoc__:
+      -
+        - col1
+        - __assoc__:
+            -
+              - heading
+              - Network
+            -
+              - handle
+              - network
+            -
+              - type
+              - singleline
+      -
+        - col2
+        - __assoc__:
+            -
+              - heading
+              - URL
+            -
+              - handle
+              - url
+            -
+              - type
+              - url
+  maxRows: null
+  minRows: null
+  staticRows: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Table
+warning: null

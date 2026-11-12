@@ -1,0 +1,80 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  c6cb2a1e-31f9-437e-bcbc-6fbbf4a3dd51:
+    cardThumbAlignment: end
+    cardThumbStyle: normal
+    tabs:
+      - elementCondition: null
+        elements:
+          - dateAdded: '2026-11-12T15:23:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-1897-7377-9198-fa1af5aadc52 # Heading
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: 786619d4-fd25-4687-a6cf-c8e0bdba53e5
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-12T15:23:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-187c-719e-b2d8-42c666656627 # Summary
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: 5ed44d2d-9b19-454c-9c1d-5bad277f136b
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-12T15:23:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-18c5-7208-9017-9173453738db # Link
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: 654e66d5-339b-4f1a-91ea-3299288e8472
+            userCondition: null
+            warning: null
+            width: 100
+        icon: null
+        name: Content
+        type: content
+        uid: 004f14ce-4138-4f4c-b53a-888c1467cefc
+        userCondition: null
+handle: ctaBlock
+hasTitleField: false
+icon: bullhorn
+name: 'Call to action'
+showExpiryDateField: true
+showPostDateField: true
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: '{dateCreated|date("Y-m-d H:i")}'
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

@@ -1,0 +1,80 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  cbc28df5-c0dd-4735-9848-8e3c48a809d8:
+    cardThumbAlignment: end
+    cardThumbStyle: normal
+    tabs:
+      - elementCondition: null
+        elements:
+          - dateAdded: '2026-11-12T15:23:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-18ca-7126-99bb-1e3c8021b1ac # Location name
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: 4bdbf91d-0ea1-4fa6-b54f-e53f83598aea
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-12T15:23:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-18cd-70b5-8470-0c7682cb5207 # Latitude
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: da352f8b-d2ae-40e2-8f78-21ccd1fa2f27
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-12T15:23:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-18cf-73aa-b871-b7c0bf0f3770 # Longitude
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: d77c500c-59ff-4d05-a3a5-ef4386023a18
+            userCondition: null
+            warning: null
+            width: 100
+        icon: null
+        name: Content
+        type: content
+        uid: d5a7d449-c6bd-4d79-8cec-ef016386e89a
+        userCondition: null
+handle: mapBlock
+hasTitleField: false
+icon: map-location-dot
+name: Map
+showExpiryDateField: true
+showPostDateField: true
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: '{dateCreated|date("Y-m-d H:i")}'
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

@@ -1,0 +1,61 @@
+handle: featuredEntries
+instructions: null
+name: Featured
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: null
+  minRelations: null
+  selectionCondition:
+    __assoc__:
+      -
+        - elementType
+        - CraftCms\Cms\Entry\Elements\Entry
+      -
+        - fieldContext
+        - global
+      -
+        - forQuery
+        - false
+      -
+        - class
+        - CraftCms\Cms\Entry\Conditions\EntryCondition
+      -
+        - conditionRules
+        - __assoc__:
+            -
+              - operator
+              - and
+            -
+              - rules
+              -
+                - __assoc__:
+                    -
+                      - class
+                      - CraftCms\Cms\Entry\Conditions\ViewableConditionRule
+                    -
+                      - uid
+                      - 19181a9f-eb09-4463-9528-95232a2b70f3
+                    -
+                      - value
+                      - true
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedSections: false
+  sources:
+    - 'section:bebb213c-b04f-4c59-b888-ef73ce49a70b' # Exhibitions
+    - 'section:4bb61116-2132-4414-a000-d75e94d1ffab' # Events
+    - 'section:a8aa21a5-1923-408e-82d2-cfee53351e27' # News
+  targetSiteId: null
+  thumbSize: null
+  validateRelatedElements: false
+  viewMode: cards
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Entries
+warning: null

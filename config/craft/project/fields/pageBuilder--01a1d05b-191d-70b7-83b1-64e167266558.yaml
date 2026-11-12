@@ -1,0 +1,57 @@
+handle: pageBuilder
+instructions: null
+name: 'Page builder'
+searchable: false
+settings:
+  createButtonLabel: 'Add block'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    - __assoc__:
+        -
+          - uid
+          - 4f29e117-ef04-47e9-91a4-77392001169b # Text
+    - __assoc__:
+        -
+          - uid
+          - 016c2e3a-38f9-4331-82d6-887c4494120b # Image
+    - __assoc__:
+        -
+          - uid
+          - a39e9d52-8e93-4901-8f86-f433582c976c # Gallery
+    - __assoc__:
+        -
+          - uid
+          - 19a13665-8ab5-4fde-9be7-ade492e74fc4 # Quote
+    - __assoc__:
+        -
+          - uid
+          - 39eb9675-6f32-4237-a772-6f4b09b3ee94 # Call to action
+    - __assoc__:
+        -
+          - uid
+          - 67e07276-ec89-4c03-8afa-c1e05e6d295c # Video
+    - __assoc__:
+        -
+          - uid
+          - 38915c66-e126-43da-941e-36be63023d54 # Map
+    - __assoc__:
+        -
+          - uid
+          - 30c40432-e9cd-4be7-a145-b051774a4530 # Opening hours
+    - __assoc__:
+        -
+          - uid
+          - abd084dd-e6a6-4faa-9d14-927f9c59568e # Related entries
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  viewMode: blocks
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: CraftCms\Cms\Field\Matrix
+warning: null

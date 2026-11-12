@@ -1,0 +1,59 @@
+handle: artists
+instructions: null
+name: Artists
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: null
+  minRelations: null
+  selectionCondition:
+    __assoc__:
+      -
+        - elementType
+        - CraftCms\Cms\Entry\Elements\Entry
+      -
+        - fieldContext
+        - global
+      -
+        - forQuery
+        - false
+      -
+        - class
+        - CraftCms\Cms\Entry\Conditions\EntryCondition
+      -
+        - conditionRules
+        - __assoc__:
+            -
+              - operator
+              - and
+            -
+              - rules
+              -
+                - __assoc__:
+                    -
+                      - class
+                      - CraftCms\Cms\Entry\Conditions\ViewableConditionRule
+                    -
+                      - uid
+                      - a01c0a8a-b88a-4a46-9c7e-046c8a42bf0f
+                    -
+                      - value
+                      - true
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedSections: false
+  sources:
+    - 'section:d47aa495-818c-42b4-ad43-49bdc941855b' # Artists
+  targetSiteId: null
+  thumbSize: null
+  validateRelatedElements: false
+  viewMode: cards
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Entries
+warning: null

@@ -1,0 +1,22 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  - uid: c7287329-5558-4d7a-9cf3-0e6e92f37269 # Exhibition
+handle: exhibitions
+maxAuthors: 1
+minAuthors: 1
+name: Exhibitions
+previewTargets:
+  - label: Twig
+    refresh: true
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  11d987b8-1b6e-4cb1-b75c-abbf460f838c: # The Kiln House
+    enabledByDefault: true
+    hasUrls: true
+    route: null
+    template: _twig/entries/exhibition
+    uriFormat: 'exhibitions/{slug}'
+type: channel
+workflow: null

@@ -1,0 +1,63 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  f0deee4a-ec36-4230-a023-f1a645b47d2e:
+    cardThumbAlignment: end
+    cardThumbStyle: normal
+    tabs:
+      - elementCondition: null
+        elements:
+          - dateAdded: '2026-11-12T15:23:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-1897-7377-9198-fa1af5aadc52 # Heading
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: bf9b0059-bed9-43f8-a6c0-6a6f878c8298
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-12T15:23:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-18de-71e7-bc80-8284715e9bb9 # Opening hours
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: df0efa4a-f440-424d-83ce-656d6f598e65
+            userCondition: null
+            warning: null
+            width: 100
+        icon: null
+        name: Content
+        type: content
+        uid: 47540b61-959f-42ff-9274-bc3533d21143
+        userCondition: null
+handle: hoursBlock
+hasTitleField: false
+icon: clock
+name: 'Opening hours'
+showExpiryDateField: true
+showPostDateField: true
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: '{dateCreated|date("Y-m-d H:i")}'
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

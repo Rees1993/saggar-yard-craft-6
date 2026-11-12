@@ -1,0 +1,13 @@
+{#- Renderer switcher. Same markup as _components/showcase/switcher.blade.php and resources/js/ui/Switcher.tsx. -#}
+<nav class="switcher" aria-label="Renderer">
+    <span class="switcher__brand">{{ showcase.name }}</span>
+    <ul class="switcher__list">
+        {% for renderer in showcase.renderers %}
+            <li>
+                <a class="switcher__link" href="{{ renderer.url ~ showcase.path }}"{% if renderer.key == showcase.current %} aria-current="page"{% endif %}>{{ renderer.label }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+    {% set active = showcase.renderers|filter(r => r.key == showcase.current)|first %}
+    {% if active %}<span class="switcher__stack">{{ active.stack }}</span>{% endif %}
+</nav>

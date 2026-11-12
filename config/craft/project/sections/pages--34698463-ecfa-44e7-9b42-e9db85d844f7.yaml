@@ -1,0 +1,25 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  - uid: 913240af-3924-451f-a6a9-f6a2753b2aeb # Page
+handle: pages
+maxAuthors: 1
+minAuthors: 1
+name: Pages
+previewTargets:
+  - label: Twig
+    refresh: true
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  11d987b8-1b6e-4cb1-b75c-abbf460f838c: # The Kiln House
+    enabledByDefault: true
+    hasUrls: true
+    route: null
+    template: _twig/entries/page
+    uriFormat: "{parent ? parent.uri ~ '/'}{slug}"
+structure:
+  maxLevels: 3
+  uid: 34e9b6ae-8024-44be-b432-4e53861f6548
+type: structure
+workflow: null

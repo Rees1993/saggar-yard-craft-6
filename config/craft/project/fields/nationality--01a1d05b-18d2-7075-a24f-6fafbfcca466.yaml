@@ -1,0 +1,9 @@
+handle: nationality
+instructions: null
+name: Country
+searchable: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Country
+warning: null

@@ -1,0 +1,59 @@
+handle: topics
+instructions: null
+name: Topics
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: null
+  minRelations: null
+  selectionCondition:
+    __assoc__:
+      -
+        - elementType
+        - CraftCms\Cms\Entry\Elements\Entry
+      -
+        - fieldContext
+        - global
+      -
+        - forQuery
+        - false
+      -
+        - class
+        - CraftCms\Cms\Entry\Conditions\EntryCondition
+      -
+        - conditionRules
+        - __assoc__:
+            -
+              - operator
+              - and
+            -
+              - rules
+              -
+                - __assoc__:
+                    -
+                      - class
+                      - CraftCms\Cms\Entry\Conditions\ViewableConditionRule
+                    -
+                      - uid
+                      - f0a6ff4b-66dc-4d75-ad9d-9f77eb739cea
+                    -
+                      - value
+                      - true
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedSections: false
+  sources:
+    - 'section:02314c78-fb8e-4ba4-8267-0cdc0817c746' # Topics
+  targetSiteId: null
+  thumbSize: null
+  validateRelatedElements: false
+  viewMode: list
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Entries
+warning: null

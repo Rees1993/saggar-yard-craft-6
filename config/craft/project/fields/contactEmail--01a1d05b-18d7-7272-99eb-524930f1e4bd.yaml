@@ -1,0 +1,11 @@
+handle: contactEmail
+instructions: null
+name: 'Contact email'
+searchable: false
+settings:
+  placeholder: null
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Email
+warning: null

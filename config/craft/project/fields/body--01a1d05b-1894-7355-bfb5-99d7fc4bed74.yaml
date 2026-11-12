@@ -1,0 +1,70 @@
+handle: body
+instructions: null
+name: Body
+searchable: false
+settings:
+  assetSelectionCondition:
+    __assoc__:
+      -
+        - elementType
+        - CraftCms\Cms\Asset\Elements\Asset
+      -
+        - fieldContext
+        - global
+      -
+        - forQuery
+        - false
+      -
+        - class
+        - CraftCms\Cms\Asset\Conditions\AssetCondition
+      -
+        - conditionRules
+        - __assoc__:
+            -
+              - operator
+              - and
+            -
+              - rules
+              -
+                - __assoc__:
+                    -
+                      - class
+                      - CraftCms\Cms\Asset\Conditions\ViewableConditionRule
+                    -
+                      - uid
+                      - 19ffb4f1-5eed-400d-bab9-8982aa555003
+                    -
+                      - value
+                      - true
+  availableVolumes: '*'
+  byteLimit: null
+  charLimit: null
+  encode: false
+  flavor: gfm
+  htmlSanitizer: null
+  initialRows: 10
+  inlineOnly: false
+  linkSettingsShowLabelField: false
+  linkSettingsTypes:
+    - entry
+    - url
+  placeholder: null
+  sanitizeHtml: true
+  showStats: false
+  showToolbar: true
+  showUnpermittedVolumes: false
+  toolbarButtons:
+    - bold
+    - italic
+    - code
+    - unordered-list
+    - ordered-list
+    - link
+    - asset
+    - preview
+  uploadVolume: null
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Markdown
+warning: null

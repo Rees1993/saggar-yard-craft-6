@@ -1,0 +1,63 @@
+handle: navigation
+instructions: null
+name: Navigation
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: null
+  minRelations: null
+  selectionCondition:
+    __assoc__:
+      -
+        - elementType
+        - CraftCms\Cms\Entry\Elements\Entry
+      -
+        - fieldContext
+        - global
+      -
+        - forQuery
+        - false
+      -
+        - class
+        - CraftCms\Cms\Entry\Conditions\EntryCondition
+      -
+        - conditionRules
+        - __assoc__:
+            -
+              - operator
+              - and
+            -
+              - rules
+              -
+                - __assoc__:
+                    -
+                      - class
+                      - CraftCms\Cms\Entry\Conditions\ViewableConditionRule
+                    -
+                      - uid
+                      - af6040ca-83b6-4e45-a198-2a5169b81731
+                    -
+                      - value
+                      - true
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedSections: false
+  sources:
+    - 'section:34698463-ecfa-44e7-9b42-e9db85d844f7' # Pages
+    - 'section:bebb213c-b04f-4c59-b888-ef73ce49a70b' # Exhibitions
+    - 'section:4bb61116-2132-4414-a000-d75e94d1ffab' # Events
+    - 'section:a8aa21a5-1923-408e-82d2-cfee53351e27' # News
+    - 'section:d47aa495-818c-42b4-ad43-49bdc941855b' # Artists
+  targetSiteId: null
+  thumbSize: null
+  validateRelatedElements: false
+  viewMode: list
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Entries
+warning: null

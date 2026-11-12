@@ -1,0 +1,20 @@
+handle: longitude
+instructions: null
+name: Longitude
+searchable: false
+settings:
+  decimals: 6
+  defaultValue: null
+  max: 180
+  min: -180
+  prefix: null
+  previewCurrency: null
+  previewFormat: decimal
+  size: null
+  step: null
+  suffix: null
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Number
+warning: null

@@ -1,0 +1,40 @@
+handle: openingHours
+instructions: null
+name: 'Opening hours'
+searchable: false
+settings:
+  addRowLabel: 'Add hours'
+  columns:
+    __assoc__:
+      -
+        - col1
+        - __assoc__:
+            -
+              - heading
+              - Days
+            -
+              - handle
+              - days
+            -
+              - type
+              - singleline
+      -
+        - col2
+        - __assoc__:
+            -
+              - heading
+              - Hours
+            -
+              - handle
+              - hours
+            -
+              - type
+              - singleline
+  maxRows: null
+  minRows: null
+  staticRows: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Table
+warning: null

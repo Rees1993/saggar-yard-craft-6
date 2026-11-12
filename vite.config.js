@@ -1,0 +1,36 @@
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { fileURLToPath, URL } from 'node:url';
+
+// Inside DDEV the dev server is exposed on https://<project>.ddev.site:5173 (see .ddev/config.yaml).
+const ddevUrl = process.env.DDEV_PRIMARY_URL_WITHOUT_PORT;
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: ['resources/css/app.css', 'resources/js/inertia/app.tsx'],
+            refresh: true,
+        }),
+        react(),
+        tailwindcss(),
+    ],
+    resolve: {
+        alias: {
+            '@ui': fileURLToPath(new URL('./resources/js/ui', import.meta.url)),
+        },
+    },
+    server: {
+        host: '0.0.0.0',
+        port: 5173,
+        strictPort: true,
+        origin: ddevUrl ? `${ddevUrl}:5173` : undefined,
+        // All renderer subdomains load assets from the one dev server.
+        cors: { origin: /^https?:\/\/([a-z0-9-]+\.)*my-craft-project\.ddev\.site(:\d+)?$/ },
+        allowedHosts: ['.ddev.site'],
+        watch: {
+            ignored: ['**/storage/framework/views/**', '**/headless/**'],
+        },
+    },
+});

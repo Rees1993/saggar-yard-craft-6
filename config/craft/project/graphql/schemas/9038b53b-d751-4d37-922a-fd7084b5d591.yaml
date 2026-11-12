@@ -1,0 +1,21 @@
+isPublic: false
+name: 'Headless (read-only)'
+scope:
+  - 'settings.sites:read'
+  - 'sites.11d987b8-1b6e-4cb1-b75c-abbf460f838c:read' # The Kiln House
+  - 'elements.drafts:read'
+  - 'elements.revisions:read'
+  - 'elements.inactive:read'
+  - 'settings.sections:read'
+  - 'settings.entrytypes:read'
+  - 'sections.a9f04678-8b75-45c7-9a0f-b6c6bf8acbf7:read' # Home
+  - 'sections.5a085d84-8a4f-4669-8324-155b965e3d78:read' # Site settings
+  - 'sections.d47aa495-818c-42b4-ad43-49bdc941855b:read' # Artists
+  - 'sections.4bb61116-2132-4414-a000-d75e94d1ffab:read' # Events
+  - 'sections.bebb213c-b04f-4c59-b888-ef73ce49a70b:read' # Exhibitions
+  - 'sections.a8aa21a5-1923-408e-82d2-cfee53351e27:read' # News
+  - 'sections.34698463-ecfa-44e7-9b42-e9db85d844f7:read' # Pages
+  - 'sections.02314c78-fb8e-4ba4-8267-0cdc0817c746:read' # Topics
+  - 'nestedentryfields.01a1d05b-191d-70b7-83b1-64e167266558:read' # Page builder
+  - 'settings.volumes:read'
+  - 'volumes.c894c7aa-0fcb-4c37-b868-289d10ee742b:read' # Images

@@ -1,0 +1,20 @@
+handle: latitude
+instructions: null
+name: Latitude
+searchable: false
+settings:
+  decimals: 6
+  defaultValue: null
+  max: 90
+  min: -90
+  prefix: null
+  previewCurrency: null
+  previewFormat: decimal
+  size: null
+  step: null
+  suffix: null
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Number
+warning: null

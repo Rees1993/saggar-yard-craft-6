@@ -1,0 +1,74 @@
+dateModified: 1794497560
+meta:
+  __names__:
+    01a1d05b-1a8d-72c6-8428-272a1ddfba26: 'Related entries' # Related entries
+    01a1d05b-1a81-704b-8c35-f79fab4e7571: Exhibition # Exhibition
+    01a1d05b-1a84-732d-a3f8-351d28acf9af: Artists # Artists
+    01a1d05b-1a89-71d9-ac5f-61d3439ed708: Topics # Topics
+    01a1d05b-1a91-7257-9682-98b4d29a0382: Featured # Featured
+    01a1d05b-1a93-7236-94ba-0c83093e74b9: Navigation # Navigation
+    01a1d05b-18b3-727f-9756-a3db4c260503: Image # Image
+    01a1d05b-18b7-70da-820d-91dbe82572a9: Images # Images
+    01a1d05b-18bd-72d3-8ebe-1470f85c434d: 'Start date' # Start date
+    01a1d05b-18bf-730d-a1fd-eb1bb502b74c: 'End date' # End date
+    01a1d05b-18c1-700e-a3b6-48c12f0dc08b: 'Date & time' # Date & time
+    01a1d05b-18c5-7208-9017-9173453738db: Link # Link
+    01a1d05b-18c7-7076-9e95-21d7ddc7cec1: 'Video URL' # Video URL
+    01a1d05b-18ca-7126-99bb-1e3c8021b1ac: 'Location name' # Location name
+    01a1d05b-18cd-70b5-8470-0c7682cb5207: Latitude # Latitude
+    01a1d05b-18cf-73aa-b871-b7c0bf0f3770: Longitude # Longitude
+    01a1d05b-18d2-7075-a24f-6fafbfcca466: Country # Country
+    01a1d05b-18d4-716c-a527-469a6ffce902: Featured # Featured
+    01a1d05b-18d7-7272-99eb-524930f1e4bd: 'Contact email' # Contact email
+    01a1d05b-18de-71e7-bc80-8284715e9bb9: 'Opening hours' # Opening hours
+    01a1d05b-18e2-73bd-81c8-eb42da3cebe3: 'Social links' # Social links
+    01a1d05b-187c-719e-b2d8-42c666656627: Summary # Summary
+    01a1d05b-189b-7088-b26d-1c7bab9894df: Quote # Quote
+    01a1d05b-189d-70e4-ac99-356e7b89ebed: Attribution # Attribution
+    01a1d05b-191d-70b7-83b1-64e167266558: 'Page builder' # Page builder
+    01a1d05b-1894-7355-bfb5-99d7fc4bed74: Body # Body
+    01a1d05b-1897-7377-9198-fa1af5aadc52: Heading # Heading
+    01a1d05b-1899-73a3-9c81-5c79a3d17bde: Caption # Caption
+    01a1d05c-b8d0-717f-8189-0d75a434eefa: Credit # Credit
+    4bb61116-2132-4414-a000-d75e94d1ffab: Events # Events
+    4f29e117-ef04-47e9-91a4-77392001169b: Text # Text
+    5a085d84-8a4f-4669-8324-155b965e3d78: 'Site settings' # Site settings
+    11d987b8-1b6e-4cb1-b75c-abbf460f838c: 'The Kiln House' # The Kiln House
+    016c2e3a-38f9-4331-82d6-887c4494120b: Image # Image
+    19a13665-8ab5-4fde-9be7-ade492e74fc4: Quote # Quote
+    30c40432-e9cd-4be7-a145-b051774a4530: 'Opening hours' # Opening hours
+    39eb9675-6f32-4237-a772-6f4b09b3ee94: 'Call to action' # Call to action
+    47c514b5-7bc0-4bdd-aada-c8085869d60e: 'News article' # News article
+    67e07276-ec89-4c03-8afa-c1e05e6d295c: Video # Video
+    73e7eef2-d8fe-42f9-88be-b2c744e739af: Artist # Artist
+    02314c78-fb8e-4ba4-8267-0cdc0817c746: Topics # Topics
+    9038b53b-d751-4d37-922a-fd7084b5d591: 'Headless (read-only)' # Headless (read-only)
+    38915c66-e126-43da-941e-36be63023d54: Map # Map
+    913240af-3924-451f-a6a9-f6a2753b2aeb: Page # Page
+    34698463-ecfa-44e7-9b42-e9db85d844f7: Pages # Pages
+    a8aa21a5-1923-408e-82d2-cfee53351e27: News # News
+    a8cb8d44-ced0-4dcc-baa2-8378bf913ec8: 'Site settings' # Site settings
+    a9f04678-8b75-45c7-9a0f-b6c6bf8acbf7: Home # Home
+    a39e9d52-8e93-4901-8f86-f433582c976c: Gallery # Gallery
+    a22847b1-8f04-401f-a87e-48e9d93ee1ae: 'The Kiln House' # The Kiln House
+    abd084dd-e6a6-4faa-9d14-927f9c59568e: 'Related entries' # Related entries
+    bebb213c-b04f-4c59-b888-ef73ce49a70b: Exhibitions # Exhibitions
+    c894c7aa-0fcb-4c37-b868-289d10ee742b: Images # Images
+    c7287329-5558-4d7a-9cf3-0e6e92f37269: Exhibition # Exhibition
+    ccd4d1f9-ef02-42d8-9d4b-4fa0def5d0a0: 'Public Schema' # Public Schema
+    d0827ca7-ef38-4e4b-8f5c-b2d8e188456f: Home # Home
+    d47aa495-818c-42b4-ad43-49bdc941855b: Artists # Artists
+    df929a02-876b-480c-b407-f3e33431084a: Topic # Topic
+    fb0df97c-71cd-4b08-9b7f-70d3bc95d572: Event # Event
+system:
+  edition: solo
+  name: 'The Kiln House'
+  schemaVersion: 6.0.0.36
+  timeZone: Europe/London
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

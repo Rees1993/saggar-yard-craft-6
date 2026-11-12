@@ -1,0 +1,63 @@
+handle: relatedEntries
+instructions: null
+name: 'Related entries'
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: null
+  minRelations: null
+  selectionCondition:
+    __assoc__:
+      -
+        - elementType
+        - CraftCms\Cms\Entry\Elements\Entry
+      -
+        - fieldContext
+        - global
+      -
+        - forQuery
+        - false
+      -
+        - class
+        - CraftCms\Cms\Entry\Conditions\EntryCondition
+      -
+        - conditionRules
+        - __assoc__:
+            -
+              - operator
+              - and
+            -
+              - rules
+              -
+                - __assoc__:
+                    -
+                      - class
+                      - CraftCms\Cms\Entry\Conditions\ViewableConditionRule
+                    -
+                      - uid
+                      - b6cf77ed-4996-41f7-933c-21090c8cb1a7
+                    -
+                      - value
+                      - true
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedSections: false
+  sources:
+    - 'section:bebb213c-b04f-4c59-b888-ef73ce49a70b' # Exhibitions
+    - 'section:4bb61116-2132-4414-a000-d75e94d1ffab' # Events
+    - 'section:a8aa21a5-1923-408e-82d2-cfee53351e27' # News
+    - 'section:d47aa495-818c-42b4-ad43-49bdc941855b' # Artists
+    - 'section:34698463-ecfa-44e7-9b42-e9db85d844f7' # Pages
+  targetSiteId: null
+  thumbSize: null
+  validateRelatedElements: false
+  viewMode: cards
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Entries
+warning: null

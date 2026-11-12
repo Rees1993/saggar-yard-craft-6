@@ -1,0 +1,19 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "ddev",
+            "args": [
+                "artisan",
+                "boost:mcp"
+            ]
+        },
+        "craft": {
+            "command": "ddev",
+            "args": [
+                "artisan",
+                "craft:mcp:serve",
+                "--user=admin"
+            ]
+        }
+    }
+}
