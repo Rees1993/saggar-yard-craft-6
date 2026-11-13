@@ -1,1 +1,6 @@
-{% include '_twig/entries/_placeholder' %}
+{% extends '_twig/_layouts/entry' %}
+{% block facts %}<p class="mt-7"><time datetime="{{ entry.postDate|date('c') }}">{{ entry.postDate|date('j F Y') }}</time></p>{% endblock %}
+{% block entryContent %}
+<section class="wrap py-16 md:py-30">{% include '_twig/_partials/prose' with {body: entry.body} only %}</section>
+{% include '_twig/_partials/card-section' with {heading: 'Related stories & events', items: entry.relatedEntries.all()} only %}
+{% endblock %}

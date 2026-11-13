@@ -1,0 +1,14 @@
+handle: permanent
+instructions: null
+name: Permanent
+searchable: false
+settings:
+  default: false
+  offLabel: 'Temporary exhibition'
+  onLabel: 'Permanent collection'
+  showLabelsInCards: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Lightswitch
+warning: null

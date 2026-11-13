@@ -1,2 +1,11 @@
-{#- Craft's 404 template. Phase 0: show the placeholder so every path renders on the twig.* host. -#}
-{% include '_twig/_placeholder' %}
+{% extends '_twig/_layouts/base' %}
+{% set pageTitle = 'Page not found' %}
+{% set noindex = true %}
+{% block content %}
+<section class="wrap min-h-[65svh] py-24">
+    <p class="mb-6 text-eyebrow uppercase">404 · A wrong turn</p>
+    <h1 class="font-serif text-display text-balance">This page isn’t<br>in the collection.</h1>
+    <p class="mt-6">It may have moved, or the address may be incomplete.</p>
+    <div class="mt-8 flex flex-col items-start gap-6 md:flex-row md:items-baseline">{% include '_twig/_partials/button' with {href: siteUrl, label: 'Back to the museum'} only %}<a class="hover:underline" href="{{ url('search') }}">Search the site</a></div>
+</section>
+{% endblock %}

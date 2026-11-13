@@ -9,7 +9,7 @@
     @vite(['resources/css/app.css'])
     @craftHead
 </head>
-<body>
+<body class="bg-paper font-sans leading-normal text-ink antialiased">
     @craftBeginBody
     <x-showcase.switcher />
     {{ $slot }}

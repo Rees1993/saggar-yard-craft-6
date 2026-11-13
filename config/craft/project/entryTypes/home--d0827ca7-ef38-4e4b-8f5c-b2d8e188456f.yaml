@@ -104,6 +104,91 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
+          - dateAdded: '2026-11-13T09:03:46+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d05b-1897-7377-9198-fa1af5aadc52 # Heading
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: 113ae0f2-4709-4e55-b4ba-87baa4c27ebd
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-13T09:03:46+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d426-103d-728d-8c18-bf0ca4a4d5d5 # Eyebrow
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: 83865f27-f377-4bcd-9269-f32c34fe7733
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-13T09:03:46+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d426-1062-732d-9b45-e75c5308a65d # Tagline
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: 4144f2f5-a39d-41d2-8971-9f2f8af8a04f
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-13T09:03:46+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d426-1066-7182-b134-3cfd31c6c506 # Intro
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: 5fe4b897-8877-4735-9f90-428376efc9b9
+            userCondition: null
+            warning: null
+            width: 100
+          - dateAdded: '2026-11-13T09:03:46+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d426-107c-7089-92d3-6a1617d4d6e3 # Visit image
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: 475eb0b8-a9f7-4899-babb-e9a2d65702b1
+            userCondition: null
+            warning: null
+            width: 100
         icon: null
         name: Content
         type: content

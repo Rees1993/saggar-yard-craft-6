@@ -1,0 +1,68 @@
+handle: visitImage
+instructions: null
+name: 'Visit image'
+searchable: false
+settings:
+  allowSelfRelations: false
+  allowSubfolders: false
+  allowUploads: true
+  branchLimit: null
+  defaultPlacement: end
+  defaultUploadLocationSource: 'volume:c894c7aa-0fcb-4c37-b868-289d10ee742b' # Images
+  defaultUploadLocationSubpath: null
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: null
+  previewMode: full
+  restrictLocation: false
+  restrictedDefaultUploadSubpath: null
+  restrictedLocationSource: null
+  restrictedLocationSubpath: null
+  selectionCondition:
+    __assoc__:
+      -
+        - elementType
+        - CraftCms\Cms\Asset\Elements\Asset
+      -
+        - fieldContext
+        - global
+      -
+        - forQuery
+        - false
+      -
+        - class
+        - CraftCms\Cms\Asset\Conditions\AssetCondition
+      -
+        - conditionRules
+        - __assoc__:
+            -
+              - operator
+              - and
+            -
+              - rules
+              -
+                - __assoc__:
+                    -
+                      - class
+                      - CraftCms\Cms\Asset\Conditions\ViewableConditionRule
+                    -
+                      - uid
+                      - cefe5617-dba0-4cf3-a334-935102d1791c
+                    -
+                      - value
+                      - true
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedVolumes: false
+  sources:
+    - 'volume:c894c7aa-0fcb-4c37-b868-289d10ee742b' # Images
+  targetSiteId: null
+  thumbSize: null
+  validateRelatedElements: false
+  viewMode: thumbs
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: CraftCms\Cms\Field\Assets
+warning: null

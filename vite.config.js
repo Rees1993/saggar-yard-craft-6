@@ -10,7 +10,11 @@ const ddevUrl = process.env.DDEV_PRIMARY_URL_WITHOUT_PORT;
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/inertia/app.tsx'],
+            input: [
+                'resources/css/app.css',
+                'resources/js/museum.js',
+                'resources/js/inertia/app.tsx',
+            ],
             refresh: true,
         }),
         react(),

@@ -172,6 +172,23 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
+          - dateAdded: '2026-11-13T19:53:46+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 01a1d679-2772-71d9-ae1d-07562c32eebe # Permanent
+            handle: null
+            instructions: null
+            instructionsPosition: before
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: CraftCms\Cms\FieldLayout\LayoutElements\CustomField
+            uid: ebae7ac3-0d98-4117-96e0-defed4411deb
+            userCondition: null
+            warning: null
+            width: 100
         icon: null
         name: Content
         type: content

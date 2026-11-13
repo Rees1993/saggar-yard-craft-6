@@ -1,19 +1,45 @@
 {#- Twig renderer base layout. Markup must match Blade/Inertia/Headless layouts (parity contract).
     head()/beginBody()/endBody() are Craft's page-lifecycle hooks (registered assets, Live Preview);
-    Craft can add them implicitly, but explicit calls mirror the Blade layout and don't rely on compile-time injection. -#}
+    explicit calls mirror the Blade layout and don't rely on compile-time injection.
+    Error templates that must work without a database set `settings = false` before extending. -#}
 <!DOCTYPE html>
+{% set settings = settings ?? entries({section: 'siteSettings'}).one() %}
+{% set pageTitle = pageTitle ?? entry.title ?? showcase.name %}
+{% set description = entry.summary ?? 'Exhibitions, workshops and stories from The Kiln House, a museum of making in Stoke-on-Trent.' %}
+{% set pageNumber = app('request').query('page', '1') %}
+{% set pageNumber = pageNumber is not iterable and pageNumber matches '/^[1-9][0-9]*$/' ? pageNumber : '1' %}
+{% set canonical = (entry.url ?? null) ?: siteUrl(app('request').path() == '/' ? '' : app('request').path()) %}
+{% set canonical = pageNumber != '1' ? canonical ~ '?page=' ~ pageNumber : canonical %}
+{#- The entry's lead image, loaded once (with its responsive transforms) for the hero, video poster and og:image. -#}
+{% set entryImage = entryImage ?? ((entry.image ?? null) ? entry.image.withTransforms(showcase.imageTransforms).one() : null) %}
+{% set socialImage = socialImage ?? entryImage %}
 <html lang="{{ currentSite.language ?? 'en' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}{{ showcase.name }}{% endblock %} · Twig</title>
-    {{ vite(['resources/css/app.css']) }}
+    <title>{% block title %}{{ pageTitle }}{% if pageTitle != showcase.name %} · {{ showcase.name }}{% endif %}{% endblock %}</title>
+    <meta name="description" content="{{ description }}">
+    <link rel="canonical" href="{{ canonical }}">
+    <meta property="og:title" content="{{ pageTitle }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:type" content="{{ (entry.type.handle ?? '') == 'newsArticle' ? 'article' : 'website' }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:site_name" content="{{ showcase.name }}">
+    {% if socialImage %}<meta property="og:image" content="{{ socialImage.getUrl({width: 1200, height: 630, mode: 'crop', format: 'jpg', quality: 80}) }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{{ socialImage.alt ?? '' }}">{% endif %}
+    <meta name="twitter:card" content="summary_large_image">
+    {% if noindex ?? false %}<meta name="robots" content="noindex, follow">{% endif %}
+    <meta name="theme-color" content="#f6f0e6">
+    <link rel="icon" href="/favicon.ico">
+    {{ vite(['resources/css/app.css', 'resources/js/museum.js']) }}
     {{ head() }}
 </head>
-<body>
+<body class="bg-paper font-sans leading-normal text-ink antialiased has-[dialog[open]]:overflow-hidden">
     {{ beginBody() }}
+    <a class="fixed top-3 left-8 z-100 -translate-y-[200%] bg-paper px-6 py-4 text-ink focus:translate-y-0" href="#main">Skip to content</a>
     {% include '_twig/_partials/switcher' %}
-    {% block content %}{% endblock %}
+    {% include '_twig/_partials/header' %}
+    <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+    {% include '_twig/_partials/footer' %}
     {{ endBody() }}
 </body>
 </html>

@@ -1,7 +1,7 @@
 handle: pageBuilder
 instructions: null
 name: 'Page builder'
-searchable: false
+searchable: true
 settings:
   createButtonLabel: 'Add block'
   defaultIndexViewMode: cards

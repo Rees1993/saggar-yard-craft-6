@@ -1,0 +1,14 @@
+{% extends '_twig/_layouts/base' %}
+{% block content %}
+<header class="wrap py-12 motion-safe:animate-enter md:pt-16 md:pb-20">
+    <nav class="mb-10 flex flex-wrap gap-3 text-sm" aria-label="Breadcrumb"><a class="hover:underline" href="{{ siteUrl }}">Home</a><span aria-hidden="true">/</span>{% set listing = {exhibitions: 'Exhibitions', events: 'Events', news: 'Journal'}[entry.section.handle] ?? null %}{% if listing %}<a class="hover:underline" href="{{ url(entry.section.handle) }}">{{ listing }}</a><span aria-hidden="true">/</span>{% endif %}{% for ancestor in entry.ancestors.all() %}<a class="hover:underline" href="{{ url(ancestor.uri) }}">{{ ancestor.title }}</a><span aria-hidden="true">/</span>{% endfor %}<span aria-current="page">{{ entry.title }}</span></nav>
+    <p class="mb-6 text-eyebrow uppercase">{{ entry.section.handle == 'pages' ? showcase.name : entry.section.name }}</p>
+    <h1 class="mb-6 max-w-300 font-serif text-display text-balance max-md:wrap-anywhere">{{ entry.title }}</h1>
+    {% if entry.summary ?? null %}<p class="max-w-[65ch] text-xl">{{ entry.summary }}</p>{% endif %}
+    {% block facts %}{% endblock %}
+</header>
+{% if entryImage %}<div class="wrap">{% include '_twig/_partials/image' with {image: entryImage, eager: true, class: 'block aspect-4/3 max-h-180 w-full rounded object-cover md:aspect-[16/8]'} only %}</div>{% endif %}
+{% block entryContent %}{% endblock %}
+{% set topics = entry.topics.all() ?? [] %}
+{% if topics %}<nav class="wrap flex flex-wrap gap-6 pb-16" aria-label="Topics"><span>Explore:</span>{% for topic in topics %}<a class="underline underline-offset-5" href="{{ url(topic.uri) }}">{{ topic.title }}</a>{% endfor %}</nav>{% endif %}
+{% endblock %}

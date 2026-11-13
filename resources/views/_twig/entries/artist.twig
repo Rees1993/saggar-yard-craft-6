@@ -1,1 +1,8 @@
-{% include '_twig/entries/_placeholder' %}
+{% extends '_twig/_layouts/entry' %}
+{% block facts %}{% if entry.nationality %}<p class="mt-7">{{ entry.nationality.name ?? entry.nationality }}</p>{% endif %}{% endblock %}
+{% block entryContent %}
+<section class="wrap py-16 md:py-30">{% include '_twig/_partials/prose' with {body: entry.body} only %}</section>
+{% set images = entry.images.withTransforms(showcase.imageTransforms).all() %}
+{% if images %}<section class="wrap py-16 md:py-30"><h2 class="mb-8 font-serif text-title text-balance">Selected works</h2><div class="grid gap-6 md:grid-cols-2">{% for image in images %}{% include '_twig/_partials/image' with {image: image, sizes: '(min-width: 768px) 50vw, 100vw', class: 'aspect-4/3 max-h-140 size-full rounded object-cover'} only %}{% endfor %}</div></section>{% endif %}
+{% include '_twig/_partials/card-section' with {heading: 'In the galleries', items: entries({section: 'exhibitions', relatedTo: {targetElement: entry, field: 'artists'}, orderBy: 'startDate desc'}).all()} only %}
+{% endblock %}

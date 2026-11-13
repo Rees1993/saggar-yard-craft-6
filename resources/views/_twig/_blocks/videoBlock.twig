@@ -1,0 +1,8 @@
+{% set videoUrl = block.videoUrl ? block.videoUrl.getUrl(false) : '' %}
+{% if videoUrl starts with 'https://' %}
+<section class="wrap py-16 md:py-30">
+    <h2 class="mb-8 font-serif text-title text-balance">Watch the making</h2>
+    <figure><video class="block max-h-180 w-full rounded object-cover" controls preload="none"{% if poster ?? null %} poster="{{ poster.getUrl({width: 1600, format: 'webp', quality: 80}) }}"{% endif %} aria-label="{{ block.caption ?: 'Film' }}"><source src="{{ videoUrl }}"><a href="{{ videoUrl }}">Watch the film</a></video>{% if block.caption %}<figcaption class="mt-3 text-sm text-muted">{{ block.caption }}</figcaption>{% endif %}</figure>
+    <p class="mt-4"><a class="group inline-flex items-center gap-2 hover:underline" href="{{ videoUrl }}">Open the film file{{ include('_twig/_partials/arrow', {}, false) }}</a></p>
+</section>
+{% endif %}

@@ -88,8 +88,9 @@ class SeedContentCommand extends Command
         $this->info('Singles');
         $home = $content['home'];
         $this->saveSingle('home', [
-            'summary' => $home['summary'],
+            ...collect($home)->only(['summary', 'heading', 'eyebrow', 'tagline', 'intro'])->all(),
             'image' => $this->imageIds([$home['img']]),
+            'visitImage' => $this->imageIds([$home['visitImg']]),
             'featuredEntries' => $this->ids($home['featured']),
             'pageBuilder' => $this->blocks($home['blocks']),
         ]);
@@ -145,6 +146,7 @@ class SeedContentCommand extends Command
             'startDate' => $item['startDate'] ?? null,
             'endDate' => $item['endDate'] ?? null,
             'featured' => $item['featured'] ?? null,
+            'permanent' => $item['permanent'] ?? null,
             'eventDate' => $item['eventDate'] ?? null,
             'locationName' => $item['locationName'] ?? null,
             'linkField' => isset($item['ticket']) ? ['type' => 'url', 'value' => $item['ticket'], 'label' => 'Book tickets'] : null,

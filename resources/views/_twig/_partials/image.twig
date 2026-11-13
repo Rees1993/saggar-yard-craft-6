@@ -1,0 +1,14 @@
+{#- Responsive image. Widths/format come from config/showcase.php (`images`) so every renderer requests the
+    same transforms; callers eager-load them with `.withTransforms(showcase.imageTransforms)`.
+    `class` styles the <img>; the focal point is an inline style because it's per-image data. -#}
+{%- if image -%}
+{%- set spec = config('showcase.images') -%}
+{%- set src = {width: spec.default_width, format: spec.format, quality: spec.quality} -%}
+<img src="{{ image.getUrl(src) }}"
+    srcset="{{ image.getSrcset(spec.widths|map(w => w ~ 'w'), src) }}"
+    sizes="{{ sizes ?? '100vw' }}"
+    width="{{ image.getWidth(src) }}" height="{{ image.getHeight(src) }}"
+    style="object-position: {{ position ?? image.getFocalPoint(true) ?? '50% 50%' }};"
+    alt="{{ image.alt ?? '' }}" loading="{{ (eager ?? false) ? 'eager' : 'lazy' }}"{% if eager ?? false %} fetchpriority="high"{% endif %}
+    decoding="async"{% if class ?? null %} class="{{ class }}"{% endif %}>
+{%- endif -%}

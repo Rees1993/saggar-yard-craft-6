@@ -1,0 +1,11 @@
+{#- Craft clamps ?page= to the last page; a page past the end is a 404, not a duplicate of the last page. -#}
+{% set requestedPage = app('request').query('page', '1') %}
+{% if requestedPage is not iterable and requestedPage matches '/^[0-9]+$/' and requestedPage > max(pageInfo.totalPages, 1) %}{% exit 404 %}{% endif %}
+{% if pageInfo.totalPages > 1 %}
+    {% set link = 'group inline-flex items-center gap-1.5 rounded border border-ink/15 px-4.5 py-3 hover:underline aria-[current=page]:bg-ink aria-[current=page]:text-paper' %}
+    <nav class="flex flex-wrap items-center justify-center gap-3 pt-16" aria-label="Pagination">
+        {% if pageInfo.prevUrl %}<a class="{{ link }}" href="{{ pageInfo.prevUrl }}" rel="prev">{{ include('_twig/_partials/arrow', {direction: 'left'}, false) }} Previous</a>{% endif %}
+        {% for number, pageUrl in pageInfo.getDynamicRangeUrls(5) %}<a class="{{ link }}" href="{{ pageUrl }}"{% if number == pageInfo.currentPage %} aria-current="page"{% endif %} aria-label="Page {{ number }}">{{ number }}</a>{% endfor %}
+        {% if pageInfo.nextUrl %}<a class="{{ link }}" href="{{ pageInfo.nextUrl }}" rel="next">Next {{ include('_twig/_partials/arrow', {}, false) }}</a>{% endif %}
+    </nav>
+{% endif %}

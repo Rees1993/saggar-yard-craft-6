@@ -1,0 +1,10 @@
+{#- Section listing. Child templates set: pageTitle, section, ordering, intro and optional `criteria`. -#}
+{% extends '_twig/_layouts/base' %}
+{% block content %}
+<header class="wrap py-12 motion-safe:animate-enter md:pt-16 md:pb-20"><p class="mb-6 text-eyebrow uppercase">{{ showcase.name }}</p><h1 class="mb-6 font-serif text-display text-balance">{{ pageTitle }}</h1><p class="max-w-[65ch] text-xl">{{ intro }}</p></header>
+{% paginate entries({section: section, orderBy: ordering ~ ', elements.id asc', limit: 6}|merge(criteria ?? {})) as pageInfo, items %}
+<section class="wrap pb-30" aria-label="{{ pageTitle }}">
+    {% include '_twig/_partials/card-grid' with {items: items, headingLevel: 2} only %}
+    {% include '_twig/_partials/pagination' %}
+</section>
+{% endblock %}

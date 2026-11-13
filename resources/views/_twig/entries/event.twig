@@ -1,1 +1,11 @@
-{% include '_twig/entries/_placeholder' %}
+{% extends '_twig/_layouts/entry' %}
+{% block facts %}
+<p class="mt-7">{% if entry.eventDate %}<time datetime="{{ entry.eventDate|date('c') }}">{{ entry.eventDate|date('l j F Y, H:i') }}</time>{% endif %}{% if entry.locationName %} · {{ entry.locationName }}{% endif %}</p>
+{% set booking = entry.linkField ? entry.linkField.getUrl(false) : '' %}
+{% if booking %}{% include '_twig/_partials/button' with {href: booking, label: entry.linkField.getLabel(true) ?: 'Book your place', class: 'mt-8'} only %}{% endif %}
+{% endblock %}
+{% block entryContent %}
+{% include '_twig/_partials/builder' with {blocks: entry.pageBuilder.all(), poster: entryImage} only %}
+{% set exhibition = entry.exhibition.all() %}
+{% include '_twig/_partials/card-section' with {heading: 'Part of the exhibition', items: exhibition} only %}
+{% endblock %}

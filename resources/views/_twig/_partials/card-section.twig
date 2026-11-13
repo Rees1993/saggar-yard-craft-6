@@ -1,0 +1,7 @@
+{#- A headed section of entry cards (related entries, makers, events…). Renders nothing without items. -#}
+{% if items|length %}
+<section class="wrap py-16 md:py-30">
+    <h2 class="mb-8 font-serif text-title text-balance">{{ heading }}</h2>
+    {% include '_twig/_partials/card-grid' with {items: items} only %}
+</section>
+{% endif %}

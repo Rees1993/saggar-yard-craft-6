@@ -1,0 +1,2 @@
+{% set image = block.image.withTransforms(showcase.imageTransforms).one() %}
+{% if image %}<section class="wrap py-16 md:py-30"><figure>{% include '_twig/_partials/image' with {image: image, class: 'block max-h-180 w-full rounded object-cover'} only %}{% if block.caption %}<figcaption class="mt-3 text-sm text-muted">{{ block.caption }}</figcaption>{% endif %}</figure></section>{% endif %}

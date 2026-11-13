@@ -16,6 +16,17 @@ return [
 
     'landing_url' => env('APP_URL'),
 
+    /*
+     * Responsive image contract shared by every renderer (and the GraphQL queries):
+     * one webp transform per width, served from the public disk on the root host.
+     */
+    'images' => [
+        'widths' => [480, 960, 1600],
+        'default_width' => 960,
+        'format' => 'webp',
+        'quality' => 80,
+    ],
+
     'renderers' => [
         'twig' => [
             'label' => 'Twig',

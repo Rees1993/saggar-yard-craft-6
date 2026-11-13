@@ -1,1 +1,62 @@
-{% include '_twig/entries/_placeholder' %}
+{% extends '_twig/_layouts/base' %}
+{% set pageTitle = showcase.name %}
+{% set visitImage = entry.visitImage.withTransforms(showcase.imageTransforms).one() %}
+{#- The poster headline sets the hero photo between its last two words: "A museum / of [photo] making." -#}
+{% set words = (entry.heading ?: entry.title)|split(' ') %}
+{% set zoom = 'size-full object-cover motion-safe:transition-transform motion-safe:duration-600 motion-safe:ease-soft group-hover:scale-103' %}
+{% block content %}
+{#- museum.js sets data-motion on this section when it scrolls into view, which plays the poster entrance. -#}
+<section class="group pt-12 pb-6 md:pt-16" data-poster>
+    <div class="wrap">
+        {% if entry.eyebrow %}<p class="mb-8 max-w-[24ch] text-[0.6875rem] leading-[1.4] tracking-[0.06em] text-kiln uppercase md:mx-auto md:mb-10 md:max-w-none md:text-center md:text-eyebrow">{{ entry.eyebrow }}</p>{% endif %}
+        <h1 class="mb-12 text-[17.9vw] leading-[0.88] font-[650] tracking-[-0.03em] text-nowrap uppercase group-data-[motion]:motion-safe:animate-poster-in md:mb-20 md:text-poster"><span class="block text-center">{{ words|slice(0, -2)|join(' ') }}</span> <span class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.85em] md:mt-6 md:flex-nowrap md:justify-between md:gap-6 md:text-[0.67em]"><span>{{ words|slice(-2, 1)|first }}</span>{% if entryImage %}<span class="relative order-3 mt-4 block h-37.5 w-full flex-none overflow-hidden group-data-[motion]:motion-safe:animate-poster-media md:order-none md:mt-0 md:h-[clamp(6.25rem,11vw,10.625rem)] md:w-auto md:flex-1" aria-hidden="true">{% include '_twig/_partials/image' with {image: entryImage, eager: true, sizes: '(min-width: 768px) 35vw, 100vw', position: '50% 50%', class: 'block size-full object-cover'} only %}<span class="pointer-events-none absolute inset-0 bg-paper opacity-0 group-data-[motion]:motion-safe:animate-poster-cover"></span></span>{% endif %} <span>{{ words|last }}</span></span></h1>
+        <div class="max-w-150 md:mx-auto md:max-w-162.5">
+            <p class="font-serif text-[1.75rem] leading-[1.2] tracking-[-0.035em] md:text-lead">{{ entry.summary }}</p>
+            {% include '_twig/_partials/button' with {href: url('visit'), label: 'Plan your visit', class: 'mt-8'} only %}
+        </div>
+        <div class="mt-12 flex items-end justify-between gap-4 text-xs md:mt-16 md:items-start md:gap-6 md:text-[0.8125rem]">
+            {% if entry.tagline %}<span class="max-w-[16ch] md:max-w-none">{{ entry.tagline }}</span>{% endif %}
+            <a class="group inline-flex min-h-11 items-center gap-3 hover:underline md:gap-2" href="#exhibitions">Explore the galleries{{ include('_twig/_partials/arrow', {direction: 'down'}, false) }}</a>
+        </div>
+    </div>
+</section>
+<section class="py-16 md:py-30" id="visit">
+    <div class="wrap grid items-center gap-10 md:grid-cols-2 lg:gap-[8%]">
+        {% if visitImage %}<a class="group block h-100 overflow-hidden rounded md:h-120 lg:h-140" href="{{ url('about') }}" aria-label="Explore the museum’s story">{% include '_twig/_partials/image' with {image: visitImage, sizes: '(min-width: 768px) 50vw, 100vw', class: zoom} only %}</a>{% endif %}
+        <div class="max-md:row-start-1">
+            <p class="mb-6 text-eyebrow uppercase">A working potbank, turned museum</p>
+            <h2 class="mb-8 max-w-[8ch] font-serif text-[3.5rem] leading-[1.1] tracking-[-0.045em] text-balance md:text-[clamp(3rem,5.6vw,5rem)]">Visit the potbank.</h2>
+            <p class="text-[1.375rem]">{{ settings.locationName }}</p>
+            <div class="my-6">{% for row in settings.openingHours %}<p class="flex justify-between gap-6 border-b border-ink/15 py-3">{{ row.days }} <span>{{ row.hours }}</span></p>{% endfor %}</div>
+            {% if settings.admission %}<p>{{ settings.admission }}</p>{% endif %}
+            {% include '_twig/_partials/text-link' with {href: url('visit'), label: 'Visiting information'} only %}
+        </div>
+    </div>
+</section>
+{% set featured = entry.featuredEntries.with([['image', {withTransforms: showcase.imageTransforms}]]).all() %}
+{% if featured %}
+<section class="bg-surface py-16 md:py-30" id="exhibitions">
+    <div class="wrap">
+        <div class="mb-12 grid items-end gap-6 md:mb-16 md:grid-cols-[1.3fr_1fr] md:gap-8 lg:grid-cols-2 lg:gap-12">
+            <div><p class="mb-6 text-eyebrow uppercase">In the galleries</p><h2 class="text-[12vw] leading-[1.1] tracking-[-0.055em] text-balance uppercase md:text-shout">Exhibitions</h2></div>
+            <div class="max-w-90 md:justify-self-end">{% if entry.intro %}<p>{{ entry.intro }}</p>{% endif %}{% include '_twig/_partials/text-link' with {href: url('exhibitions'), label: 'See all exhibitions'} only %}</div>
+        </div>
+        <div class="grid gap-12 md:grid-cols-3 md:gap-6 lg:gap-8">
+            {% for item in featured %}
+            <article class="min-w-0">
+                <a class="group block" href="{{ url(item.uri) }}">
+                    <div class="aspect-4/3 overflow-hidden rounded md:aspect-4/5">{% include '_twig/_partials/image' with {image: item.image.one(), sizes: '(min-width: 768px) 30vw, 100vw', class: zoom} only %}</div>
+                    <div class="pt-6">
+                        <p class="mb-3 text-eyebrow uppercase">{{ item.section.name }}{% if item.permanent ?? false %} · Permanent{% elseif item.startDate ?? null %} · <time datetime="{{ item.startDate|date('Y-m-d') }}">{{ item.startDate|date('j M Y') }}</time>{% endif %}</p>
+                        <h3 class="mb-4 flex justify-between gap-4 font-serif text-[2.25rem] leading-[1.15] tracking-[-0.045em] text-balance underline-offset-7 group-hover:underline md:text-[clamp(1.75rem,2.8vw,2.5rem)]">{{ item.title }}{{ include('_twig/_partials/arrow', {}, false) }}</h3>
+                        <p class="text-muted">{{ item.summary }}</p>
+                    </div>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% include '_twig/_partials/builder' with {blocks: entry.pageBuilder.all(), poster: entryImage} only %}
+{% endblock %}

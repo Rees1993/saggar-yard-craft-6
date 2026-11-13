@@ -1,4 +1,4 @@
-dateModified: 1794497560
+dateModified: 1794599626
 meta:
   __names__:
     01a1d05b-1a8d-72c6-8428-272a1ddfba26: 'Related entries' # Related entries
@@ -30,6 +30,12 @@ meta:
     01a1d05b-1897-7377-9198-fa1af5aadc52: Heading # Heading
     01a1d05b-1899-73a3-9c81-5c79a3d17bde: Caption # Caption
     01a1d05c-b8d0-717f-8189-0d75a434eefa: Credit # Credit
+    01a1d426-103d-728d-8c18-bf0ca4a4d5d5: Eyebrow # Eyebrow
+    01a1d426-107c-7089-92d3-6a1617d4d6e3: 'Visit image' # Visit image
+    01a1d426-1062-732d-9b45-e75c5308a65d: Tagline # Tagline
+    01a1d426-1066-7182-b134-3cfd31c6c506: Intro # Intro
+    01a1d426-1068-70b8-8b11-55567ca2af92: Admission # Admission
+    01a1d679-2772-71d9-ae1d-07562c32eebe: Permanent # Permanent
     4bb61116-2132-4414-a000-d75e94d1ffab: Events # Events
     4f29e117-ef04-47e9-91a4-77392001169b: Text # Text
     5a085d84-8a4f-4669-8324-155b965e3d78: 'Site settings' # Site settings

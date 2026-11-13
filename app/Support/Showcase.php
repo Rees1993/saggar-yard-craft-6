@@ -114,7 +114,7 @@ class Showcase
      * Data for the renderer switcher, shared by every renderer. `path` keeps the query string
      * so e.g. /search?q=… survives switching renderer.
      *
-     * @return array{name: string, current: ?string, path: string, renderers: array<int, array<string, string>>}
+     * @return array{name: string, current: ?string, path: string, renderers: array<int, array<string, string>>, imageTransforms: list<array{width: int, format: string, quality: int}>}
      */
     public static function switcher(?Request $request = null): array
     {
@@ -126,6 +126,24 @@ class Showcase
             'current' => self::current($request),
             'path' => '/'.ltrim($request->getPathInfo(), '/').($query ? "?$query" : ''),
             'renderers' => array_values(self::renderers()),
+            'imageTransforms' => self::imageTransforms(),
         ];
+    }
+
+    /**
+     * The responsive image transforms every renderer requests (config/showcase.php `images`),
+     * for eager-loading with `withTransforms()` and for GraphQL `@transform` arguments.
+     *
+     * @return list<array{width: int, format: string, quality: int}>
+     */
+    public static function imageTransforms(): array
+    {
+        $spec = config('showcase.images');
+
+        return array_map(fn (int $width): array => [
+            'width' => $width,
+            'format' => $spec['format'],
+            'quality' => $spec['quality'],
+        ], $spec['widths']);
     }
 }

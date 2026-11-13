@@ -1,7 +1,7 @@
 handle: heading
 instructions: null
 name: Heading
-searchable: false
+searchable: true
 settings:
   byteLimit: null
   charLimit: null

@@ -1,0 +1,2 @@
+{#- Secondary action: underlined link with an arrow. `class` adds layout or responsive-size classes. -#}
+<a class="group mt-6 inline-flex min-h-11 items-center gap-2 text-ui/[1.5] font-medium underline decoration-1 underline-offset-5{{ (class ?? null) ? ' ' ~ class }}" href="{{ href }}">{{ label }}{{ include('_twig/_partials/arrow', {}, false) }}</a>

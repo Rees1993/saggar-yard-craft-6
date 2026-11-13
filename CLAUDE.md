@@ -15,7 +15,8 @@ Craft 6 is a **Laravel package**, not a standalone app. This repo is a stock Lar
 - ⚠️ `artisan up` is Laravel's *exit maintenance mode*, **not** Craft's migrate — use `craft:up`
 - No `exec`/`shell` command — use `ddev artisan tinker`
 - Logs: `ddev artisan pail` · Tests: `ddev composer test`
-- Not a git repo yet, so `pint --dirty` fails. Pass paths instead: `ddev exec vendor/bin/pint app/… --format agent`
+- Git: local `main` branch; baseline commit `2094f68` captures Phases 0–1. Ignore policy and primary sources: `docs/gitignore-research.md`.
+- DDEV Mutagen excludes `.git`, so Pint inside DDEV still needs explicit paths: `ddev exec vendor/bin/pint app/… tests/… --format agent`. Host Git commands work normally.
 - Site: https://my-craft-project.ddev.site · CP: `/admin`
 
 ## Where things live
@@ -52,9 +53,10 @@ Craft 6 is a **Laravel package**, not a standalone app. This repo is a stock Lar
 - Showcase name: **The Kiln House**, a fictional museum of making in Stoke-on-Trent (`SHOWCASE_NAME`). All copy is invented. Photos come from Wikimedia Commons (CC0/PD/CC BY/CC BY-SA), each credited in the asset's `credit` field.
 - Rebuild from scratch: `ddev artisan craft:up` (applies project config) → `ddev artisan showcase:schema` (idempotent; only needed if project config is missing) → `ddev artisan showcase:seed --fresh` → `ddev artisan showcase:graphql` (token → `headless/.env`).
   - Seed content: `database/seeders/showcase/content.php` (refs are `section:slug`, blocks are `[type, fields]`, dates relative to now).
+  - Photos: each `img`/`images` value is a search query. `database/seeders/showcase/images.php` pins hand-picked Commons files to queries (curated 2026-11-13: 32 pins). Change a pin there, then run `showcase:seed --fresh` to download it. Unpinned queries use the first openly licensed landscape search result.
   - Downloaded images are cached in `storage/app/showcase-seed/` (manifest, files and `misses.json` for queries with no result), so re-runs and `--fresh` runs work offline. Re-runs without `--fresh` only fill entries created in that run and leave seeded singles alone. Commons rate-limits anonymous clients hard (429); the seeder backs off.
 - Code: `app/Console/Commands/Showcase/{BuildSchema,SeedContent,SetupGraphql}Command.php`, `app/Showcase/Seed/ImageLibrary.php`.
-- Sections: `home` and `siteSettings` (singles); `exhibitions`, `events`, `news`, `artists`, `topics` (channels); `pages` (structure, URI `{parent ? parent.uri ~ '/'}{slug}`). Section templates are `_twig/entries/<type>.twig` (Phase 1 placeholders).
+- Sections: `home` and `siteSettings` (singles); `exhibitions`, `events`, `news`, `artists`, `topics` (channels); `pages` (structure, URI `{parent ? parent.uri ~ '/'}{slug}`). Section templates are `_twig/entries/<type>.twig`.
 - The page builder is a Matrix field `pageBuilder` with blocks `textBlock`, `imageBlock`, `galleryBlock`, `quoteBlock`, `ctaBlock`, `videoBlock`, `mapBlock`, `hoursBlock` and `relatedBlock`.
 - GraphQL: private schema **Headless (read-only)** (all query scopes except user groups) + token "Headless renderer". The public schema has no scope.
 - ⚠️ Craft 6 API gotchas found while building this:
@@ -63,6 +65,27 @@ Craft 6 is a **Laravel package**, not a standalone app. This repo is a stock Lar
   - Link values are `['type' => 'url'|'entry', 'value' => url|id, 'label' => …]`.
   - Assets are created with `tempFilePath`, `newFolderId`, `volumeId` and `ruleset->useScenario(AssetRules::SCENARIO_CREATE)`.
   - Volumes use Laravel disks (`fs` = disk handle).
+
+## Twig reference implementation (Phase 2, reviewed 2026-11-13)
+- Twig is the **canonical markup**: Blade, Inertia and headless must reproduce its HTML structure and classes. Public templates: `exhibitions.twig`, `events.twig`, `news.twig`, `search.twig`, `credits.twig`; entries render through `_twig/entries/<type>.twig`; layouts, partials and the nine Matrix blocks live in `_twig/_layouts`, `_twig/_partials`, `_twig/_blocks`.
+- **Content vs copy rule:** facts, images and editorial copy come from Craft (Home: `heading`, `eyebrow`, `tagline`, `intro`, `visitImage`; Site settings: `admission`, hours, location, links). Short section labels ("Visit the potbank.", "Meet the makers", "See event") are template copy that every renderer repeats word for word. Don't hard-code content or look assets up by filename.
+- **Images:** one transform contract in `config/showcase.php` `images` (webp, widths 480/960/1600). Twig exposes it as `showcase.imageTransforms`; always eager-load with `.withTransforms(showcase.imageTransforms)` (lists: `item.image.eagerly().withTransforms(…)`, relations: `.with([['image', {withTransforms: …}]])`). URLs are absolute on the root host's public disk (`/storage`), the same for every renderer and GraphQL. The base layout loads `entryImage` once for the hero, video poster and og:image (1200×630 crop).
+- **Query budget:** listings ~22 queries, entry pages ~37–47, home ~36 (about 10 of these are framework boot). Check after template changes: `ddev exec php tests/Fixtures/query-count.php /exhibitions --top=5`.
+- The renderer switcher is a sticky iron-oxide bar at the very top of every page (`_twig/_partials/switcher.twig`, included from `base.twig`). Blade (`_components/showcase/switcher.blade.php`) and React (`resources/js/ui/Switcher.tsx`) use identical markup, so keep all three in sync.
+- Exhibitions have a `permanent` lightswitch: cards show "Permanent" and the page shows "Permanent collection" instead of dates.
+- Behaviour: events listing and the Home "What's on" programme show upcoming events only, soonest first; card dates always include the year; `?page=` past the last page is a 404 (`_partials/pagination.twig`); links use `link.getUrl(false)` so disabled or expired targets don't render.
+- Errors: `errors/_404.twig` uses the full layout. `_503`/`_error` use `_twig/_layouts/minimal.twig`, which makes no database calls (Craft answers 503 when the DB is unreachable).
+- **Styling is Tailwind 4 utilities in the markup** (decided 2026-11-13, following tailwindcss.com/docs). `resources/css/app.css` holds only the design tokens (`@theme`: colours `paper/surface/ink/muted/kiln/clay`, fonts, a named type scale `text-eyebrow/ui/card/title/display/lead/quote/shout/programme/poster/signature`, `ease-soft`, the `animate-*` keyframes), bare-element defaults (`@layer base`) and one custom utility, `wrap` (page gutter and max width). There is no component CSS.
+  - Reuse comes from **template partials**, not CSS classes: `_twig/_partials/{button,text-link,arrow,card,card-grid,card-section,prose,image,pagination}.twig`. Blade and React should mirror them as components with identical class strings.
+  - Follow the Tailwind docs. Write mobile-first breakpoints (`md:`, `lg:`). Use `motion-safe:` for animation and transitions. Use complete class names only (never build them from strings; partials pick from maps of full strings). Use arbitrary variants only for HTML we don't control (Markdown in `prose.twig`). Use `aria-[current=page]:` and `group-data-[…]:` rather than JS-toggled styling classes. Use `data-*` attributes as JS hooks (`data-menu-toggle`, `data-menu-root`, `data-poster`, `data-museum-map`).
+  - Twig gotcha: `include()` passes the whole context, so a partial's own `class` param leaks into nested includes. Include the arrow with `include('_twig/_partials/arrow', {…}, false)`.
+  - Body text runs at a 1.5 line height at every size (`--text-{xs…xl}--line-height` in `@theme`). Corners are `rounded` (4px) everywhere, except the hero photo, which is square.
+- `resources/js/museum.js`: mobile dialog, lazy Leaflet maps, poster entrance. Fonts: Inter Tight and Playfair Display via Fontsource (OFL), `resources/css/fonts.css`.
+- Palette "slip and fire" (`@theme` in `app.css`): bisque paper `#f6f0e6`, surface `#ece2d3`, iron-oxide ink `#2a1c15` (text; also the footer and mobile menu), muted `#6a5447`, **terracotta kiln** `#ad4420` (buttons, the events band, eyebrow accents; paper text on it is 5.1:1), **pale slip** `#f0d9c0` (quote bands). The hero is light (ink on paper). No teal anywhere.
+- Design status: BYQ Supply's Culture Exchange is **inspiration/foundation only**. It will be reworked into an original identity before launch (notes: `docs/design/art-direction.md`). Don't copy further BYQ sections verbatim.
+- Search covers public entry sections. Searchable fields are set by `showcase:schema`. After pulling those project-config changes into an existing install, run `ddev artisan craft:resave:entries --all-sections --update-search-index --no-interaction`.
+- Tests: `ddev composer test` runs `tests/Feature/TwigSiteTest.php` against the running, seeded site (outside DDEV, set `SHOWCASE_TEST_URL` or they skip). They assert seeded copy, so reseed (`showcase:seed --fresh`) after editing `content.php`. The 503 case runs with `DB_HOST=db.invalid` to prove the error page is DB-free.
+- Local DNS: `use_dns_when_possible: false` lives in the gitignored `.ddev/config.local.yaml` (per machine; it avoids ~6 s cold Chromium DNS stalls).
 
 ## Craft 6 conventions (differ from Craft 5)
 - Namespace `craft\` → `CraftCms\Cms\`. `Craft::$app->x` → facades (`Entries`, `Elements`, `Sections`, `Fields`, `Sites`, `Users`, `Assets`, `ProjectConfig`…; full list in `vendor/craftcms/cms/composer.json` → `extra.laravel.aliases`). Prefer DI; many services are `#[Singleton]`/`#[Scoped]` classes.

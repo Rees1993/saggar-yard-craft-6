@@ -131,7 +131,7 @@ return [
         ],
         [
             'title' => 'Made in the Potteries', 'slug' => 'made-in-the-potteries', 'img' => 'wedgwood jasperware',
-            'startDate' => $d('-3 years'), 'endDate' => $d('+5 years'), 'featured' => false,
+            'startDate' => $d('-3 years'), 'endDate' => null, 'permanent' => true, 'featured' => false,
             'summary' => 'Our permanent collection: the people, factories and objects that made Stoke the world\'s pottery capital.',
             'artists' => [], 'topics' => ['topics:ceramics', 'topics:craft-and-industry'],
             'blocks' => [
@@ -221,6 +221,11 @@ return [
 
     'home' => [
         'img' => 'pottery studio shelves bisque',
+        'heading' => 'A museum of making.',
+        'eyebrow' => 'The Kiln House · Stoke-on-Trent · Since 1846',
+        'tagline' => 'Clay, glass, wood & human hands.',
+        'intro' => 'Clay, glass and wood. Three ways to see the work of human hands.',
+        'visitImg' => 'bottle kiln gladstone pottery',
         'summary' => 'A museum of making in the heart of the Potteries. See it made, learn to make it, take it home.',
         'featured' => ['exhibitions:fire-and-form', 'exhibitions:liquid-light', 'exhibitions:the-mended-chair'],
         'blocks' => [
@@ -233,6 +238,7 @@ return [
 
     'siteSettings' => [
         'summary' => 'The Kiln House is a fictional museum created to showcase Craft CMS 6. All content is invented.',
+        'admission' => 'Permanent collection: free entry.',
         'contactEmail' => 'hello@thekilnhouse.example',
         'locationName' => 'Saggar Lane, Stoke-on-Trent',
         'latitude' => 53.0027,

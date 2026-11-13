@@ -1,0 +1,6 @@
+{% extends '_twig/_layouts/listing' %}
+{% set pageTitle = 'Events & workshops' %}
+{% set section = 'events' %}
+{% set ordering = 'eventDate asc' %}
+{% set criteria = {eventDate: '>= ' ~ now|date('Y-m-d')} %}
+{% set intro = 'Watch a maker at work. Try a new skill. Spend a little longer in the galleries.' %}

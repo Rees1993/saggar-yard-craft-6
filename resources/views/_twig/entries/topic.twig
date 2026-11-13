@@ -1,1 +1,9 @@
-{% include '_twig/entries/_placeholder' %}
+{% extends '_twig/_layouts/entry' %}
+{% block entryContent %}
+{% paginate entries({section: ['exhibitions', 'events', 'news'], relatedTo: {targetElement: entry, field: 'topics'}, limit: 6}) as pageInfo, items %}
+<section class="wrap py-16 md:py-30">
+    <h2 class="mb-8 font-serif text-title text-balance">Explore {{ entry.title|lower }}</h2>
+    {% include '_twig/_partials/card-grid' with {items: items, empty: 'More stories on this topic are on their way.'} only %}
+    {% include '_twig/_partials/pagination' %}
+</section>
+{% endblock %}

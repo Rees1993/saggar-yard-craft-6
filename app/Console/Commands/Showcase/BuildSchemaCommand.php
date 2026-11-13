@@ -51,6 +51,8 @@ class BuildSchemaCommand extends Command
     /** @var array<string, EntryType> */
     private array $entryTypes = [];
 
+    private const array SEARCHABLE_FIELDS = ['summary', 'body', 'heading', 'quote', 'locationName', 'pageBuilder'];
+
     public function handle(Fields $fieldsService, EntryTypes $entryTypesService, Sections $sectionsService, Volumes $volumes): int
     {
         // 1. Assets volume on the Laravel `public` disk (storage/app/public → /storage).
@@ -86,6 +88,7 @@ class BuildSchemaCommand extends Command
         $this->field($fieldsService, 'longitude', Number::class, 'Longitude', ['decimals' => 6, 'min' => -180, 'max' => 180]);
         $this->field($fieldsService, 'nationality', Country::class, 'Country');
         $this->field($fieldsService, 'featured', Lightswitch::class, 'Featured');
+        $this->field($fieldsService, 'permanent', Lightswitch::class, 'Permanent', ['onLabel' => 'Permanent collection', 'offLabel' => 'Temporary exhibition']);
         $this->field($fieldsService, 'contactEmail', Email::class, 'Contact email');
         $this->field($fieldsService, 'openingHours', Table::class, 'Opening hours', [
             'columns' => [
@@ -103,6 +106,13 @@ class BuildSchemaCommand extends Command
             'defaults' => [],
             'addRowLabel' => 'Add link',
         ]);
+
+        // Home + site-wide facts that every renderer reads from Craft rather than hard-coding.
+        $this->field($fieldsService, 'eyebrow', PlainText::class, 'Eyebrow');
+        $this->field($fieldsService, 'tagline', PlainText::class, 'Tagline');
+        $this->field($fieldsService, 'intro', PlainText::class, 'Intro', ['multiline' => true, 'initialRows' => 2]);
+        $this->field($fieldsService, 'admission', PlainText::class, 'Admission');
+        $this->field($fieldsService, 'visitImage', Assets::class, 'Visit image', ['sources' => [$imagesSource], 'maxRelations' => 1, 'defaultUploadLocationSource' => $imagesSource, 'viewMode' => 'large']);
 
         // 2b. Image credits on the volume's own layout (alt text is native to assets).
         $this->field($fieldsService, 'credit', PlainText::class, 'Credit', ['multiline' => true, 'initialRows' => 2]);
@@ -197,10 +207,11 @@ class BuildSchemaCommand extends Command
         $this->addToMatrix($fieldsService, 'pageBuilder', 'relatedBlock');
 
         $this->addToLayout($entryTypesService, 'home', ['featuredEntries']);
-        $this->addToLayout($entryTypesService, 'exhibition', ['artists', 'topics']);
+        $this->addToLayout($entryTypesService, 'exhibition', ['artists', 'topics', 'permanent']);
         $this->addToLayout($entryTypesService, 'event', ['exhibition', 'topics']);
         $this->addToLayout($entryTypesService, 'newsArticle', ['topics', 'relatedEntries']);
-        $this->addToLayout($entryTypesService, 'siteSettings', ['navigation']);
+        $this->addToLayout($entryTypesService, 'siteSettings', ['navigation', 'admission']);
+        $this->addToLayout($entryTypesService, 'home', ['heading', 'eyebrow', 'tagline', 'intro', 'visitImage']);
 
         // 6. Repair: title-bearing entry types created before the Title element was added.
         foreach (['home', 'exhibition', 'event', 'newsArticle', 'artist', 'page', 'topic', 'siteSettings'] as $handle) {
@@ -228,6 +239,11 @@ class BuildSchemaCommand extends Command
     private function field(Fields $fields, string $handle, string $type, string $name, array $settings = []): FieldInterface
     {
         if ($existing = $fields->getFieldByHandle($handle)) {
+            if (in_array($handle, self::SEARCHABLE_FIELDS, true) && ! $existing->searchable) {
+                $existing->searchable = true;
+                $this->save("field $handle (+search)", fn () => $fields->saveField($existing), $existing);
+            }
+
             $this->line("  · field <info>$handle</info> exists");
 
             return $this->fields[$handle] = $existing;
@@ -236,7 +252,13 @@ class BuildSchemaCommand extends Command
         $entryTypes = $settings['entryTypes'] ?? null;
         unset($settings['entryTypes']);
 
-        $field = $fields->createField(['type' => $type, 'name' => $name, 'handle' => $handle, ...$settings]);
+        $field = $fields->createField([
+            'type' => $type,
+            'name' => $name,
+            'handle' => $handle,
+            'searchable' => in_array($handle, self::SEARCHABLE_FIELDS, true),
+            ...$settings,
+        ]);
 
         if ($entryTypes !== null && $field instanceof Matrix) {
             $field->setEntryTypes($entryTypes);

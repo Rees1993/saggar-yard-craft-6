@@ -1,0 +1,17 @@
+{#- Database-free layout for _503/_error: no element queries, no site lookups, so it still renders
+    when the error *is* the database. Keep it visually aligned with base.twig. -#}
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ pageTitle }} · {{ showcase.name }}</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#f6f0e6">
+    {{ vite(['resources/css/app.css']) }}
+</head>
+<body class="bg-paper font-sans leading-normal text-ink antialiased">
+    <header class="pt-4 md:pt-6"><div class="wrap flex min-h-18 items-center rounded bg-surface px-4 py-3 md:min-h-20 md:px-6"><a class="text-[clamp(1.125rem,5.6vw,1.375rem)] leading-[0.95] font-[650] tracking-[-0.03em] uppercase md:text-2xl lg:text-[1.625rem]" href="/">{{ showcase.name }}</a></div></header>
+    <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+</body>
+</html>

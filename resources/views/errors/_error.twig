@@ -1,0 +1,3 @@
+{% extends '_twig/_layouts/minimal' %}
+{% set pageTitle = 'Something went wrong' %}
+{% block content %}<section class="wrap min-h-[65svh] py-24"><p class="mb-6 text-eyebrow uppercase">{{ showcase.name }}</p><h1 class="font-serif text-display text-balance">Something went wrong.</h1><p class="mt-6">Please try again in a moment.</p>{% include '_twig/_partials/button' with {href: '/', label: 'Back to the museum', class: 'mt-8'} only %}</section>{% endblock %}

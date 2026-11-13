@@ -1,0 +1,4 @@
+{% set templates = ['textBlock', 'imageBlock', 'galleryBlock', 'quoteBlock', 'ctaBlock', 'videoBlock', 'mapBlock', 'hoursBlock', 'relatedBlock'] %}
+{% for block in blocks %}
+    {% if block.type.handle in templates %}{% include '_twig/_blocks/' ~ block.type.handle with {block: block, poster: poster ?? null} only %}{% endif %}
+{% endfor %}

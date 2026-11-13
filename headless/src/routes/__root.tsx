@@ -33,11 +33,11 @@ function NotFound() {
     return (
         <>
             <Switcher showcase={showcaseFor(pathname)} />
-            <main className="placeholder">
-                <p className="eyebrow">404</p>
-                <h1 className="display">Page not found</h1>
-                <p className="lede">
-                    Nothing lives at <code>{pathname}</code>.
+            <main className="wrap flex min-h-[80vh] max-w-3xl flex-col justify-center gap-6 py-16">
+                <p className="text-eyebrow text-kiln uppercase">404</p>
+                <h1 className="font-serif text-display text-balance">Page not found</h1>
+                <p className="text-lg text-muted">
+                    Nothing lives at <code className="rounded bg-surface px-1.5 py-0.5 text-ink">{pathname}</code>.
                 </p>
             </main>
         </>
@@ -50,7 +50,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
             <head>
                 <HeadContent />
             </head>
-            <body>
+            <body className="bg-paper font-sans leading-normal text-ink antialiased">
                 {children}
                 <Scripts />
             </body>

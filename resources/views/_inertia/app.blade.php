@@ -11,7 +11,7 @@
         <title>{{ config('showcase.name') }} · Inertia</title>
     </x-inertia::head>
 </head>
-<body>
+<body class="bg-paper font-sans leading-normal text-ink antialiased">
     <x-inertia::app />
 </body>
 </html>

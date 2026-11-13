@@ -1,7 +1,7 @@
 handle: locationName
 instructions: null
 name: 'Location name'
-searchable: false
+searchable: true
 settings:
   byteLimit: null
   charLimit: null

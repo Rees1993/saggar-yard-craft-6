@@ -1,1 +1,7 @@
-{% include '_twig/entries/_placeholder' %}
+{% extends '_twig/_layouts/entry' %}
+{% block facts %}<p class="mt-7">{% if entry.permanent %}Permanent collection{% else %}{% if entry.startDate %}<time datetime="{{ entry.startDate|date('Y-m-d') }}">{{ entry.startDate|date('j F Y') }}</time>{% endif %}{% if entry.endDate %} — <time datetime="{{ entry.endDate|date('Y-m-d') }}">{{ entry.endDate|date('j F Y') }}</time>{% endif %}{% endif %}</p>{% endblock %}
+{% block entryContent %}
+{% include '_twig/_partials/builder' with {blocks: entry.pageBuilder.all(), poster: entryImage} only %}
+{% include '_twig/_partials/card-section' with {heading: 'Meet the makers', items: entry.artists.all()} only %}
+{% include '_twig/_partials/card-section' with {heading: 'Alongside the exhibition', items: entries({section: 'events', relatedTo: {targetElement: entry, field: 'exhibition'}, orderBy: 'eventDate asc'}).all()} only %}
+{% endblock %}

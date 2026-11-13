@@ -1,0 +1,9 @@
+{% set link = block.linkField %}
+{% set href = link ? link.getUrl(false) : '' %}
+<section class="wrap py-16 md:py-30">
+    <div class="md:grid md:grid-cols-[1.5fr_1fr] md:items-start md:gap-x-16 md:gap-y-6">
+        <h2 class="mb-6 font-serif text-title text-balance md:row-span-2 md:mb-0">{{ block.heading }}</h2>
+        {% if block.summary %}<p class="text-xl">{{ block.summary }}</p>{% endif %}
+        {% if href %}{% include '_twig/_partials/button' with {href: href, label: link.getLabel(true) ?: (link.element.title ?? 'Find out more'), class: 'mt-8 md:mt-0 md:justify-self-start'} only %}{% endif %}
+    </div>
+</section>

@@ -1,0 +1,12 @@
+{#- Primary action. Renders <a> when `href` is set, otherwise a submit <button>.
+    variant: primary (default) | inverse (on the dark footer). `class` adds layout classes only (margins, alignment). -#}
+{%- set colours = {
+    primary: 'bg-kiln text-paper hover:bg-ink',
+    inverse: 'bg-kiln text-paper hover:bg-paper hover:text-ink',
+}[variant ?? 'primary'] -%}
+{%- set classes = 'group inline-flex min-h-12 items-center justify-center gap-2.5 rounded py-3 pr-5 pl-5.5 text-ui font-medium motion-safe:transition-colors ' ~ colours ~ ((class ?? null) ? ' ' ~ class) -%}
+{%- if href ?? null -%}
+<a class="{{ classes }}" href="{{ href }}">{{ label }}{{ include('_twig/_partials/arrow', {}, false) }}</a>
+{%- else -%}
+<button class="{{ classes }}" type="submit">{{ label }}{{ include('_twig/_partials/arrow', {}, false) }}</button>
+{%- endif -%}

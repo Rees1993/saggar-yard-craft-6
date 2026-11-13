@@ -1,0 +1,24 @@
+{% extends '_twig/_layouts/base' %}
+{% set pageTitle = 'Search' %}
+{% set noindex = true %}
+{% set q = app('request').query('q', '') %}
+{% set q = q is iterable ? '' : q|trim|slice(0, 200) %}
+{% block content %}
+<header class="wrap py-12 motion-safe:animate-enter md:pt-16 md:pb-20">
+    <p class="mb-6 text-eyebrow uppercase">Explore the museum</p><h1 class="mb-6 font-serif text-display text-balance">Search</h1>
+    <form class="mt-10 max-w-190" action="{{ url('search') }}" method="get">
+        <label class="mb-3 block" for="search-query">Search exhibitions, events, makers and stories</label>
+        <div class="flex flex-col gap-4 md:flex-row"><input class="w-full min-w-0 flex-1 rounded border border-current bg-transparent p-4" id="search-query" name="q" type="search" value="{{ q }}" maxlength="200" placeholder="Try ceramics or glass">{% include '_twig/_partials/button' with {label: 'Search'} only %}</div>
+    </form>
+</header>
+<section class="wrap pb-30" aria-label="Search results">
+{% if q != '' %}
+    {% paginate entries({section: ['exhibitions', 'events', 'news', 'artists', 'pages', 'topics'], search: q, orderBy: 'score', limit: 6}) as pageInfo, items %}
+    <h2 class="mb-8 font-serif text-card leading-[1.1] text-balance">{{ pageInfo.total }} {{ pageInfo.total == 1 ? 'result' : 'results' }} for “{{ q }}”</h2>
+    {% include '_twig/_partials/card-grid' with {items: items, empty: 'No matches yet. Try a maker’s name, a material or a shorter search.'} only %}
+    {% include '_twig/_partials/pagination' %}
+{% else %}
+    <p>Enter a word or phrase to explore the collection.</p>
+{% endif %}
+</section>
+{% endblock %}

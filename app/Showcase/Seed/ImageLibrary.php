@@ -39,6 +39,9 @@ class ImageLibrary
     /** @var array<string, int> query => asset id (this run) */
     private array $assets = [];
 
+    /** @var array<string, string> query => hand-picked Commons file title (database/seeders/showcase/images.php) */
+    private array $pins = [];
+
     /** @var array<string, true> Commons titles already used */
     private array $used = [];
 
@@ -58,6 +61,12 @@ class ImageLibrary
             }
         }
 
+        $pinsPath = database_path('seeders/showcase/images.php');
+        $this->pins = File::exists($pinsPath) ? require $pinsPath : [];
+        foreach ($this->pins as $title) {
+            $this->used[$title] = true; // never let a search pick a file that's pinned to another query
+        }
+
         if (File::exists($this->missesPath())) {
             $this->misses = array_fill_keys(json_decode(File::get($this->missesPath()), true) ?: [], true);
         }
@@ -72,12 +81,24 @@ class ImageLibrary
             return $this->assets[$query];
         }
 
-        if (isset($this->misses[$query])) {
+        $item = $this->manifest[$query] ?? null;
+        $pin = $this->pins[$query] ?? null;
+
+        // A hand-picked file wins over search results and earlier misses (re-downloaded when the pin changes).
+        if ($pin !== null && ($item['title'] ?? null) !== $pin) {
+            // Never fall back to search for a pinned query: keep the previous image and warn instead.
+            $item = $this->fetch($query, $query, $pin) ?? $item;
+            if (($item['title'] ?? null) !== $pin) {
+                ($this->log)("  ! couldn't download pinned “{$pin}” (Commons rate limit?) — re-run later");
+            }
+            if ($item === null) {
+                return null;
+            }
+        } elseif ($item === null && isset($this->misses[$query])) {
             return null;
         }
 
         // Fall back to shorter queries ("wood fired stoneware jar" → "wood fired stoneware" → "wood fired").
-        $item = $this->manifest[$query] ?? null;
         $words = explode(' ', $query);
         for ($n = count($words); $item === null && $n >= 2; $n--) {
             $item = $this->fetch(implode(' ', array_slice($words, 0, $n)), $query);
@@ -86,7 +107,7 @@ class ImageLibrary
         // A manifest entry whose file was deleted from the cache gets re-fetched.
         if ($item !== null && ! File::exists($this->cacheDir.'/'.$item['file'])) {
             unset($this->manifest[$query]);
-            $item = $this->fetch($query);
+            $item = $pin !== null ? $this->fetch($query, $query, $pin) : $this->fetch($query);
         }
 
         if ($item === null) {
@@ -131,17 +152,20 @@ class ImageLibrary
     }
 
     /**
+     * Search Commons for $query, or fetch exactly $pinnedTitle (licence and format are still checked).
+     *
      * @return array{file: string, title: string, alt: string, credit: string}|null
      */
-    private function fetch(string $query, ?string $cacheKey = null): ?array
+    private function fetch(string $query, ?string $cacheKey = null, ?string $pinnedTitle = null): ?array
     {
+        $lookup = $pinnedTitle !== null
+            ? ['titles' => $pinnedTitle]
+            : ['generator' => 'search', 'gsrnamespace' => 6, 'gsrsearch' => "$query filetype:bitmap", 'gsrlimit' => 15];
+
         $response = $this->request(self::API, [
             'action' => 'query',
             'format' => 'json',
-            'generator' => 'search',
-            'gsrnamespace' => 6,
-            'gsrsearch' => "$query filetype:bitmap",
-            'gsrlimit' => 15,
+            ...$lookup,
             'prop' => 'imageinfo',
             'iiprop' => 'url|extmetadata|size|mime',
             'iiurlwidth' => 1280, // a standard Commons thumbnail step (pre-rendered, not rate-limited like arbitrary widths)
@@ -152,14 +176,14 @@ class ImageLibrary
 
         $pages = collect($response->json('query.pages', []))
             ->sortBy('index')
-            ->map(function (array $page): ?array {
+            ->map(function (array $page) use ($pinnedTitle): ?array {
                 $info = $page['imageinfo'][0] ?? null;
                 $meta = $info['extmetadata'] ?? [];
                 $licence = trim(strip_tags($meta['LicenseShortName']['value'] ?? ''));
 
                 if (! $info || ! in_array($info['mime'] ?? '', ['image/jpeg', 'image/png'], true)
                     || ($info['width'] ?? 0) < 1200 || ($info['width'] ?? 0) <= ($info['height'] ?? 0)
-                    || ! preg_match(self::LICENCES, $licence) || isset($this->used[$page['title']])) {
+                    || ! preg_match(self::LICENCES, $licence) || ($pinnedTitle === null && isset($this->used[$page['title']]))) {
                     return null;
                 }
 
@@ -179,6 +203,10 @@ class ImageLibrary
 
         $pick = $pages->first();
         if (! $pick) {
+            if ($pinnedTitle !== null) {
+                ($this->log)("  ! pinned file “{$pinnedTitle}” is missing or no longer openly licensed");
+            }
+
             return null;
         }
 

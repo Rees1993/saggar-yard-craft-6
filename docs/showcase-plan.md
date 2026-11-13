@@ -116,10 +116,21 @@ Name: **The Kiln House**, a museum of making in Stoke-on-Trent.
 - Review fixes (2026-11-12): pass 2 now runs for entries created in the current run (it used to rely on a 30-minute window, which broke resuming after a crash). Singles are no longer overwritten on re-runs. PNGs keep their extension. Image misses are cached in `misses.json`, so a re-run is offline (about 2 s). The author is the first admin, not user ID 1.
 - **Done when:** the CP shows a fully populated site, and GraphiQL can query every section. ✅
 
-### Phase 2 — Twig (reference implementation)
-- Native Craft routing (section URI formats → `_twig/entries/{type}`), layouts, page builder partials, pagination, search, 404, SEO meta.
-- This is the canonical markup that the others match.
-- **Done when:** every route in the parity contract renders and passes a manual design review.
+### Phase 2 — Twig (reference implementation) ✅ done 2026-11-12, reviewed and fixed 2026-11-13
+- Every route in the parity contract renders through native Craft routing: shared layouts, cards, breadcrumbs, nested pages, related content, six-item pagination, search (empty/malformed/XSS-safe) and all nine Matrix blocks. The map progressively enhances an OpenStreetMap embed with lazily loaded Leaflet.
+- Design: BYQ Supply's Culture Exchange used as **inspiration and foundation** (poster hero, programme rows, closing wordmark; Inter Tight + Playfair Display). Palette refreshed on 2026-11-13 to our own "slip and fire": bisque paper, iron-oxide ink, **terracotta** `#ad4420` actions and events band, and **pale slip** quote bands. The hero is now light (BYQ's teal, lilac and mint are gone). It will be reworked into an original identity before launch. Notes: `docs/design/art-direction.md`.
+- **Review fixes (2026-11-13):**
+  - Removed the vendored motion/moments libraries, whose `.btn--primary:hover` rule dropped button contrast to 1.6:1. The effects actually used are now plain CSS.
+  - Removed the checker's fake meta tags and dead fonts and templates; `.taste-skill/` is gitignored.
+  - Eager-loaded images and transforms against one shared transform contract. Query counts: listings 66 → 22, exhibition 122 → 47, home 61 → 36.
+  - Moved home facts and the visit image into Craft fields (`heading`, `eyebrow`, `tagline`, `intro`, `visitImage`, `admission`). The asset is no longer looked up by filename.
+  - Upcoming-only, date-sorted event programmes. Card dates show the year.
+  - `?page=` past the end is a 404, and `/index` is gone. Canonicals use `entry.url`.
+  - Links skip disabled targets. `og:image` is a 1200×630 crop. `srcset` covers 480/960/1600.
+  - `_503`/`_error` render without a database (proved by a test with an unreachable DB).
+  - `ddev composer test` runs the 29 tests (183 assertions) instead of skipping 27 of them.
+- Still open (Phase 6): contact form, cross-renderer screenshot parity suite, an accessibility/performance comparison, and the rest of the original visual identity (hero treatment, signature details). Done 2026-11-13: the renderer switcher moved to a sticky top bar on every page, and exhibitions gained a `permanent` flag. Also 2026-11-13: all styling moved to Tailwind 4 utilities and template partials (theme tokens in `app.css`, no component CSS), checked pixel-for-pixel against the previous build. Corners are 4px everywhere.
+- **Done when:** every route in the parity contract renders and passes a manual design review. ✅
 
 ### Phase 3 — Blade
 - Domain group + controllers, Blade components mirroring the Twig partials (`<x-builder.block :block="$block"/>`), Craft directives (`@craftHead`, `@craftCache`, `@craftPaginate`).

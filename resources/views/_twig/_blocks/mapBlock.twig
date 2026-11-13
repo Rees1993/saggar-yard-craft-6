@@ -1,0 +1,9 @@
+{#- museum.js swaps the OpenStreetMap iframe for a lazily loaded Leaflet map when it scrolls near the viewport. -#}
+<section class="wrap py-16 md:py-30">
+    <h2 class="mb-8 font-serif text-title text-balance">Find us</h2>
+    <p class="text-[1.375rem]">{{ block.locationName }}</p>
+    <div class="my-6 h-105" data-museum-map data-latitude="{{ block.latitude }}" data-longitude="{{ block.longitude }}" data-label="{{ block.locationName }}" role="region" aria-label="Map showing {{ block.locationName }}">
+        <iframe class="size-full border-0" title="Map showing {{ block.locationName }}" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox={{ block.longitude - 0.012 }},{{ block.latitude - 0.007 }},{{ block.longitude + 0.012 }},{{ block.latitude + 0.007 }}&amp;layer=mapnik&amp;marker={{ block.latitude }},{{ block.longitude }}"></iframe>
+    </div>
+    <p><a class="group inline-flex items-center gap-2 hover:underline" href="https://www.openstreetmap.org/?mlat={{ block.latitude }}&amp;mlon={{ block.longitude }}#map=16/{{ block.latitude }}/{{ block.longitude }}">Get directions on OpenStreetMap{{ include('_twig/_partials/arrow', {}, false) }}</a></p>
+</section>

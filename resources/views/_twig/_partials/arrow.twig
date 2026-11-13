@@ -1,0 +1,8 @@
+{#- Decorative arrow icon (the link text carries the meaning). It nudges when its `group` ancestor is hovered.
+    direction: right (default) | left | down. `class` adds layout classes (e.g. a margin). -#}
+{%- set motion = {
+    right: 'group-hover:translate-x-0.75 group-focus-visible:translate-x-0.75',
+    left: 'rotate-180 group-hover:-translate-x-0.75 group-focus-visible:-translate-x-0.75',
+    down: 'rotate-90 group-hover:translate-y-0.75 group-focus-visible:translate-y-0.75',
+}[direction ?? 'right'] -%}
+<svg class="size-[1.15em] shrink-0 motion-safe:transition-transform {{ motion }}{{ (class ?? null) ? ' ' ~ class }}" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.5 10h12.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
