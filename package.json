@@ -3,16 +3,29 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
-        "dev": "vite"
+        "build": "npm run routes && vite build && vite build --ssr && node scripts/restart-local-ssr.mjs",
+        "dev": "npm run routes && vite",
+        "typecheck": "npm run routes && tsc --noEmit",
+        "routes": "php artisan wayfinder:generate --skip-actions --skip-database --with-form",
+        "test:ui": "node --test tests/js/*.test.mjs",
+        "test:browser": "npx playwright test",
+        "test:parity": "npx playwright test tests/browser/parity.spec.mjs",
+        "audit:quality": "node scripts/quality/audit.mjs",
+        "audit:lighthouse": "node scripts/quality/lighthouse.mjs"
     },
     "devDependencies": {
+        "@axe-core/playwright": "^4.14.0",
+        "@inertiajs/vite": "^3.11.0",
+        "@playwright/test": "^1.65.1",
         "@tailwindcss/vite": "^4.0.0",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
         "@vitejs/plugin-react": "^6.3.0",
         "concurrently": "^10.0.3",
         "laravel-vite-plugin": "^3.0.0",
+        "lighthouse": "^13.6.0",
+        "pixelmatch": "^8.0.0",
+        "pngjs": "^7.0.0",
         "tailwindcss": "^4.0.0",
         "typescript": "^7.0.2",
         "vite": "^8.0.0"

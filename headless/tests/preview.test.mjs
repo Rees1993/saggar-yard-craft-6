@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'vite';
+
+test('native preview credentials stay on the fixed GraphQL request and ordinary requests stay clean',async t=>{
+    const server=await createServer({configFile:false,optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
+    t.after(()=>server.close());
+    const {graphql,previewFromUrl}=await server.ssrLoadModule('/src/graphql.server.ts');
+    const oldUrl=process.env.GRAPHQL_URL,oldToken=process.env.GRAPHQL_TOKEN;
+    process.env.GRAPHQL_URL='https://cms.example/api';process.env.GRAPHQL_TOKEN='permanent-secret';
+    t.after(()=>{if(oldUrl===undefined)delete process.env.GRAPHQL_URL;else process.env.GRAPHQL_URL=oldUrl;if(oldToken===undefined)delete process.env.GRAPHQL_TOKEN;else process.env.GRAPHQL_TOKEN=oldToken;});
+    const token='a'.repeat(32);
+    assert.equal(previewFromUrl(new URL('https://headless.example/about?token[]=bad')),undefined);
+    assert.equal(previewFromUrl(new URL('https://headless.example/about?token=bad')),undefined);
+    const preview=previewFromUrl(new URL(`https://headless.example/about?token=${token}&x-craft-live-preview=encrypted-marker&upstream=https://evil.example`));
+    assert.deepEqual(preview,{token,marker:'encrypted-marker'});
+    const calls=[];
+    t.mock.method(globalThis,'fetch',async (url,options)=>{calls.push({url,options});return new Response(JSON.stringify({data:{ok:true}}));});
+    const document={kind:'Document',definitions:[]};
+    await graphql(document,{},preview);
+    await graphql(document,{});
+    assert.equal(calls[0].url,'https://cms.example/api');
+    assert.equal(calls[0].options.headers['X-Craft-Token'],token);
+    assert.equal(calls[0].options.headers['X-Craft-Preview-Token'],'encrypted-marker');
+    assert.equal(calls[0].options.headers.Authorization,'Bearer permanent-secret');
+    assert.equal(calls[0].options.redirect,'error');
+    assert.equal(calls[0].options.cache,'no-store');
+    assert.equal(calls[1].options.headers['X-Craft-Token'],undefined);
+    assert.equal(calls[1].options.headers['X-Craft-Preview-Token'],undefined);
+    assert.equal(calls[0].options.body.includes(token),false);
+});

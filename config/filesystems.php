@@ -41,6 +41,8 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
+            // Headless images must use static disk URLs, never a PHP transform action.
+            'asset_transformer' => ['driver' => 'craft', 'generate_transforms_before_page_load' => true],
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,

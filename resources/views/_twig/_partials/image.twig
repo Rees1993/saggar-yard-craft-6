@@ -3,12 +3,13 @@
     `class` styles the <img>; the focal point is an inline style because it's per-image data. -#}
 {%- if image -%}
 {%- set spec = config('showcase.images') -%}
+{%- set placeholder = image.placeholderDataUrl -%}
 {%- set src = {width: spec.default_width, format: spec.format, quality: spec.quality} -%}
 <img src="{{ image.getUrl(src) }}"
     srcset="{{ image.getSrcset(spec.widths|map(w => w ~ 'w'), src) }}"
     sizes="{{ sizes ?? '100vw' }}"
     width="{{ image.getWidth(src) }}" height="{{ image.getHeight(src) }}"
-    style="object-position: {{ position ?? image.getFocalPoint(true) ?? '50% 50%' }};"
+    style="object-position: {{ position ?? image.getFocalPoint(true) ?? '50% 50%' }};{% if placeholder %} background-image: url('{{ placeholder }}');{% endif %}"
     alt="{{ image.alt ?? '' }}" loading="{{ (eager ?? false) ? 'eager' : 'lazy' }}"{% if eager ?? false %} fetchpriority="high"{% endif %}
-    decoding="async"{% if class ?? null %} class="{{ class }}"{% endif %}>
+    decoding="async" class="bg-cover{{ (class ?? null) ? ' ' ~ class }}">
 {%- endif -%}

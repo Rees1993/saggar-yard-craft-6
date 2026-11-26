@@ -19,6 +19,9 @@
 /public/build
 /public/fonts-manifest.dev.json
 /public/hot
+/bootstrap/ssr
+/resources/js/routes
+/resources/js/wayfinder
 /public/storage
 /public/vendor/craft
 /storage/*.key
@@ -29,3 +32,10 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /.taste-skill/
+
+# Browser verification artifacts
+/test-results/
+/playwright-report/
+
+# Railway saved plans may contain resolved runtime variables.
+/railway-plan*.json

@@ -1,0 +1,20 @@
+/* Keep controls and attribution readable over any tile. */
+[data-museum-map] .leaflet-container .leaflet-control-attribution,
+[data-museum-map] .leaflet-control-zoom a {
+    background: var(--color-paper);
+    color: var(--color-ink);
+}
+
+[data-museum-map] .leaflet-control-attribution a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+[data-museum-map] .leaflet-control-zoom a:not(.leaflet-disabled):hover {
+    background: var(--color-surface);
+    color: var(--color-ink);
+}
+
+[data-museum-map] .leaflet-control-zoom a.leaflet-disabled {
+    color: var(--color-muted);
+}

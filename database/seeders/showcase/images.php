@@ -2,7 +2,7 @@
 
 /**
  * Hand-picked Wikimedia Commons files for seed image queries (query => Commons file title).
- * Queries listed here bypass search; everything else uses the first suitable search result.
+ * Reviewed image alternatives in image-alt.php also pin their source file. Unlisted queries use the first suitable search result.
  */
 return [
     'pottery studio shelves bisque' => 'File:Reheating molten glass Wave Murano Glass Murano 01.jpg', // why: home hero needs a vivid hi-res close-up, not a grainy 1936 B&W scan

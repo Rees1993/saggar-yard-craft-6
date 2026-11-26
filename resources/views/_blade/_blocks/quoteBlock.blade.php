@@ -1,0 +1,1 @@
+<section class="bg-clay py-16 md:py-30"><div class="wrap"><blockquote class="mx-auto max-w-260"><p class="font-serif text-quote">“{{ $block['quote'] }}”</p>@if ($block['attribution'])<footer class="mt-8 text-sm">— {{ $block['attribution'] }}</footer>@endif</blockquote></div></section>

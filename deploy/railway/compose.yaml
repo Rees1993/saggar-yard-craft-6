@@ -1,0 +1,59 @@
+# Local proof of the production image; never provisions or deploys Railway resources.
+services:
+  database:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: showcase
+      POSTGRES_USER: showcase
+      POSTGRES_PASSWORD: local-test-only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U showcase -d showcase"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    volumes:
+      - database:/var/lib/postgresql
+  web:
+    image: craft-showcase:phase7-local
+    build:
+      context: ../..
+      args:
+        APP_URL: http://showcase.localhost:8090
+        PRIMARY_SITE_URL: http://twig.showcase.localhost:8090
+        BLADE_URL: http://blade.showcase.localhost:8090
+        INERTIA_URL: http://inertia.showcase.localhost:8090
+        HEADLESS_URL: http://headless.showcase.localhost:8090
+    ports:
+      - "127.0.0.1:8090:8080"
+    env_file: .env
+    environment:
+      APP_URL: http://showcase.localhost:8090
+      PRIMARY_SITE_URL: http://twig.showcase.localhost:8090
+      BLADE_URL: http://blade.showcase.localhost:8090
+      INERTIA_URL: http://inertia.showcase.localhost:8090
+      HEADLESS_URL: http://headless.showcase.localhost:8090
+      DB_CONNECTION: pgsql
+      DB_HOST: database
+      DB_PORT: "5432"
+      DB_DATABASE: showcase
+      DB_USERNAME: showcase
+      DB_PASSWORD: local-test-only
+      CACHE_STORE: file
+      SESSION_DRIVER: file
+      QUEUE_CONNECTION: database
+      CRAFT_RUN_QUEUE_AUTOMATICALLY: "true"
+      CRAFT_ALLOW_ADMIN_CHANGES: "false"
+      CRAFT_LICENSE_KEY_PATH: /app/storage/license.key
+      GRAPHQL_URL: http://127.0.0.1:8081/api
+      INERTIA_SSR_THROW_ON_ERROR: "true"
+      SHOWCASE_RUNTIME_CHECKS: "true"
+      SHOWCASE_HEALTHCHECK_HOST: healthcheck.railway.app
+      TRUSTED_PROXIES: "*"
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - storage:/app/storage
+volumes:
+  database:
+  storage:

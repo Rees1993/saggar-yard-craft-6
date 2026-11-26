@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-11-16T17:15:44.207Z",
+  "mode": "built",
+  "browser": "157.0.8103.51",
+  "renderers": [
+    {
+      "renderer": "twig",
+      "url": "https://twig.my-craft-project.ddev.site",
+      "httpStatus": 200,
+      "preload": [
+        {
+          "href": "https://twig.my-craft-project.ddev.site/build/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2",
+          "type": "font/woff2",
+          "crossOrigin": "anonymous"
+        }
+      ],
+      "resources": [
+        {
+          "url": "https://twig.my-craft-project.ddev.site/build/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2",
+          "initiatorType": "link",
+          "decodedBodySize": 44872
+        }
+      ],
+      "fontFaces": [
+        {
+          "family": "Inter Tight Variable",
+          "status": "loaded"
+        }
+      ],
+      "fontUsable": true,
+      "devAssets": false,
+      "requests": [
+        "https://twig.my-craft-project.ddev.site/build/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2"
+      ],
+      "warnings": [],
+      "passed": true
+    },
+    {
+      "renderer": "blade",
+      "url": "https://blade.my-craft-project.ddev.site",
+      "httpStatus": 200,
+      "preload": [
+        {
+          "href": "https://blade.my-craft-project.ddev.site/build/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2",
+          "type": "font/woff2",
+          "crossOrigin": "anonymous"
+        }
+      ],
+      "resources": [
+        {
+          "url": "https://blade.my-craft-project.ddev.site/build/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2",
+          "initiatorType": "link",
+          "decodedBodySize": 44872
+        }
+      ],
+      "fontFaces": [
+        {
+          "family": "Inter Tight Variable",
+          "status": "loaded"
+        }
+      ],
+      "fontUsable": true,
+      "devAssets": false,
+      "requests": [
+        "https://blade.my-craft-project.ddev.site/build/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2"
+      ],
+      "warnings": [],
+      "passed": true
+    },
+    {
+      "renderer": "inertia",
+      "url": "https://inertia.my-craft-project.ddev.site",
+      "httpStatus": 200,
+      "preload": [
+        {
+          "href": "https://inertia.my-craft-project.ddev.site/build/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2",
+          "type": "font/woff2",
+          "crossOrigin": "anonymous"
+        }
+      ],
+      "resources": [
+        {
+          "url": "https://inertia.my-craft-project.ddev.site/build/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2",
+          "initiatorType": "link",
+          "decodedBodySize": 44872
+        }
+      ],
+      "fontFaces": [
+        {
+          "family": "Inter Tight Variable",
+          "status": "loaded"
+        }
+      ],
+      "fontUsable": true,
+      "devAssets": false,
+      "requests": [
+        "https://inertia.my-craft-project.ddev.site/build/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2"
+      ],
+      "warnings": [],
+      "passed": true
+    },
+    {
+      "renderer": "headless",
+      "url": "https://headless.my-craft-project.ddev.site",
+      "httpStatus": 200,
+      "preload": [
+        {
+          "href": "https://headless.my-craft-project.ddev.site/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2",
+          "type": "font/woff2",
+          "crossOrigin": "anonymous"
+        }
+      ],
+      "resources": [
+        {
+          "url": "https://headless.my-craft-project.ddev.site/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2",
+          "initiatorType": "link",
+          "decodedBodySize": 44872
+        }
+      ],
+      "fontFaces": [
+        {
+          "family": "Inter Tight Variable",
+          "status": "loaded"
+        }
+      ],
+      "fontUsable": true,
+      "devAssets": false,
+      "requests": [
+        "https://headless.my-craft-project.ddev.site/assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2"
+      ],
+      "warnings": [],
+      "passed": true
+    }
+  ]
+}

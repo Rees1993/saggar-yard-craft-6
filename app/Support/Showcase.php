@@ -17,9 +17,17 @@ class Showcase
      */
     public static function reservedPaths(): string
     {
+        $alternation = implode('|', array_map(fn (string $s): string => preg_quote($s, '#'), self::nativePathPrefixes()));
+
+        return "(?!(?:$alternation)(?:/|$)).*";
+    }
+
+    /** @return list<string> Paths served outside the public renderer applications. */
+    public static function nativePathPrefixes(): array
+    {
         $config = Cms::config();
 
-        $segments = array_filter([
+        return array_values(array_filter([
             trim((string) $config->cpTrigger, '/'),
             trim((string) $config->actionTrigger, '/'),
             'api',
@@ -29,11 +37,7 @@ class Showcase
             'build',
             'vendor',
             'cpresources',
-        ], fn (string $segment): bool => $segment !== '');
-
-        $alternation = implode('|', array_map(fn (string $s): string => preg_quote($s, '#'), $segments));
-
-        return "(?!(?:$alternation)(?:/|$)).*";
+        ], fn (string $segment): bool => $segment !== ''));
     }
 
     /**

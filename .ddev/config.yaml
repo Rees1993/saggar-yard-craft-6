@@ -15,15 +15,19 @@ database:
     version: "18"
 use_dns_when_possible: true
 composer_version: "2"
-web_environment: []
+web_environment:
+    - INERTIA_SSR_THROW_ON_ERROR=true
 # Vite dev server (HMR) for Twig/Blade/Inertia assets
 web_extra_exposed_ports:
     - name: vite
       container_port: 5173
       http_port: 5172
       https_port: 5173
-# Headless renderer (TanStack Start) — proxied to headless.my-craft-project.ddev.site by .ddev/nginx_full/headless.conf
+# Built Inertia SSR and the headless renderer (proxied by .ddev/nginx_full/headless.conf).
 web_extra_daemons:
+    - name: inertia-ssr
+      command: bash .ddev/inertia-ssr.sh
+      directory: /var/www/html
     - name: headless
       command: npm run dev
       directory: /var/www/html/headless

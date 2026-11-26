@@ -20,6 +20,9 @@ export default defineConfig({
                 fileURLToPath(new URL('.', import.meta.url)),
                 fileURLToPath(new URL('../resources/css', import.meta.url)),
                 fileURLToPath(new URL('../resources/js/ui', import.meta.url)),
+                fileURLToPath(new URL('../resources/js/museum-map.js', import.meta.url)),
+                fileURLToPath(new URL('../resources/js/contact-demo.js', import.meta.url)),
+                fileURLToPath(new URL('../node_modules/@fontsource-variable', import.meta.url)),
             ],
         },
     },
@@ -29,7 +32,7 @@ export default defineConfig({
             '@ui': fileURLToPath(new URL('../resources/js/ui', import.meta.url)),
         },
         // Shared components live outside this package — force a single React copy.
-        dedupe: ['react', 'react-dom'],
+        dedupe: ['react', 'react-dom', 'leaflet'],
     },
     // Nitro builds the production Node server (.output/server/index.mjs) — see TanStack Start hosting docs.
     plugins: [tailwindcss(), tanstackStart(), nitro(), viteReact()],

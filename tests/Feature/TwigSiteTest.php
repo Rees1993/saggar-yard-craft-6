@@ -76,8 +76,9 @@ class TwigSiteTest extends TestCase
 
     public function test_pagination_changes_results_and_preserves_search_terms(): void
     {
-        $first = $this->document($this->page('/events'));
-        $second = $this->document($this->page('/events?page=2'));
+        $fixture = json_decode($this->renderContentFixture('tied-events'), true, flags: JSON_THROW_ON_ERROR);
+        $first = $this->document($fixture['pages'][0]);
+        $second = $this->document($fixture['pages'][1]);
 
         $this->assertSame(6, $first->query('//article')->length);
         $this->assertNotSame($first->evaluate('string((//article)[1]//h2)'), $second->evaluate('string((//article)[1]//h2)'));
@@ -125,7 +126,8 @@ class TwigSiteTest extends TestCase
         $artist = $this->document($this->page('/artists/mara-ellison'));
 
         $this->assertSame(3, $visit->query('//table/tbody/tr')->length);
-        $this->assertStringContainsString('openstreetmap.org', $visit->evaluate('string(//iframe/@src)'));
+        $this->assertSame(1, $visit->query('//main//*[@data-museum-map and @role="region"]')->length);
+        $this->assertStringContainsString('openstreetmap.org', $visit->evaluate('string(//main//a[contains(., "Get directions")]/@href)'));
         $this->assertSame('slow by design', $artist->evaluate('string(//main//strong)'));
     }
 
@@ -140,6 +142,7 @@ class TwigSiteTest extends TestCase
         }
         $this->assertMatchesRegularExpression('~(/storage/|/actions/assets/generate-transform)~', $document->evaluate('string((//main//img)[1]/@src)'));
         $this->assertSame('high', $document->evaluate('string((//main//img)[1]/@fetchpriority)'));
+        $this->assertStringContainsString("background-image: url('data:image/png;base64,", $document->evaluate('string((//main//img)[1]/@style)'));
         $this->assertStringContainsString('object-position: 50% 50%', $document->evaluate('string((//main//img)[1]/@style)'));
     }
 
@@ -149,7 +152,7 @@ class TwigSiteTest extends TestCase
         $process = new Process(
             [PHP_BINARY, base_path('tests/Fixtures/render-twig-error.php'), (string) $status],
             base_path(),
-            ['APP_ENV' => 'local', ...$env],
+            ['APP_ENV' => 'local', 'DB_CONNECTION' => false, 'DB_DATABASE' => false, 'DB_URL' => false, ...$env],
         );
         $process->mustRun();
         $result = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
@@ -211,10 +214,31 @@ class TwigSiteTest extends TestCase
         $this->assertCount(8, array_unique($result['actual']));
     }
 
-    private function renderContentFixture(string $scenario): string
+    #[DataProvider('headings')]
+    public function test_preserves_short_editorial_headings(string $heading): void
+    {
+        $document = $this->document($this->renderContentFixture('heading', $heading));
+        $actual = preg_replace('/\s+/u', ' ', trim($document->evaluate('string(//main//h1)')));
+
+        $this->assertSame($heading, $actual);
+    }
+
+    public static function headings(): array
+    {
+        return [['Welcome'], ['Craft matters']];
+    }
+
+    public function test_upcoming_events_exclude_start_times_earlier_today(): void
+    {
+        $fixture = json_decode($this->renderContentFixture('upcoming-events'), true, flags: JSON_THROW_ON_ERROR);
+
+        $this->assertSame($fixture['expected'], $fixture['actual']);
+    }
+
+    private function renderContentFixture(string $scenario, string $heading = ''): string
     {
         $process = new Process(
-            [PHP_BINARY, base_path('tests/Fixtures/render-twig-content.php'), $scenario],
+            [PHP_BINARY, base_path('tests/Fixtures/render-twig-content.php'), $scenario, $heading],
             base_path(),
             ['APP_ENV' => 'local', 'DB_CONNECTION' => false, 'DB_DATABASE' => false, 'DB_URL' => false],
         );

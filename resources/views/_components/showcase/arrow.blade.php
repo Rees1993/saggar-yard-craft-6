@@ -1,0 +1,3 @@
+@props(['direction' => 'right'])
+@php($motion = ['right' => 'group-hover:translate-x-0.75 group-focus-visible:translate-x-0.75', 'left' => 'rotate-180 group-hover:-translate-x-0.75 group-focus-visible:-translate-x-0.75', 'down' => 'rotate-90 group-hover:translate-y-0.75 group-focus-visible:translate-y-0.75'][$direction])
+<svg {{ $attributes->class(['size-[1.15em] shrink-0 motion-safe:transition-transform', $motion]) }} viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3.5 10h12.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>

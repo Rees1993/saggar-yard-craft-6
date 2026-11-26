@@ -1,0 +1,1915 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-20T20:13:14.194Z",
+  "evidence": "local-lab",
+  "mode": "built",
+  "conditions": {
+    "browser": "158.0.8127.36",
+    "playwright": "1.65.1",
+    "axePlaywright": "4.14.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "locale": "en-GB",
+    "timezone": "Europe/London",
+    "cpuSlowdown": 4,
+    "latencyMs": 150,
+    "downloadBitsPerSecond": 1600000,
+    "uploadBitsPerSecond": 750000,
+    "cache": "new browser context per navigation; application/OS caches warm",
+    "samples": 3,
+    "state": "anonymous, normal motion, no consent or experiment state",
+    "fieldData": "Unavailable: local development domains; no RUM installed.",
+    "sizes": "HTML raw and gzip are body bytes and locally gzip-compressed bytes. Resource decoded/encoded sizes use browser Resource Timing; cross-origin resources without Timing-Allow-Origin may be zero. Not an on-wire total.",
+    "metrics": "LCP/CLS observed for 3 seconds after load; longTaskBlockingMs sums long-task duration over 50ms in that window, not Lighthouse TBT. Menu/navigation timings include browser automation and are not INP."
+  },
+  "renderers": {
+    "twig": {
+      "url": "https://twig.my-craft-project.ddev.site",
+      "route": "/",
+      "samples": 3,
+      "runs": [
+        {
+          "ttfbMs": 586.6999998092651,
+          "domContentLoadedMs": 960.5,
+          "loadMs": 1575,
+          "lcpMs": 1168,
+          "cls": 0.01115166574868659,
+          "longTaskBlockingMs": 15,
+          "resourceBytes": {
+            "decoded": 121742,
+            "encoded": 92793,
+            "jsDecoded": 3910,
+            "cssDecoded": 34556,
+            "timingEntries": 9
+          },
+          "httpStatus": 200,
+          "htmlBytes": {
+            "raw": 43818,
+            "gzip": 10325
+          },
+          "devAssets": false
+        },
+        {
+          "ttfbMs": 629.5,
+          "domContentLoadedMs": 1031,
+          "loadMs": 1633.5999999046326,
+          "lcpMs": 1216,
+          "cls": 0.01115166574868659,
+          "longTaskBlockingMs": 0,
+          "resourceBytes": {
+            "decoded": 121742,
+            "encoded": 92793,
+            "jsDecoded": 3910,
+            "cssDecoded": 34556,
+            "timingEntries": 9
+          },
+          "httpStatus": 200,
+          "htmlBytes": {
+            "raw": 43818,
+            "gzip": 10325
+          },
+          "devAssets": false
+        },
+        {
+          "ttfbMs": 601.1000001430511,
+          "domContentLoadedMs": 1002.4000000953674,
+          "loadMs": 1622.2000000476837,
+          "lcpMs": 1208,
+          "cls": 0.011131832686076839,
+          "longTaskBlockingMs": 0,
+          "resourceBytes": {
+            "decoded": 121742,
+            "encoded": 92793,
+            "jsDecoded": 3910,
+            "cssDecoded": 34556,
+            "timingEntries": 9
+          },
+          "httpStatus": 200,
+          "htmlBytes": {
+            "raw": 43818,
+            "gzip": 10325
+          },
+          "devAssets": false
+        }
+      ],
+      "ttfbMs": {
+        "median": 601.1,
+        "min": 586.7,
+        "max": 629.5
+      },
+      "lcpMs": {
+        "median": 1208,
+        "min": 1168,
+        "max": 1216
+      },
+      "cls": {
+        "median": 0.0112,
+        "min": 0.0111,
+        "max": 0.0112
+      },
+      "domContentLoadedMs": {
+        "median": 1002.4,
+        "min": 960.5,
+        "max": 1031
+      },
+      "loadMs": {
+        "median": 1622.2,
+        "min": 1575,
+        "max": 1633.6
+      },
+      "longTaskBlockingMs": {
+        "median": 0,
+        "min": 0,
+        "max": 15
+      },
+      "htmlBytes": {
+        "raw": {
+          "median": 43818,
+          "min": 43818,
+          "max": 43818
+        },
+        "gzip": {
+          "median": 10325,
+          "min": 10325,
+          "max": 10325
+        }
+      },
+      "resourceBytes": {
+        "decoded": {
+          "median": 121742,
+          "min": 121742,
+          "max": 121742
+        },
+        "encoded": {
+          "median": 92793,
+          "min": 92793,
+          "max": 92793
+        },
+        "jsDecoded": {
+          "median": 3910,
+          "min": 3910,
+          "max": 3910
+        },
+        "cssDecoded": {
+          "median": 34556,
+          "min": 34556,
+          "max": 34556
+        },
+        "timingEntries": {
+          "median": 9,
+          "min": 9,
+          "max": 9
+        }
+      }
+    },
+    "blade": {
+      "url": "https://blade.my-craft-project.ddev.site",
+      "route": "/",
+      "samples": 3,
+      "runs": [
+        {
+          "ttfbMs": 517.4000000953674,
+          "domContentLoadedMs": 907.2999999523163,
+          "loadMs": 1514.3999998569489,
+          "lcpMs": 1104,
+          "cls": 0.011131832686076839,
+          "longTaskBlockingMs": 0,
+          "resourceBytes": {
+            "decoded": 121742,
+            "encoded": 92793,
+            "jsDecoded": 3910,
+            "cssDecoded": 34556,
+            "timingEntries": 9
+          },
+          "httpStatus": 200,
+          "htmlBytes": {
+            "raw": 43795,
+            "gzip": 10322
+          },
+          "devAssets": false
+        },
+        {
+          "ttfbMs": 1204,
+          "domContentLoadedMs": 1723.2000000476837,
+          "loadMs": 2219.7999999523163,
+          "lcpMs": 1788,
+          "cls": 0.08227473435045993,
+          "longTaskBlockingMs": 0,
+          "resourceBytes": {
+            "decoded": 121742,
+            "encoded": 92793,
+            "jsDecoded": 3910,
+            "cssDecoded": 34556,
+            "timingEntries": 9
+          },
+          "httpStatus": 200,
+          "htmlBytes": {
+            "raw": 43795,
+            "gzip": 10322
+          },
+          "devAssets": false
+        },
+        {
+          "ttfbMs": 685.5999999046326,
+          "domContentLoadedMs": 1021.4000000953674,
+          "loadMs": 1642.1000001430511,
+          "lcpMs": 1220,
+          "cls": 0.011131832686076839,
+          "longTaskBlockingMs": 9,
+          "resourceBytes": {
+            "decoded": 121742,
+            "encoded": 92793,
+            "jsDecoded": 3910,
+            "cssDecoded": 34556,
+            "timingEntries": 9
+          },
+          "httpStatus": 200,
+          "htmlBytes": {
+            "raw": 43795,
+            "gzip": 10322
+          },
+          "devAssets": false
+        }
+      ],
+      "ttfbMs": {
+        "median": 685.6,
+        "min": 517.4,
+        "max": 1204
+      },
+      "lcpMs": {
+        "median": 1220,
+        "min": 1104,
+        "max": 1788
+      },
+      "cls": {
+        "median": 0.0111,
+        "min": 0.0111,
+        "max": 0.0823
+      },
+      "domContentLoadedMs": {
+        "median": 1021.4,
+        "min": 907.3,
+        "max": 1723.2
+      },
+      "loadMs": {
+        "median": 1642.1,
+        "min": 1514.4,
+        "max": 2219.8
+      },
+      "longTaskBlockingMs": {
+        "median": 0,
+        "min": 0,
+        "max": 9
+      },
+      "htmlBytes": {
+        "raw": {
+          "median": 43795,
+          "min": 43795,
+          "max": 43795
+        },
+        "gzip": {
+          "median": 10322,
+          "min": 10322,
+          "max": 10322
+        }
+      },
+      "resourceBytes": {
+        "decoded": {
+          "median": 121742,
+          "min": 121742,
+          "max": 121742
+        },
+        "encoded": {
+          "median": 92793,
+          "min": 92793,
+          "max": 92793
+        },
+        "jsDecoded": {
+          "median": 3910,
+          "min": 3910,
+          "max": 3910
+        },
+        "cssDecoded": {
+          "median": 34556,
+          "min": 34556,
+          "max": 34556
+        },
+        "timingEntries": {
+          "median": 9,
+          "min": 9,
+          "max": 9
+        }
+      }
+    },
+    "inertia": {
+      "url": "https://inertia.my-craft-project.ddev.site",
+      "route": "/",
+      "samples": 3,
+      "runs": [
+        {
+          "ttfbMs": 541.4000000953674,
+          "domContentLoadedMs": 2107.5,
+          "loadMs": 2109,
+          "lcpMs": 1144,
+          "cls": 0.011862966168479122,
+          "longTaskBlockingMs": 3,
+          "resourceBytes": {
+            "decoded": 505768,
+            "encoded": 213837,
+            "jsDecoded": 387936,
+            "cssDecoded": 34556,
+            "timingEntries": 14
+          },
+          "httpStatus": 200,
+          "htmlBytes": {
+            "raw": 61107,
+            "gzip": 12949
+          },
+          "devAssets": false
+        },
+        {
+          "ttfbMs": 817.4000000953674,
+          "domContentLoadedMs": 2419.7999999523163,
+          "loadMs": 2421.5,
+          "lcpMs": 1468,
+          "cls": 0.011862966168479122,
+          "longTaskBlockingMs": 2,
+          "resourceBytes": {
+            "decoded": 505768,
+            "encoded": 213837,
+            "jsDecoded": 387936,
+            "cssDecoded": 34556,
+            "timingEntries": 14
+          },
+          "httpStatus": 200,
+          "htmlBytes": {
+            "raw": 61107,
+            "gzip": 12949
+          },
+          "devAssets": false
+        },
+        {
+          "ttfbMs": 607.2000000476837,
+          "domContentLoadedMs": 2254.7999999523163,
+          "loadMs": 2256.2000000476837,
+          "lcpMs": 1252,
+          "cls": 0.011862966168479122,
+          "longTaskBlockingMs": 35,
+          "resourceBytes": {
+            "decoded": 505768,
+            "encoded": 213837,
+            "jsDecoded": 387936,
+            "cssDecoded": 34556,
+            "timingEntries": 14
+          },
+          "httpStatus": 200,
+          "htmlBytes": {
+            "raw": 61107,
+            "gzip": 12949
+          },
+          "devAssets": false
+        }
+      ],
+      "ttfbMs": {
+        "median": 607.2,
+        "min": 541.4,
+        "max": 817.4
+      },
+      "lcpMs": {
+        "median": 1252,
+        "min": 1144,
+        "max": 1468
+      },
+      "cls": {
+        "median": 0.0119,
+        "min": 0.0119,
+        "max": 0.0119
+      },
+      "domContentLoadedMs": {
+        "median": 2254.8,
+        "min": 2107.5,
+        "max": 2419.8
+      },
+      "loadMs": {
+        "median": 2256.2,
+        "min": 2109,
+        "max": 2421.5
+      },
+      "longTaskBlockingMs": {
+        "median": 3,
+        "min": 2,
+        "max": 35
+      },
+      "htmlBytes": {
+        "raw": {
+          "median": 61107,
+          "min": 61107,
+          "max": 61107
+        },
+        "gzip": {
+          "median": 12949,
+          "min": 12949,
+          "max": 12949
+        }
+      },
+      "resourceBytes": {
+        "decoded": {
+          "median": 505768,
+          "min": 505768,
+          "max": 505768
+        },
+        "encoded": {
+          "median": 213837,
+          "min": 213837,
+          "max": 213837
+        },
+        "jsDecoded": {
+          "median": 387936,
+          "min": 387936,
+          "max": 387936
+        },
+        "cssDecoded": {
+          "median": 34556,
+          "min": 34556,
+          "max": 34556
+        },
+        "timingEntries": {
+          "median": 14,
+          "min": 14,
+          "max": 14
+        }
+      }
+    },
+    "headless": {
+      "url": "https://headless.my-craft-project.ddev.site",
+      "route": "/",
+      "samples": 3,
+      "runs": [
+        {
+          "ttfbMs": 286.7999999523163,
+          "domContentLoadedMs": 722.9000000953674,
+          "loadMs": 1985.9000000953674,
+          "lcpMs": 912,
+          "cls": 0.011862966168479122,
+          "longTaskBlockingMs": 1,
+          "resourceBytes": {
+            "decoded": 506236,
+            "encoded": 215554,
+            "jsDecoded": 388416,
+            "cssDecoded": 34544,
+            "timingEntries": 10
+          },
+          "httpStatus": 200,
+          "htmlBytes": {
+            "raw": 53313,
+            "gzip": 11097
+          },
+          "devAssets": false
+        },
+        {
+          "ttfbMs": 331.89999985694885,
+          "domContentLoadedMs": 776.7999999523163,
+          "loadMs": 2037.7000000476837,
+          "lcpMs": 976,
+          "cls": 0.011862966168479122,
+          "longTaskBlockingMs": 17,
+          "resourceBytes": {
+            "decoded": 506236,
+            "encoded": 215554,
+            "jsDecoded": 388416,
+            "cssDecoded": 34544,
+            "timingEntries": 10
+          },
+          "httpStatus": 200,
+          "htmlBytes": {
+            "raw": 53313,
+            "gzip": 11097
+          },
+          "devAssets": false
+        },
+        {
+          "ttfbMs": 179.80000019073486,
+          "domContentLoadedMs": 631.1999998092651,
+          "loadMs": 1872.0999999046326,
+          "lcpMs": 828,
+          "cls": 0.011862966168479122,
+          "longTaskBlockingMs": 4,
+          "resourceBytes": {
+            "decoded": 506236,
+            "encoded": 215554,
+            "jsDecoded": 388416,
+            "cssDecoded": 34544,
+            "timingEntries": 10
+          },
+          "httpStatus": 200,
+          "htmlBytes": {
+            "raw": 53313,
+            "gzip": 11097
+          },
+          "devAssets": false
+        }
+      ],
+      "ttfbMs": {
+        "median": 286.8,
+        "min": 179.8,
+        "max": 331.9
+      },
+      "lcpMs": {
+        "median": 912,
+        "min": 828,
+        "max": 976
+      },
+      "cls": {
+        "median": 0.0119,
+        "min": 0.0119,
+        "max": 0.0119
+      },
+      "domContentLoadedMs": {
+        "median": 722.9,
+        "min": 631.2,
+        "max": 776.8
+      },
+      "loadMs": {
+        "median": 1985.9,
+        "min": 1872.1,
+        "max": 2037.7
+      },
+      "longTaskBlockingMs": {
+        "median": 4,
+        "min": 1,
+        "max": 17
+      },
+      "htmlBytes": {
+        "raw": {
+          "median": 53313,
+          "min": 53313,
+          "max": 53313
+        },
+        "gzip": {
+          "median": 11097,
+          "min": 11097,
+          "max": 11097
+        }
+      },
+      "resourceBytes": {
+        "decoded": {
+          "median": 506236,
+          "min": 506236,
+          "max": 506236
+        },
+        "encoded": {
+          "median": 215554,
+          "min": 215554,
+          "max": 215554
+        },
+        "jsDecoded": {
+          "median": 388416,
+          "min": 388416,
+          "max": 388416
+        },
+        "cssDecoded": {
+          "median": 34544,
+          "min": 34544,
+          "max": 34544
+        },
+        "timingEntries": {
+          "median": 10,
+          "min": 10,
+          "max": 10
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "engine": "axe-core WCAG 2 A/AA, WCAG 2.1 AA, WCAG 2.2 AA tags",
+    "pages": [
+      {
+        "renderer": "twig",
+        "route": "/",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "twig",
+        "route": "/exhibitions",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "twig",
+        "route": "/exhibitions/fire-and-form",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "twig",
+        "route": "/visit",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 5
+          }
+        ]
+      },
+      {
+        "renderer": "twig",
+        "route": "/search?q=ceramics",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "twig",
+        "route": "/contact",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "twig",
+        "route": "/contact#demo-complete",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 2
+          }
+        ]
+      },
+      {
+        "renderer": "blade",
+        "route": "/",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "blade",
+        "route": "/exhibitions",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "blade",
+        "route": "/exhibitions/fire-and-form",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "blade",
+        "route": "/visit",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 5
+          }
+        ]
+      },
+      {
+        "renderer": "blade",
+        "route": "/search?q=ceramics",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "blade",
+        "route": "/contact",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "blade",
+        "route": "/contact#demo-complete",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 2
+          }
+        ]
+      },
+      {
+        "renderer": "inertia",
+        "route": "/",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "inertia",
+        "route": "/exhibitions",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "inertia",
+        "route": "/exhibitions/fire-and-form",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "inertia",
+        "route": "/visit",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 5
+          }
+        ]
+      },
+      {
+        "renderer": "inertia",
+        "route": "/search?q=ceramics",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "inertia",
+        "route": "/contact",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "inertia",
+        "route": "/contact#demo-complete",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 2
+          }
+        ]
+      },
+      {
+        "renderer": "headless",
+        "route": "/",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "headless",
+        "route": "/exhibitions",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "headless",
+        "route": "/exhibitions/fire-and-form",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "headless",
+        "route": "/visit",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 5
+          }
+        ]
+      },
+      {
+        "renderer": "headless",
+        "route": "/search?q=ceramics",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "headless",
+        "route": "/contact",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 1
+          }
+        ]
+      },
+      {
+        "renderer": "headless",
+        "route": "/contact#demo-complete",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodeCount": 2
+          }
+        ]
+      }
+    ],
+    "keyboard": [
+      {
+        "renderer": "twig",
+        "firstTabIsSkipLink": true,
+        "skipTargetsMain": true,
+        "menuOpenAutomationMs": 19,
+        "closeReceivesFocus": true,
+        "backwardTabContained": true,
+        "forwardTabContained": true,
+        "escapeClosesAndRestoresFocus": true,
+        "keyboardSearchWorks": true,
+        "contactRequiredValidationFocus": true,
+        "contactFocusIndicatorHasContrast": true,
+        "contactKeyboardDemo": true,
+        "contactToastDoesNotCoverFocusedButton": true,
+        "contactDismissInTabOrder": true,
+        "contactDismissRestoresFocus": true,
+        "contactForcedColorsFocusVisible": true,
+        "listingNavigationAutomationMs": 296,
+        "reducedMotionDisablesPosterEntrance": true,
+        "reducedMotionKeepsPhotoStill": true,
+        "passed": true
+      },
+      {
+        "renderer": "blade",
+        "firstTabIsSkipLink": true,
+        "skipTargetsMain": true,
+        "menuOpenAutomationMs": 6,
+        "closeReceivesFocus": true,
+        "backwardTabContained": true,
+        "forwardTabContained": true,
+        "escapeClosesAndRestoresFocus": true,
+        "keyboardSearchWorks": true,
+        "contactRequiredValidationFocus": true,
+        "contactFocusIndicatorHasContrast": true,
+        "contactKeyboardDemo": true,
+        "contactToastDoesNotCoverFocusedButton": true,
+        "contactDismissInTabOrder": true,
+        "contactDismissRestoresFocus": true,
+        "contactForcedColorsFocusVisible": true,
+        "listingNavigationAutomationMs": 309,
+        "reducedMotionDisablesPosterEntrance": true,
+        "reducedMotionKeepsPhotoStill": true,
+        "passed": true
+      },
+      {
+        "renderer": "inertia",
+        "firstTabIsSkipLink": true,
+        "skipTargetsMain": true,
+        "menuOpenAutomationMs": 5,
+        "closeReceivesFocus": true,
+        "backwardTabContained": true,
+        "forwardTabContained": true,
+        "escapeClosesAndRestoresFocus": true,
+        "keyboardSearchWorks": true,
+        "contactRequiredValidationFocus": true,
+        "contactFocusIndicatorHasContrast": true,
+        "contactKeyboardDemo": true,
+        "contactToastDoesNotCoverFocusedButton": true,
+        "contactDismissInTabOrder": true,
+        "contactDismissRestoresFocus": true,
+        "contactForcedColorsFocusVisible": true,
+        "listingNavigationAutomationMs": 291,
+        "reducedMotionDisablesPosterEntrance": true,
+        "reducedMotionKeepsPhotoStill": true,
+        "passed": true
+      },
+      {
+        "renderer": "headless",
+        "firstTabIsSkipLink": true,
+        "skipTargetsMain": true,
+        "menuOpenAutomationMs": 7,
+        "closeReceivesFocus": true,
+        "backwardTabContained": true,
+        "forwardTabContained": true,
+        "escapeClosesAndRestoresFocus": true,
+        "keyboardSearchWorks": true,
+        "contactRequiredValidationFocus": true,
+        "contactFocusIndicatorHasContrast": true,
+        "contactKeyboardDemo": true,
+        "contactToastDoesNotCoverFocusedButton": true,
+        "contactDismissInTabOrder": true,
+        "contactDismissRestoresFocus": true,
+        "contactForcedColorsFocusVisible": true,
+        "listingNavigationAutomationMs": 118,
+        "reducedMotionDisablesPosterEntrance": true,
+        "reducedMotionKeepsPhotoStill": true,
+        "passed": true
+      }
+    ],
+    "reflow": [
+      {
+        "renderer": "twig",
+        "route": "/",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/exhibitions",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/exhibitions",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/exhibitions",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/exhibitions",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/exhibitions/fire-and-form",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/exhibitions/fire-and-form",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/exhibitions/fire-and-form",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/exhibitions/fire-and-form",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/visit",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/visit",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/visit",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/visit",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/search?q=ceramics",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/search?q=ceramics",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/search?q=ceramics",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/search?q=ceramics",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/contact",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/contact",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/contact",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "twig",
+        "route": "/contact",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/exhibitions",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/exhibitions",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/exhibitions",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/exhibitions",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/exhibitions/fire-and-form",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/exhibitions/fire-and-form",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/exhibitions/fire-and-form",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/exhibitions/fire-and-form",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/visit",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/visit",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/visit",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/visit",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/search?q=ceramics",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/search?q=ceramics",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/search?q=ceramics",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/search?q=ceramics",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/contact",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/contact",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/contact",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "blade",
+        "route": "/contact",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/exhibitions",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/exhibitions",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/exhibitions",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/exhibitions",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/exhibitions/fire-and-form",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/exhibitions/fire-and-form",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/exhibitions/fire-and-form",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/exhibitions/fire-and-form",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/visit",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/visit",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/visit",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/visit",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/search?q=ceramics",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/search?q=ceramics",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/search?q=ceramics",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/search?q=ceramics",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/contact",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/contact",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/contact",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "inertia",
+        "route": "/contact",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/exhibitions",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/exhibitions",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/exhibitions",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/exhibitions",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/exhibitions/fire-and-form",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/exhibitions/fire-and-form",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/exhibitions/fire-and-form",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/exhibitions/fire-and-form",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/visit",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/visit",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/visit",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/visit",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/search?q=ceramics",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/search?q=ceramics",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/search?q=ceramics",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/search?q=ceramics",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/contact",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/contact",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/contact",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "headless",
+        "route": "/contact",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      }
+    ]
+  },
+  "errors": [],
+  "fontPreloadComparison": {
+    "baselineGeneratedAt": "2026-11-16T16:45:29.026Z",
+    "before": {
+      "twig": {
+        "lcpMs": {
+          "median": 696,
+          "min": 616,
+          "max": 1280
+        },
+        "cls": {
+          "median": 0.0823,
+          "min": 0.0823,
+          "max": 0.0823
+        }
+      },
+      "blade": {
+        "lcpMs": {
+          "median": 596,
+          "min": 584,
+          "max": 664
+        },
+        "cls": {
+          "median": 0.0823,
+          "min": 0.0823,
+          "max": 0.0823
+        }
+      },
+      "inertia": {
+        "lcpMs": {
+          "median": 696,
+          "min": 676,
+          "max": 728
+        },
+        "cls": {
+          "median": 0.0818,
+          "min": 0.0818,
+          "max": 0.0818
+        }
+      },
+      "headless": {
+        "lcpMs": {
+          "median": 640,
+          "min": 628,
+          "max": 696
+        },
+        "cls": {
+          "median": 0.0818,
+          "min": 0.0818,
+          "max": 0.0818
+        }
+      }
+    },
+    "after": {
+      "twig": {
+        "lcpMs": {
+          "median": 796,
+          "min": 660,
+          "max": 1224
+        },
+        "cls": {
+          "median": 0.0062,
+          "min": 0.0062,
+          "max": 0.0062
+        }
+      },
+      "blade": {
+        "lcpMs": {
+          "median": 708,
+          "min": 688,
+          "max": 808
+        },
+        "cls": {
+          "median": 0.0062,
+          "min": 0.0062,
+          "max": 0.0062
+        }
+      },
+      "inertia": {
+        "lcpMs": {
+          "median": 780,
+          "min": 712,
+          "max": 852
+        },
+        "cls": {
+          "median": 0.0818,
+          "min": 0.071,
+          "max": 0.0818
+        }
+      },
+      "headless": {
+        "lcpMs": {
+          "median": 728,
+          "min": 708,
+          "max": 756
+        },
+        "cls": {
+          "median": 0.0818,
+          "min": 0.0818,
+          "max": 0.0818
+        }
+      }
+    }
+  },
+  "mobileNavigationComparison": {
+    "baselineCapturedAt": "2026-11-20T16:46:25.536Z",
+    "renderers": {
+      "twig": {
+        "before": {
+          "median": 0.0062,
+          "min": 0.0062,
+          "max": 0.0062
+        },
+        "after": {
+          "median": 0.0062,
+          "min": 0.0062,
+          "max": 0.0062
+        }
+      },
+      "blade": {
+        "before": {
+          "median": 0.0062,
+          "min": 0.0062,
+          "max": 0.0062
+        },
+        "after": {
+          "median": 0.0062,
+          "min": 0.0062,
+          "max": 0.0062
+        }
+      },
+      "inertia": {
+        "before": {
+          "median": 0.0818,
+          "min": 0.0818,
+          "max": 0.0818
+        },
+        "after": {
+          "median": 0.0119,
+          "min": 0.0119,
+          "max": 0.0119
+        }
+      },
+      "headless": {
+        "before": {
+          "median": 0.0818,
+          "min": 0.0818,
+          "max": 0.0818
+        },
+        "after": {
+          "median": 0.0119,
+          "min": 0.0119,
+          "max": 0.0119
+        }
+      }
+    }
+  }
+}

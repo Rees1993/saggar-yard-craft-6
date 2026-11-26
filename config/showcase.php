@@ -21,11 +21,16 @@ return [
      * one webp transform per width, served from the public disk on the root host.
      */
     'images' => [
-        'widths' => [480, 960, 1600],
+        'widths' => [480, 720, 960, 1600],
         'default_width' => 960,
         'format' => 'webp',
         'quality' => 80,
     ],
+
+    // Listing copy and ordering are shared by Twig, Blade and Inertia.
+    'listings' => json_decode(file_get_contents(resource_path('js/ui/listings.json')), true, 512, JSON_THROW_ON_ERROR),
+
+    'accessible_films' => json_decode(file_get_contents(resource_path('js/ui/film-accessibility.json')), true, 512, JSON_THROW_ON_ERROR),
 
     'renderers' => [
         'twig' => [

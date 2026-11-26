@@ -69,23 +69,14 @@
 
     --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-    --animate-enter: enter 600ms var(--ease-soft) both;
-    --animate-poster-in: poster-in 700ms ease-out both;
-    --animate-poster-media: fade-in 700ms ease 600ms both;
-    --animate-poster-cover: cover-out 700ms ease-in-out 1000ms both;
+    --animate-enter: enter 400ms var(--ease-soft) both;
+    --animate-poster-in: poster-in 400ms ease-out both;
 
     @keyframes enter {
-        from { opacity: 0; transform: translateY(1rem); }
+        from { transform: translateY(0.5rem); }
     }
     @keyframes poster-in {
-        from { opacity: 0; transform: translateY(2rem); }
-    }
-    @keyframes fade-in {
-        from { opacity: 0; }
-    }
-    @keyframes cover-out {
-        from { opacity: 1; }
-        to { opacity: 0; }
+        from { transform: translateY(0.5rem); }
     }
 }
 
@@ -97,8 +88,16 @@
         text-underline-offset: 5px;
     }
     :focus-visible {
-        outline: 3px solid currentColor;
-        outline-offset: 5px;
+        /* Keep focus visible on both paper surfaces and dark, light-text buttons. */
+        outline: 3px solid var(--color-ink);
+        outline-offset: 3px;
+        box-shadow: 0 0 0 3px var(--color-paper);
+    }
+    @media (forced-colors: active) {
+        :focus-visible {
+            outline-color: Highlight;
+            box-shadow: none;
+        }
     }
 }
 
@@ -109,5 +108,13 @@
 
     @variant md {
         width: min(100% - 4rem, 90rem);
+    }
+}
+
+/* Reserve the map’s space before Leaflet loads. The address and directions link
+ * are the complete fallback when scripting is unavailable. */
+@media (scripting: none) {
+    [data-museum-map] {
+        display: none;
     }
 }

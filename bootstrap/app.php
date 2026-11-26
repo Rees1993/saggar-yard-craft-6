@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\BladeErrorPages;
 use App\Support\Showcase;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -18,12 +19,17 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Only answer for the showcase hosts (no-op when APP_ENV=local). Stops Host-header
         // poisoning of redirects/CP asset URLs in production.
-        $middleware->trustHosts(at: fn (): array => Showcase::hosts(), subdomains: false);
+        $middleware->trustHosts(at: function (): array {
+            $hosts = Showcase::hosts();
+            if (request()->is('up') && config('deployment.healthcheck_host')) {
+                $hosts[] = config('deployment.healthcheck_host');
+            }
 
-        // Production: set TRUSTED_PROXIES (a real env var, not just .env — config:cache stops .env
-        // loading) to the load balancer/CDN CIDRs, comma-separated. Empty = trust no proxies.
+            return array_map(fn (string $host): string => '^'.preg_quote($host).'$', $hosts);
+        }, subdomains: false);
+
+        // Proxy addresses come from config/trustedproxy.php, including when configuration is cached.
         $middleware->trustProxies(
-            at: array_values(array_filter(explode(',', (string) env('TRUSTED_PROXIES')))),
             headers: Request::HEADER_X_FORWARDED_FOR
                 | Request::HEADER_X_FORWARDED_HOST
                 | Request::HEADER_X_FORWARDED_PORT
@@ -31,6 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
         );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->render(fn (Throwable $exception, Request $request) => app(BladeErrorPages::class)->render($exception, $request));
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api', 'api/*', 'actions/graphql/*') || $request->expectsJson(),
         );

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-16T16:50:41.363Z",
+  "evidence": "local-lab",
+  "mode": "built",
+  "conditions": {
+    "browser": "157.0.8103.51",
+    "playwright": "1.65.1",
+    "axePlaywright": "4.14.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "locale": "en-GB",
+    "timezone": "Europe/London",
+    "cpuSlowdown": 4,
+    "latencyMs": 150,
+    "downloadBitsPerSecond": 1600000,
+    "uploadBitsPerSecond": 750000,
+    "cache": "new browser context per navigation; application/OS caches warm",
+    "samples": 3,
+    "state": "anonymous, normal motion, no consent or experiment state",
+    "fieldData": "Unavailable: local development domains; no RUM installed.",
+    "sizes": "HTML raw and gzip are body bytes and locally gzip-compressed bytes. Resource decoded/encoded sizes use browser Resource Timing; cross-origin resources without Timing-Allow-Origin may be zero. Not an on-wire total.",
+    "metrics": "LCP/CLS observed for 3 seconds after load; longTaskBlockingMs sums long-task duration over 50ms in that window, not Lighthouse TBT. Menu/navigation timings include browser automation and are not INP."
+  },
+  "renderers": {},
+  "accessibility": {
+    "engine": "axe-core WCAG 2 A/AA, WCAG 2.1 AA, WCAG 2.2 AA tags",
+    "pages": [
+      {
+        "renderer": "landing",
+        "route": "/",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "renderer": "landing",
+        "route": "/#desktop",
+        "violations": [],
+        "incomplete": []
+      }
+    ],
+    "keyboard": [],
+    "reflow": [
+      {
+        "renderer": "landing",
+        "route": "/",
+        "label": "mobile",
+        "viewportWidth": 390,
+        "contentWidth": 390,
+        "overflow": false
+      },
+      {
+        "renderer": "landing",
+        "route": "/",
+        "label": "desktop",
+        "viewportWidth": 1440,
+        "contentWidth": 1440,
+        "overflow": false
+      },
+      {
+        "renderer": "landing",
+        "route": "/",
+        "label": "200%-desktop-equivalent",
+        "viewportWidth": 640,
+        "contentWidth": 640,
+        "overflow": false
+      },
+      {
+        "renderer": "landing",
+        "route": "/",
+        "label": "320px-reflow",
+        "viewportWidth": 320,
+        "contentWidth": 320,
+        "overflow": false
+      }
+    ]
+  },
+  "errors": []
+}

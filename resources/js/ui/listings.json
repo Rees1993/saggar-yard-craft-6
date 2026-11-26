@@ -1,0 +1,5 @@
+{
+    "exhibitions": {"title": "Exhibitions", "order": "startDate desc", "intro": "Clay, glass, wood and thread. Discover the people and processes behind the things we make."},
+    "events": {"title": "Events & workshops", "order": "eventDate asc", "intro": "Watch a maker at work. Try a new skill. Spend a little longer in the galleries."},
+    "news": {"title": "Journal", "order": "postDate desc", "intro": "News from the potbank, notes from our makers and stories from the collection."}
+}

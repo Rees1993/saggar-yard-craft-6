@@ -1,0 +1,67 @@
+fragment Image on AssetInterface {
+    id alt placeholderDataUrl focalPoint
+    src: url(width: 960, format: "webp", quality: 80)
+    small: url(width: 480, format: "webp", quality: 80)
+    medium: url(width: 720, format: "webp", quality: 80)
+    large: url(width: 1600, format: "webp", quality: 80)
+    width(width: 960, format: "webp", quality: 80)
+    height(width: 960, format: "webp", quality: 80)
+}
+fragment Link on LinkData { url label type entry { status title } asset { status title } }
+fragment Card on EntryInterface {
+    __typename id title slug uri url postDate sectionHandle section { name } language
+    ... on home_Entry { summary image { ...Image } }
+    ... on exhibition_Entry { summary image { ...Image } }
+    ... on event_Entry { summary image { ...Image } }
+    ... on newsArticle_Entry { summary image { ...Image } }
+    ... on artist_Entry { summary image { ...Image } }
+    ... on page_Entry { summary image { ...Image } }
+    ... on topic_Entry { summary }
+    ... on exhibition_Entry { startDate permanent }
+    ... on event_Entry { eventDate }
+}
+fragment Blocks on EntryInterface {
+    __typename id typeHandle
+    ... on textBlock_Entry { heading body }
+    ... on imageBlock_Entry { caption image { ...Image } }
+    ... on galleryBlock_Entry { heading images { ...Image } }
+    ... on quoteBlock_Entry { quote attribution }
+    ... on ctaBlock_Entry { heading summary linkField { ...Link } }
+    ... on videoBlock_Entry { caption videoUrl { ...Link } }
+    ... on mapBlock_Entry { locationName latitude longitude }
+    ... on hoursBlock_Entry { heading openingHours { days hours } }
+    ... on relatedBlock_Entry { heading relatedEntries { ...Card } }
+}
+query Page($uri: [String]) {
+    settings: entry(section: "siteSettings") { ...SiteSettings }
+    entry(site: "default", section: ["home", "exhibitions", "events", "news", "artists", "pages", "topics"], uri: $uri) {
+        ...Card ancestors { title uri }
+        ... on home_Entry { image { socialUrl: url(width: 1200, height: 630, mode: "crop", format: "jpg", quality: 80) } }
+        ... on exhibition_Entry { image { socialUrl: url(width: 1200, height: 630, mode: "crop", format: "jpg", quality: 80) } }
+        ... on event_Entry { image { socialUrl: url(width: 1200, height: 630, mode: "crop", format: "jpg", quality: 80) } }
+        ... on newsArticle_Entry { image { socialUrl: url(width: 1200, height: 630, mode: "crop", format: "jpg", quality: 80) } }
+        ... on artist_Entry { image { socialUrl: url(width: 1200, height: 630, mode: "crop", format: "jpg", quality: 80) } }
+        ... on page_Entry { image { socialUrl: url(width: 1200, height: 630, mode: "crop", format: "jpg", quality: 80) } }
+        ... on home_Entry { heading eyebrow tagline intro visitImage { ...Image } featuredEntries { ...Card } pageBuilder { ...Blocks } }
+        ... on exhibition_Entry { endDate artists { ...Card } topics { title uri } pageBuilder { ...Blocks } }
+        ... on event_Entry { locationName linkField { ...Link } exhibition { ...Card } topics { title uri } pageBuilder { ...Blocks } }
+        ... on newsArticle_Entry { body topics { title uri } relatedEntries { ...Card } }
+        ... on artist_Entry { nationality body images { ...Image } }
+        ... on page_Entry { pageBuilder { ...Blocks } children { ...Card } }
+    }
+}
+query Settings {
+    entry(section: "siteSettings") { ...SiteSettings }
+}
+fragment SiteSettings on EntryInterface {
+    __typename language
+    ... on siteSettings_Entry { summary locationName openingHours { days hours } contactEmail socialLinks { network url } admission navigation { title uri } }
+}
+query Collection($sections: [String], $order: String, $eventDate: [QueryArgument], $search: String, $related: [EntryRelationCriteriaInput], $limit: Int, $offset: Int) {
+    entries(section: $sections, orderBy: $order, eventDate: $eventDate, search: $search, relatedToEntries: $related, limit: $limit, offset: $offset) { ...Card }
+    entryCount(section: $sections, eventDate: $eventDate, search: $search, relatedToEntries: $related)
+}
+query Credits {
+    assets(volume: "images", limit: null) { title url ... on images_Asset { credit } }
+    entries(type: "videoBlock", limit: null) { ... on videoBlock_Entry { caption } }
+}

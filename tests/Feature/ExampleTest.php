@@ -2,18 +2,24 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Support\Showcase;
+use Illuminate\Support\Facades\Http;
+use PHPUnit\Framework\Attributes\Group;
 use Tests\TestCase;
 
+#[Group('showcase-live')]
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
+    public function test_landing_page_links_to_all_renderers(): void
     {
-        $response = $this->get('/');
-
-        $response->assertStatus(200);
+        if (! getenv('SHOWCASE_TEST_URL') && getenv('IS_DDEV_PROJECT') !== 'true') {
+            $this->markTestSkipped('Run inside DDEV or set SHOWCASE_TEST_URL to the seeded showcase.');
+        }
+        $base = rtrim(getenv('SHOWCASE_TEST_URL') ?: 'http://127.0.0.1', '/');
+        $response = Http::withHeaders(['Host' => Showcase::host('landing')])->get($base.'/');
+        $this->assertSame(200, $response->status());
+        foreach (Showcase::renderers() as $renderer) {
+            $this->assertStringContainsString($renderer['url'], $response->body());
+        }
     }
 }

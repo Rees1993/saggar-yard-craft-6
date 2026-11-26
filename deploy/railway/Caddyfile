@@ -1,0 +1,50 @@
+{
+    auto_https off
+    admin off
+    servers {
+        # Preserve Railway's HTTPS scheme through the additional Node reverse proxy.
+        trusted_proxies static private_ranges 100.64.0.0/10
+    }
+    frankenphp {
+        num_threads 4
+    }
+}
+
+:{$PORT:8080} {
+    root * /app/public
+    encode zstd gzip
+    # Built modules/fonts are public and shared across the renderer subdomains.
+    @publicAssets path /build/* /storage/* /vendor/* /cpresources/*
+    header @publicAssets Access-Control-Allow-Origin "*"
+    # Health always uses Laravel, including on the headless hostname.
+    @health path /up
+    handle @health {
+        php_server
+    }
+    @headless host {$HEADLESS_HOST}
+    handle @headless {
+        @control path /{$CRAFT_CP_TRIGGER:admin} /{$CRAFT_CP_TRIGGER:admin}/* /{$CRAFT_ACTION_TRIGGER:actions} /{$CRAFT_ACTION_TRIGGER:actions}/*
+        redir @control {$APP_URL}{uri} 302
+        reverse_proxy 127.0.0.1:3000
+    }
+    handle /storage/* {
+        file_server
+    }
+    handle {
+        php_server
+    }
+}
+
+# Headless GraphQL stays on loopback and retains Craft's normal host validation.
+http://127.0.0.1:8081 {
+    bind 127.0.0.1
+    root * /app/public
+    @graphql path /api
+    handle @graphql {
+        request_header Host {$APP_HOST}
+        php_server
+    }
+    handle {
+        respond 404
+    }
+}

@@ -4,3 +4,5 @@ node_modules
 .nitro
 dist
 .env
+
+src/gql/schema.graphql

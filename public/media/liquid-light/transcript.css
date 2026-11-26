@@ -1,0 +1,13 @@
+:root {
+    color-scheme: light;
+    color: #2a1c15;
+    background: #f6f0e6;
+    font: 1rem/1.6 system-ui, sans-serif;
+}
+
+main { max-inline-size: 65ch; margin: 2rem auto 4rem; padding-inline: 1rem; }
+h1 { line-height: 1.2; }
+li { margin-block: .75rem; }
+time { font-weight: 700; font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .15em; }
+:focus-visible { outline: .18em solid; outline-offset: .15em; }

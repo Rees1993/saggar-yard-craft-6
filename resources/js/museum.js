@@ -1,3 +1,7 @@
+import { mountContactDemo } from './contact-demo.js';
+
+document.querySelectorAll('[data-demo-contact]').forEach(mountContactDemo);
+
 const menu = document.querySelector('#mobile-menu');
 const toggle = document.querySelector('[data-menu-toggle]');
 
@@ -28,16 +32,16 @@ if (maps.length) {
             observer.unobserve(entry.target);
             try {
                 const { mountMap } = await import('./museum-map.js');
-                mountMap(entry.target);
+                mountMap(entry.target.querySelector('[data-museum-map]'));
             } catch {
-                // The original lazy OpenStreetMap embed remains available if the module cannot load.
+                // The address and directions link are always available.
             }
         }
     }, { rootMargin: '300px' });
-    maps.forEach((map) => observer.observe(map));
+    maps.forEach((map) => observer.observe(map.parentElement));
 }
 
-// Poster hero: 700ms entrance, media at 600ms, cover reveal at 1000ms.
+// Move the poster without hiding the heading or the hero image.
 const poster = document.querySelector('[data-poster]');
 if (poster && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const entrance = new IntersectionObserver(([entry]) => {

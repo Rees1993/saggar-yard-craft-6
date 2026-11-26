@@ -6,7 +6,7 @@ The user rejected both earlier designs as too AI-made and selected **“Culture 
 
 ## Sources retrieved through the BYQ Supply connector
 
-- [Culture Exchange poster hero](https://app.byq.supply/sections/cultureexchange-hero-3): large uppercase sans headline with an image inserted into its second row; serif supporting text. Preserve the 700ms entrance, media entrance at 600ms and cover reveal at 1000ms. Museum photography replaces the reference’s unrelated looping film.
+- [Culture Exchange poster hero](https://app.byq.supply/sections/cultureexchange-hero-3) informed the large uppercase sans headline, inset photograph and serif supporting text. The current Kiln House entrance uses an 8 px settling movement over 400 ms while the heading and photo stay visible. Linked photos respond to hover with a small zoom. With reduced motion, the poster and linked photos stay still, and links retain their underline and focus cues.
 - [Culture Exchange programme list](https://app.byq.supply/sections/cultureexchange-structured-data-2): date/title/action rows, 300ms action hover and 500ms divider expansion. Use real entry links in place of the reference’s event preview modals.
 - [Culture Exchange footer](https://app.byq.supply/sections/cultureexchange-footer-1): three information columns and a large uppercase closing wordmark. Keep the museum’s visit/email actions; no newsletter form without a real submission flow.
 - BYQ’s **Culture Exchange** design system: bone white `#fffff8`, deep teal `#014140`, lilac `#eabfff`, mint `#ccf7e3`, linen `#f6f3f0`; Inter Tight for operational and poster typography, Playfair Display for editorial text; 24px pill CTAs, 20px photographic corners, generous 64–120px section spacing.

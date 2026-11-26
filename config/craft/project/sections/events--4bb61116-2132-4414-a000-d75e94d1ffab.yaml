@@ -10,6 +10,15 @@ previewTargets:
   - label: Twig
     refresh: true
     urlFormat: '{url}'
+  - label: Blade
+    refresh: true
+    urlFormat: '$BLADE_URL/{canonical.uri == "__home__" ? "" : canonical.uri}'
+  - label: Inertia
+    refresh: true
+    urlFormat: '$INERTIA_URL/{canonical.uri == "__home__" ? "" : canonical.uri}'
+  - label: Headless
+    refresh: true
+    urlFormat: '$HEADLESS_URL/{canonical.uri == "__home__" ? "" : canonical.uri}'
 propagationMethod: all
 siteSettings:
   11d987b8-1b6e-4cb1-b75c-abbf460f838c: # The Kiln House

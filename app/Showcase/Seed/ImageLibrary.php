@@ -42,6 +42,9 @@ class ImageLibrary
     /** @var array<string, string> query => hand-picked Commons file title (database/seeders/showcase/images.php) */
     private array $pins = [];
 
+    /** @var array<string, array{title: string, alt: string}> */
+    private array $reviewedImages;
+
     /** @var array<string, true> Commons titles already used */
     private array $used = [];
 
@@ -63,6 +66,10 @@ class ImageLibrary
 
         $pinsPath = database_path('seeders/showcase/images.php');
         $this->pins = File::exists($pinsPath) ? require $pinsPath : [];
+        $this->reviewedImages = require database_path('seeders/showcase/image-alt.php');
+        foreach ($this->reviewedImages as $query => $image) {
+            $this->pins[$query] ??= $image['title'];
+        }
         foreach ($this->pins as $title) {
             $this->used[$title] = true; // never let a search pick a file that's pinned to another query
         }
@@ -138,7 +145,8 @@ class ImageLibrary
         $asset->newFolderId = Folders::getRootFolderByVolumeId($volume->id)->id;
         $asset->avoidFilenameConflicts = true;
         $asset->title = Str::of($query)->title()->toString();
-        $asset->alt = $item['alt'];
+        $reviewed = $this->reviewedImages[$query] ?? null;
+        $asset->alt = $reviewed && $reviewed['title'] === $item['title'] ? $reviewed['alt'] : $item['alt'];
         $asset->setFieldValue('credit', $item['credit']);
         $asset->ruleset->useScenario(AssetRules::SCENARIO_CREATE);
 

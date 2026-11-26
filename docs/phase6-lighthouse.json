@@ -1,0 +1,726 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-20T20:15:51.429Z",
+  "evidence": "local-lighthouse-lab",
+  "mode": "built",
+  "samples": 3,
+  "fullReports": "/var/folders/b5/7c44d2q94cg34wqsn6m9krdw0000gn/T/showcase-lighthouse-yq0btN",
+  "renderers": {
+    "twig": {
+      "url": "https://twig.my-craft-project.ddev.site",
+      "runs": [
+        {
+          "lcpMs": 1703.56326,
+          "cls": 0,
+          "tbtMs": 7,
+          "fcpMs": 847.93532,
+          "speedIndexMs": 1893.2421501722556,
+          "performanceScore": 1,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        },
+        {
+          "lcpMs": 1838.23022,
+          "cls": 0,
+          "tbtMs": 0,
+          "fcpMs": 804.92054,
+          "speedIndexMs": 1068.8388959116132,
+          "performanceScore": 1,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        },
+        {
+          "lcpMs": 1887.15814,
+          "cls": 0,
+          "tbtMs": 0,
+          "fcpMs": 889.5634800000001,
+          "speedIndexMs": 1232.0451777012754,
+          "performanceScore": 1,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        }
+      ],
+      "lcpMs": {
+        "median": 1838.2302,
+        "min": 1703.5633,
+        "max": 1887.1581
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tbtMs": {
+        "median": 0,
+        "min": 0,
+        "max": 7
+      },
+      "fcpMs": {
+        "median": 847.9353,
+        "min": 804.9205,
+        "max": 889.5635
+      },
+      "speedIndexMs": {
+        "median": 1232.0452,
+        "min": 1068.8389,
+        "max": 1893.2422
+      },
+      "performanceScore": {
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "accessibilityScore": {
+        "median": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "blade": {
+      "url": "https://blade.my-craft-project.ddev.site",
+      "runs": [
+        {
+          "lcpMs": 1823.0185000000001,
+          "cls": 0,
+          "tbtMs": 49,
+          "fcpMs": 766.9855,
+          "speedIndexMs": 1169.1577099487304,
+          "performanceScore": 1,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        },
+        {
+          "lcpMs": 1699.4702200000002,
+          "cls": 0,
+          "tbtMs": 44,
+          "fcpMs": 762.726,
+          "speedIndexMs": 1278.1067111927132,
+          "performanceScore": 1,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        },
+        {
+          "lcpMs": 1873.3503999999998,
+          "cls": 0,
+          "tbtMs": 0,
+          "fcpMs": 858.6027999999999,
+          "speedIndexMs": 1224.709451998825,
+          "performanceScore": 1,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        }
+      ],
+      "lcpMs": {
+        "median": 1823.0185,
+        "min": 1699.4702,
+        "max": 1873.3504
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tbtMs": {
+        "median": 44,
+        "min": 0,
+        "max": 49
+      },
+      "fcpMs": {
+        "median": 766.9855,
+        "min": 762.726,
+        "max": 858.6028
+      },
+      "speedIndexMs": {
+        "median": 1224.7095,
+        "min": 1169.1577,
+        "max": 1278.1067
+      },
+      "performanceScore": {
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "accessibilityScore": {
+        "median": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "inertia": {
+      "url": "https://inertia.my-craft-project.ddev.site",
+      "runs": [
+        {
+          "lcpMs": 2292.187,
+          "cls": 0,
+          "tbtMs": 0,
+          "fcpMs": 828.187,
+          "speedIndexMs": 1174.0670718558313,
+          "performanceScore": 0.98,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        },
+        {
+          "lcpMs": 2295.3759999999997,
+          "cls": 0,
+          "tbtMs": 0,
+          "fcpMs": 827.376,
+          "speedIndexMs": 1108.074231342829,
+          "performanceScore": 0.98,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        },
+        {
+          "lcpMs": 2356.2542399999998,
+          "cls": 0,
+          "tbtMs": 0,
+          "fcpMs": 882.2905599999999,
+          "speedIndexMs": 1179.1414000549544,
+          "performanceScore": 0.98,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        }
+      ],
+      "lcpMs": {
+        "median": 2295.376,
+        "min": 2292.187,
+        "max": 2356.2542
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tbtMs": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "fcpMs": {
+        "median": 828.187,
+        "min": 827.376,
+        "max": 882.2906
+      },
+      "speedIndexMs": {
+        "median": 1174.0671,
+        "min": 1108.0742,
+        "max": 1179.1414
+      },
+      "performanceScore": {
+        "median": 0.98,
+        "min": 0.98,
+        "max": 0.98
+      },
+      "accessibilityScore": {
+        "median": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "headless": {
+      "url": "https://headless.my-craft-project.ddev.site",
+      "runs": [
+        {
+          "lcpMs": 2524.7030999999997,
+          "cls": 0,
+          "tbtMs": 0,
+          "fcpMs": 989.6118,
+          "speedIndexMs": 1095.3680761635017,
+          "performanceScore": 0.97,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        },
+        {
+          "lcpMs": 2669.652,
+          "cls": 0,
+          "tbtMs": 0,
+          "fcpMs": 944.652,
+          "speedIndexMs": 1041.7435301626206,
+          "performanceScore": 0.97,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        },
+        {
+          "lcpMs": 1715.9070000000002,
+          "cls": 0,
+          "tbtMs": 0,
+          "fcpMs": 943.4300000000001,
+          "speedIndexMs": 999.1955938959123,
+          "performanceScore": 1,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        }
+      ],
+      "lcpMs": {
+        "median": 2524.7031,
+        "min": 1715.907,
+        "max": 2669.652
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "tbtMs": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "fcpMs": {
+        "median": 944.652,
+        "min": 943.43,
+        "max": 989.6118
+      },
+      "speedIndexMs": {
+        "median": 1041.7435,
+        "min": 999.1956,
+        "max": 1095.3681
+      },
+      "performanceScore": {
+        "median": 0.97,
+        "min": 0.97,
+        "max": 1
+      },
+      "accessibilityScore": {
+        "median": 1,
+        "min": 1,
+        "max": 1
+      }
+    }
+  },
+  "conditions": {
+    "lighthouse": "13.6.0",
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "formFactor": "mobile",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "cache": "Lighthouse default storage reset per run; application/OS caches warm",
+    "fieldData": "Unavailable for local hosts",
+    "interpretation": "Simulated Lighthouse lab metrics. Scores and timing are separate from the observed Playwright lab series; neither represents real-user p75 or WCAG conformance."
+  },
+  "fontPreloadComparison": {
+    "baselineGeneratedAt": "2026-11-16T16:47:07.885Z",
+    "before": {
+      "twig": {
+        "lcpMs": {
+          "median": 1980.5045,
+          "min": 1964.3504,
+          "max": 2192.1113
+        },
+        "cls": {
+          "median": 0.0128,
+          "min": 0,
+          "max": 0.0899
+        },
+        "tbtMs": {
+          "median": 31,
+          "min": 3,
+          "max": 58
+        },
+        "performanceScore": {
+          "median": 0.99,
+          "min": 0.97,
+          "max": 0.99
+        }
+      },
+      "blade": {
+        "lcpMs": {
+          "median": 1851.4817,
+          "min": 1826.8254,
+          "max": 1974.5734
+        },
+        "cls": {
+          "median": 0.0128,
+          "min": 0,
+          "max": 0.0772
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 43
+        },
+        "performanceScore": {
+          "median": 0.99,
+          "min": 0.98,
+          "max": 1
+        }
+      },
+      "inertia": {
+        "lcpMs": {
+          "median": 2125.873,
+          "min": 1822.8747,
+          "max": 2551.591
+        },
+        "cls": {
+          "median": 0.0899,
+          "min": 0.0725,
+          "max": 0.1993
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 32
+        },
+        "performanceScore": {
+          "median": 0.96,
+          "min": 0.9,
+          "max": 0.97
+        }
+      },
+      "headless": {
+        "lcpMs": {
+          "median": 2212.8803,
+          "min": 2184.8818,
+          "max": 2250.0197
+        },
+        "cls": {
+          "median": 0.0899,
+          "min": 0.0772,
+          "max": 0.0899
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0
+        },
+        "performanceScore": {
+          "median": 0.97,
+          "min": 0.97,
+          "max": 0.97
+        }
+      }
+    },
+    "after": {
+      "twig": {
+        "lcpMs": {
+          "median": 1972.4293,
+          "min": 1889.8706,
+          "max": 2030.934
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0725
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 32
+        },
+        "performanceScore": {
+          "median": 0.99,
+          "min": 0.99,
+          "max": 0.99
+        }
+      },
+      "blade": {
+        "lcpMs": {
+          "median": 1978.205,
+          "min": 1886.3457,
+          "max": 2061.2405
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0725
+        },
+        "tbtMs": {
+          "median": 2,
+          "min": 0,
+          "max": 9
+        },
+        "performanceScore": {
+          "median": 0.99,
+          "min": 0.99,
+          "max": 0.99
+        }
+      },
+      "inertia": {
+        "lcpMs": {
+          "median": 2602.42,
+          "min": 2432.277,
+          "max": 2646.7304
+        },
+        "cls": {
+          "median": 0.0725,
+          "min": 0,
+          "max": 0.0725
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 50
+        },
+        "performanceScore": {
+          "median": 0.96,
+          "min": 0.96,
+          "max": 0.97
+        }
+      },
+      "headless": {
+        "lcpMs": {
+          "median": 2752.545,
+          "min": 2425.747,
+          "max": 2781.316
+        },
+        "cls": {
+          "median": 0.0725,
+          "min": 0.0725,
+          "max": 0.0725
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 50
+        },
+        "performanceScore": {
+          "median": 0.95,
+          "min": 0.95,
+          "max": 0.97
+        }
+      }
+    },
+    "interpretation": "Previous Inertia CLS outlier did not recur in this three-run repeat; some layout-shift variability remains. React simulated LCP increased in this repeat. This controlled local comparison does not establish field outcomes or a universal performance improvement."
+  },
+  "mobileNavigationComparison": {
+    "baselineCapturedAt": "2026-11-20T16:48:35.777Z",
+    "renderers": {
+      "twig": {
+        "cls": {
+          "before": {
+            "median": 0,
+            "min": 0,
+            "max": 0.0725
+          },
+          "after": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "lcpMs": {
+          "before": {
+            "median": 2006.246,
+            "min": 1838.2021,
+            "max": 2054.171
+          },
+          "after": {
+            "median": 2005.8208,
+            "min": 1973.1962,
+            "max": 2078.9947
+          }
+        },
+        "performanceScore": {
+          "before": {
+            "median": 0.99,
+            "min": 0.99,
+            "max": 0.99
+          },
+          "after": {
+            "median": 0.99,
+            "min": 0.99,
+            "max": 0.99
+          }
+        }
+      },
+      "blade": {
+        "cls": {
+          "before": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          },
+          "after": {
+            "median": 0,
+            "min": 0,
+            "max": 0.0725
+          }
+        },
+        "lcpMs": {
+          "before": {
+            "median": 1983.5421,
+            "min": 1971.3197,
+            "max": 2126.6146
+          },
+          "after": {
+            "median": 1987.0535,
+            "min": 1847.0517,
+            "max": 2024.7592
+          }
+        },
+        "performanceScore": {
+          "before": {
+            "median": 0.99,
+            "min": 0.99,
+            "max": 0.99
+          },
+          "after": {
+            "median": 0.99,
+            "min": 0.99,
+            "max": 0.99
+          }
+        }
+      },
+      "inertia": {
+        "cls": {
+          "before": {
+            "median": 0.0725,
+            "min": 0.0725,
+            "max": 0.0744
+          },
+          "after": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "lcpMs": {
+          "before": {
+            "median": 2566.89,
+            "min": 2421.337,
+            "max": 2827.3652
+          },
+          "after": {
+            "median": 2532.808,
+            "min": 2323.8399,
+            "max": 2862.494
+          }
+        },
+        "performanceScore": {
+          "before": {
+            "median": 0.96,
+            "min": 0.94,
+            "max": 0.97
+          },
+          "after": {
+            "median": 0.97,
+            "min": 0.95,
+            "max": 0.98
+          }
+        }
+      },
+      "headless": {
+        "cls": {
+          "before": {
+            "median": 0.0725,
+            "min": 0.0725,
+            "max": 0.0725
+          },
+          "after": {
+            "median": 0,
+            "min": 0,
+            "max": 0
+          }
+        },
+        "lcpMs": {
+          "before": {
+            "median": 2564.833,
+            "min": 2456.766,
+            "max": 2768.2663
+          },
+          "after": {
+            "median": 2659.2108,
+            "min": 2424.749,
+            "max": 2790.174
+          }
+        },
+        "performanceScore": {
+          "before": {
+            "median": 0.96,
+            "min": 0.95,
+            "max": 0.97
+          },
+          "after": {
+            "median": 0.97,
+            "min": 0.96,
+            "max": 0.98
+          }
+        }
+      }
+    }
+  },
+  "mobileLcpComparison": {
+    "baselineCapturedAt": "2026-11-20T16:55:27.890Z",
+    "baseline": {
+      "twig": {
+        "median": 2005.8208,
+        "min": 1973.1962,
+        "max": 2078.9947
+      },
+      "blade": {
+        "median": 1987.0535,
+        "min": 1847.0517,
+        "max": 2024.7592
+      },
+      "inertia": {
+        "median": 2532.808,
+        "min": 2323.8399,
+        "max": 2862.494
+      },
+      "headless": {
+        "median": 2659.2108,
+        "min": 2424.749,
+        "max": 2790.174
+      }
+    },
+    "headlessFocusedSeries": {
+      "generatedAt": "2026-11-20T20:11:40.089Z",
+      "lcpMs": {
+        "median": 2330.788,
+        "min": 1911.7177,
+        "max": 2591.4932
+      },
+      "runs": [
+        {
+          "lcpMs": 2330.788,
+          "cls": 0,
+          "tbtMs": 68,
+          "fcpMs": 980.788,
+          "speedIndexMs": 3887.240562809387,
+          "performanceScore": 0.96,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        },
+        {
+          "lcpMs": 2591.49324,
+          "cls": 0,
+          "tbtMs": 0,
+          "fcpMs": 959.7716399999999,
+          "speedIndexMs": 1080.194462239925,
+          "performanceScore": 0.97,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        },
+        {
+          "lcpMs": 1911.7176799999997,
+          "cls": 0,
+          "tbtMs": 0,
+          "fcpMs": 1015.43968,
+          "speedIndexMs": 1251.4651281554916,
+          "performanceScore": 1,
+          "accessibilityScore": 1,
+          "failedAudits": []
+        }
+      ]
+    },
+    "headlessAllFinalBuildSamples": {
+      "count": 6,
+      "median": 2427.7455,
+      "min": 1715.907,
+      "max": 2669.652
+    }
+  }
+}

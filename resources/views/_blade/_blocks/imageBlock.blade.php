@@ -1,0 +1,1 @@
+@if ($block['image'])<section class="wrap py-16 md:py-30"><figure><x-showcase.image :image="$block['image']" class="block max-h-180 w-full rounded object-cover" />@if ($block['caption'])<figcaption class="mt-3 text-sm text-muted">{{ $block['caption'] }}</figcaption>@endif</figure></section>@endif

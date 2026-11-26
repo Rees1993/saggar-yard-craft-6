@@ -180,7 +180,7 @@ class BuildSchemaCommand extends Command
                 'type' => $type,
                 'enableVersioning' => true,
                 'maxLevels' => $type === SectionType::Structure ? 3 : null,
-                'previewTargets' => $uriFormat ? [['label' => 'Twig', 'urlFormat' => '{url}', 'refresh' => true]] : [],
+                'previewTargets' => $uriFormat ? PreviewTargetsCommand::targets() : [],
             ]);
             $section->setSiteSettings(Sites::getAllSites(true)->map(fn ($site) => new SectionSiteSettings([
                 'siteId' => $site->id,

@@ -1,28 +1,81 @@
-<a href="https://craftcms.com/" rel="noopener" target="_blank"><img width="247" height="60" src="https://craftcms.com/craftcms.svg" alt="Craft CMS"></a>
+# The Kiln House · Craft 6 showcase
 
-<br>
+A fictional museum of making, with one Craft content model and four working renderers: Twig, Blade, Inertia/React and TanStack Start/GraphQL. The renderer bar switches the same path and search query between hosts. Craft 6 is beta software; lockfiles pin the versions checked here. Deployment is Phase 7.
 
-[Craft](https://craftcms.com/) is a flexible, user-friendly CMS for creating custom digital experiences on the web and beyond.
+## Run locally
 
-In technical terms, it’s a self-hosted PHP application backed by a MySQL or Postgres database. Read more in the [official documentation](https://craftcms.com/docs).
+Requires Docker and DDEV. PHP and Node commands run inside DDEV; browser checks use Node and Google Chrome on the host.
 
-__Psst!__ Looking for the Craft source code? Need to file a bug report or feature request? Check out [`craftcms/cms`](https://github.com/craftcms/cms).
+```sh
+ddev start
+ddev composer install
+ddev npm ci
+ddev exec --dir /var/www/html/headless npm ci
+```
 
----
+For a fresh database, copy `.env.example` to `.env` if needed, generate the app key, and run Craft's installer (`ddev artisan key:generate`, `ddev artisan craft:install`). Then:
 
-:postal_horn: **If you just heard about Craft:** Take a feature tour on [our website](https://craftcms.com/features)—then spin up a [demo project](https://craftcms.com/demo) to try it out for yourself.
+```sh
+ddev artisan craft:up
+ddev artisan migrate
+ddev artisan showcase:schema
+ddev artisan showcase:seed
+ddev artisan showcase:graphql
+ddev artisan showcase:preview-targets
+ddev npm run build
+ddev exec supervisorctl restart webextradaemons:headless
+```
 
-:construction_worker_woman: **If you are eager to start building:** You’re in exactly the right place!
+`showcase:graphql` configures the private read-only schema and writes its token to the ignored `headless/.env`; never put this token in a `VITE_` variable. The schema command is idempotent. Seeding fills missing content; `--fresh` deliberately replaces seeded content and is unnecessary for normal use. Image downloads are cached locally; credits are shown on `/credits`.
 
-## Getting Started
+Open [the showcase](https://my-craft-project.ddev.site). DDEV runs the headless development server and the built Inertia SSR worker automatically. The one-time headless restart above loads its newly generated API environment (and recovers a daemon started before dependencies existed). The first build supplies the SSR bundle; subsequent root builds restart that managed worker. Run `ddev npm run dev` for Twig/Blade/Inertia HMR; headless already has HMR. Remove a stale `public/hot` after an unclean Vite shutdown.
 
-This repository is a bare-bones [Composer](https://getcomposer.org/) “project”, intended for use with the `composer create-project` command. It contains only the folders and files absolutely required to run Craft.
+## What each approach demonstrates
 
-> **Note**  
-> Our [tutorial](https://craftcms.com/docs/getting-started-tutorial/) covers the setup process in greater depth. If you get stuck, give it a once-over; if things still aren’t clicking, help is never far away in [our community](https://craftcms.com/community) or via [official support](https://craftcms.com/support-services).
+| Renderer | Content and routing | Browser behavior | Runtime |
+| --- | --- | --- | --- |
+| Twig | Native Craft routing and element queries | Full page navigation, small progressive JavaScript | PHP |
+| Blade | Laravel controllers, Craft elements, Blade components | Full page navigation, same progressive JavaScript | PHP |
+| Inertia | Laravel routes, plain props, React views | Server HTML initially, client navigation afterwards | PHP plus Node SSR |
+| Headless | Native Craft GraphQL, TanStack Start routes | React SSR and client navigation | PHP API plus independent Node server |
 
-The best way to spin up your first project is with [DDEV](https://ddev.com/), a cross-platform, Docker-based PHP development environment. Follow our [quick-start instructions](https://craftcms.com/docs/5.x/install.html) to get up and running, then check out [next steps](https://craftcms.com/docs/5.x/install.html#next-steps)!
+Twig is the parity reference. Inertia and headless share presentational React components; all renderers use the same Tailwind tokens, images, typography and listing definitions. Native framework routing and URL APIs handle navigation; portable Markdown uses relative internal links. Headless keeps API credentials in server-only functions. No HTML rewriting or custom PHP query parser is required. Runtime details: [Inertia](docs/inertia-runtime.md), [headless](docs/headless-renderer.md).
 
-## Resources
+The root landing displays measured TTFB, HTML payload, LCP and CLS from the committed [lab report](docs/phase6-metrics.json). These are local synthetic results for built home pages under the documented throttle, not universal framework rankings or field Core Web Vitals. [Quality methodology and limitations](docs/phase6-quality.md) explain the timings, payload accounting and accessibility coverage.
 
-Craft comes with a ton of official and community [resources](https://github.com/craftcms/cms#resources). 
+## Contact demo
+
+`/contact` uses required native fields and email validation. **Try demo** shows a dismissible, politely announced message: nothing was sent or saved. It makes no submission request and has no backend endpoint, email service or database writes. JavaScript must attach before fields become usable. The existing email link is separate. This deliberately follows a local demo pattern rather than implementing real contact delivery.
+
+## Live Preview
+
+Open an entry in Craft's control panel and choose Twig, Blade, Inertia or Headless in Preview. All seven public sections have all four targets. Native Craft tokens and placeholders substitute saved draft content; full iframe refresh is used. Headless forwards preview credentials only to the configured GraphQL server. Ordinary public requests retain canonical content. This does not add a custom preview controller or require a plugin. See [preview details and the renamed-slug beta caveat](docs/headless-renderer.md#native-live-preview).
+
+## Eloquent bridge
+
+The small Collection Loan model demonstrates Craft's native `EloquentElement` bridge: a normal Laravel table/model receives a generated Craft control-panel list and editor, with model/element synchronization. Run `ddev artisan migrate` to apply its Laravel migration. See [the Eloquent demo](docs/eloquent-element.md). It is separate from the public contact demo; no visitor information is collected and no example loans are inserted automatically.
+
+## Checks
+
+```sh
+ddev composer test
+ddev npm run test:ui
+ddev npm run typecheck
+ddev exec --dir /var/www/html/headless npm test
+ddev exec --dir /var/www/html/headless npm run typecheck
+ddev exec --dir /var/www/html/headless npm run check:boundary
+```
+
+The PHP suite includes seeded live-renderer parity and temporary saved-draft preview tests. It cleans up preview fixtures. Run it with the four hosts available. Root/headless builds and GraphQL code generation are also checked; `ddev exec --dir /var/www/html/headless npm run codegen` refreshes generated schema types from the configured private API.
+
+Host browser dependencies: `npm ci`. Set `CHROME_EXECUTABLE_PATH` for a non-default Chrome path, then `npm run test:browser`. The suite discovers all seeded public routes, compares every renderer against Twig at 1440px and 390px, checks loaded images/fonts and exercises navigation, menus, search and the local contact demo. The renderer bar is hidden without changing its space; only external map canvases are masked. See [browser test details](tests/browser/README.md). Reports and screenshots are ignored build artifacts.
+
+For fair screenshot/performance checks, build headless (`ddev exec --dir /var/www/html/headless npm run build`), stop the development daemon (`ddev exec supervisorctl stop webextradaemons:headless`), and run `ddev exec --dir /var/www/html/headless env PORT=3000 npm start` in a separate terminal. Run browser checks and `npm run audit:quality` serially. Afterwards stop that temporary server and restore development with `ddev exec supervisorctl start webextradaemons:headless`. The audit refuses development assets in its default built mode. Run `npm run audit:lighthouse` separately for the three-run mobile Lighthouse comparison; keep that run serial too.
+
+Automated axe and keyboard/reflow checks support the accessibility review; they do not establish WCAG conformance. Screen-reader and other human acceptance limits are recorded in the quality report.
+
+## Project notes
+
+[Showcase plan](docs/showcase-plan.md) records phase status. [CLAUDE.md](CLAUDE.md) contains project conventions and Craft beta API findings. Content is invented; third-party images retain their credited licenses. The museum site is a demo, not a real venue or booking service.
+
+Railway Hobby deployment preparation is documented in [the deployment guide](docs/railway-deployment.md), including the production image, persistent storage, readiness, local restart checks and serverless cost assumptions. No Railway deployment has been performed.

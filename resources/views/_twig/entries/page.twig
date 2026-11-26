@@ -2,5 +2,6 @@
 {% block entryContent %}
 {% include '_twig/_partials/builder' with {blocks: entry.pageBuilder.all(), poster: entryImage} only %}
 {% include '_twig/_partials/card-section' with {heading: 'Explore ' ~ entry.title|lower, items: entry.children.all()} only %}
+{% if entry.slug == 'contact' %}{% include '_twig/_partials/contact-demo' only %}{% endif %}
 {% if entry.slug == 'contact' and (settings.contactEmail ?? null) %}<section class="wrap py-16 md:py-30"><div class="mx-auto max-w-190">{% include '_twig/_partials/button' with {href: 'mailto:' ~ settings.contactEmail, label: 'Email the museum'} only %}</div></section>{% endif %}
 {% endblock %}

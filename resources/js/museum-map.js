@@ -1,5 +1,6 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import '../css/museum-map.css';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerIconRetina from 'leaflet/dist/images/marker-icon-2x.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
@@ -20,10 +21,10 @@ export function mountMap(element) {
         return;
     }
 
-    const fallback = element.querySelector('iframe');
     const canvas = document.createElement('div');
     canvas.className = 'size-full';
-    canvas.setAttribute('aria-label', element.getAttribute('aria-label'));
+    canvas.setAttribute('role', 'group');
+    canvas.setAttribute('aria-label', 'Interactive map');
     element.append(canvas);
     const map = L.map(canvas, { scrollWheelZoom: false }).setView(location, 15);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -33,5 +34,8 @@ export function mountMap(element) {
     const label = document.createElement('span');
     label.textContent = element.dataset.label;
     L.marker(location, { icon, alt: element.dataset.label }).addTo(map).bindPopup(label);
-    fallback?.remove();
+    return () => {
+        map.remove();
+        canvas.remove();
+    };
 }

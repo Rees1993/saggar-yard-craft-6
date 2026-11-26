@@ -17,7 +17,6 @@ interface ImportMeta {
 declare namespace NodeJS {
     interface ProcessEnv {
         readonly GRAPHQL_URL?: string;
-        readonly GRAPHQL_HOST?: string;
         readonly GRAPHQL_TOKEN?: string;
     }
 }
