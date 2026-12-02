@@ -8,7 +8,7 @@ minAuthors: 1
 name: 'Site settings'
 propagationMethod: all
 siteSettings:
-  11d987b8-1b6e-4cb1-b75c-abbf460f838c: # The Kiln House
+  11d987b8-1b6e-4cb1-b75c-abbf460f838c: # The Saggar Yard
     enabledByDefault: true
     hasUrls: false
     route: null

@@ -18,3 +18,14 @@
 [data-museum-map] .leaflet-control-zoom a.leaflet-disabled {
     color: var(--color-muted);
 }
+
+/* Also covers a preference change while an already-mounted map is open. */
+@media (prefers-reduced-motion: reduce) {
+    [data-museum-map] :is(.leaflet-zoom-animated, .leaflet-popup) {
+        transition: none;
+    }
+
+    [data-museum-map] .leaflet-tile-loaded {
+        opacity: 1 !important;
+    }
+}

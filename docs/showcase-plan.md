@@ -3,7 +3,7 @@
 **Goal:** one Craft 6 site, one set of content, rendered four ways — Twig, Blade, Inertia (React), headless (TanStack Start over GraphQL) — each on its own subdomain, visually identical, ready to show when Craft 6 goes GA (planned March 2027).
 
 **Decisions (2026-11-12):**
-- Concept: a marketing site for a fictional cultural venue, modelled on the feature set of Craft's flagship **Europa Museum** demo (page builder, listings, news, map, contact form). Content and branding are original. Name: **The Kiln House**.
+- Concept: a marketing site for a fictional cultural venue, modelled on the feature set of Craft's flagship **Europa Museum** demo (page builder, listings, news, map, contact form). Content and branding are original. Name: **The Saggar Yard**.
 - Inertia: **React** (most used adapter on npm).
 - Headless: **TanStack Start** (React, SSR), in this repo, sharing React components with the Inertia build.
 - URLs: **subdomains** from day one (DDEV locally → `*.site-name.co.uk` in production).
@@ -23,11 +23,11 @@ Shared: Tailwind 4 design tokens + markup contract · React components (resource
 
 | Host (local) | Served by | Content access |
 |---|---|---|
-| `twig.my-craft-project.ddev.site` | Craft's catch-all route → section URI formats + templates. Primary site base URL | Twig element queries |
+| `twig.saggar-yard-craft-6.ddev.site` | Craft's catch-all route → section URI formats + templates. Primary site base URL | Twig element queries |
 | `blade.…` | `Route::domain()` group in `routes/web.php`, plus its own catch-all so it never falls through to Twig | `Entries` facade / element queries in controllers |
 | `inertia.…` | `Route::domain()` group + its own `HandleInertiaRequests` middleware and root view (Craft's is CP-only) | Controllers → arrays/API resources → `Inertia::render()` |
 | `headless.…` | TanStack Start dev server as a DDEV `web_extra_daemons` process, exposed via `web_extra_exposed_ports` | GraphQL at `/api` (private read-only "Headless" schema + token) |
-| `my-craft-project.ddev.site` | Landing page: what this is, links to all four, CP link | — |
+| `saggar-yard-craft-6.ddev.site` | Landing page: what this is, links to all four, CP link | — |
 
 **Routing facts (verified in source):**
 - `ResolveSite` matches the request host to a site base URL and falls back to the primary site. One Craft site is enough; the Blade and Inertia hosts resolve to it.
@@ -96,7 +96,7 @@ All five hosts respond: landing, Twig (200 home; other paths use the `errors/404
 - Errors `_error.twig` / `_503.twig`: Phase 2.
 - Typed Inertia shared props: completed in Phase 4.
 - Optionally pin the CP to one host. The `/admin` login redirect currently stays on the request host even with `baseCpUrl` set.
-- DDEV: `additional_hostnames: [twig.my-craft-project, blade.my-craft-project, inertia.my-craft-project, headless.my-craft-project]`; `ddev restart`.
+- DDEV: `additional_hostnames: [twig.saggar-yard-craft-6, blade.saggar-yard-craft-6, inertia.saggar-yard-craft-6, headless.saggar-yard-craft-6]`; `ddev restart`.
 - Craft site base URL = `$PRIMARY_SITE_URL` (Twig host); env vars per renderer host (`TWIG_URL`, `BLADE_URL`, …) in `config/showcase.php`.
 - `routes/web.php`: landing page, domain groups, `api` → `GqlApiController`.
 - Tailwind 4 design tokens + base layout. One CSS entry shared by all renderers.
@@ -104,7 +104,7 @@ All five hosts respond: landing, Twig (200 home; other paths use the `errors/404
 - **Done when:** all four hosts respond (placeholder pages) and the switcher works.
 
 ### Phase 1 — Content model + seed content ✅ done 2026-11-12
-Name: **The Kiln House**, a museum of making in Stoke-on-Trent.
+Name: **The Saggar Yard**, a museum of ceramics and making in Stoke-on-Trent.
 - Model: 8 section entry types, 9 page-builder blocks, 27 fields and an `images` volume on the Laravel `public` disk. All of it is in project config, built by `showcase:schema`.
 - Seeded 40 entries plus singles via `showcase:seed`: 6 topics, 8 artists, 6 exhibitions, 8 events, 6 news articles, 6 pages, Home and Site settings.
 - Images: 62 openly licensed photos from Wikimedia Commons, credited on each asset. One query ("victorian pottery") found no image.
@@ -182,12 +182,12 @@ Name: **The Kiln House**, a museum of making in Stoke-on-Trent.
 
 - **Follow-up subagent review (2026-11-17):** standards review found a minute-boundary race in the credits regression because Craft includes the live-status timestamp in query cache keys. The fixture now freezes/restores time with Laravel's native testing trait. Spec review found no application defects; direct saved image-block and native builder preview/isolation checks were added. A rerun exposed Vite optimizer cache contention between SSR harnesses and the managed dev server; all three harnesses now use native `optimizeDeps: { noDiscovery: true, include: [] }`. Both reviewers verified the fixes. Final checks pass: **230 PHP tests / 4,088 assertions**, **46 root + 8 headless Node tests**, both TypeScript checks, root client/SSR and headless builds, Pint, credential boundary and **122 browser checks / 294 screenshot comparisons** over 49 routes. Dimensions match exactly; desktop maximum **0** changed pixels, mobile maximum **1**. Headless development/HMR restored and checked after the built run.
 
-### Phase 7 — Railway Hobby (code prepared; deployment not authorized)
-- Target: one sleeping web service for Twig, Blade, Inertia SSR and TanStack Start, plus always-on PostgreSQL. Base domain + wildcard use Hobby's two custom-domain slots; `/app/storage` persists public files, sessions, file cache and Passport keys.
+### Phase 7 — Railway Hobby
+- Production: one Serverless web service for Twig, Blade, Inertia SSR and TanStack Start, plus Serverless PostgreSQL. Base domain + wildcard use Hobby's two custom-domain slots; `/app/storage` persists public files, sessions, file cache and Passport keys.
 - Native IaC lives in `.railway/railway.ts`; production Docker/Caddy/Supervisor/start/release files live under `deploy/railway` and the root Dockerfile. Native Laravel `/up` checks the database and both Node workers; headless has a native internal readiness route. Craft's on-demand queue is retained; no idle poller or scheduler is provisioned for a demo with no scheduled tasks.
-- Scope: prepare and validate locally only. No Railway resources, variables, DNS records, source connections, plans applied or deployments. A live plan needs an explicitly linked project. Actual hosted sleep/wake, domain verification and content setup remain rollout gates.
-- Setup, limitations and serverless estimate: `docs/railway-deployment.md`. Illustrative quiet-demo budget $5–10/month including Hobby's minimum; actual usage pending an authorized deploy.
-- Local validation: **237 PHP tests / 4,103 assertions**, **46 root + 8 headless JavaScript tests**, both frontend TypeScript checks, Pint, offline IaC validation and client credential boundary pass. The production image passes 16 SSR page checks, persistent media/key recreation and both Node worker readiness failure/recovery checks. All **122 browser checks / 294 screenshot comparisons** pass over 49 routes: exact dimensions, desktop maximum **0** changed pixels and mobile maximum **1**, without changing tolerances. Inertia search now preserves custom ports. Actual hosted sleep/wake remains unverified.
+- Hosted verification (2026-12-02): all four renderers served Live Preview. Eligible Twig and Blade pages cached at the edge for 15 minutes. A Twig cache hit left both services asleep, and an uncached request to each renderer returned HTTP 200 from both services asleep.
+- Setup, limitations and serverless estimate: `docs/railway-deployment.md`. Illustrative quiet-demo budget $5–10/month including Hobby's minimum; actual usage depends on traffic and idle time.
+- Local validation: **237 PHP tests / 4,103 assertions**, **46 root + 8 headless JavaScript tests**, both frontend TypeScript checks, Pint, offline IaC validation and client credential boundary pass. The production image passes 16 SSR page checks, persistent media/key recreation and both Node worker readiness failure/recovery checks. All **122 browser checks / 294 screenshot comparisons** pass over 49 routes: exact dimensions, desktop maximum **0** changed pixels and mobile maximum **1**, without changing tolerances. Inertia search now preserves custom ports.
 - **Follow-up subagent review (2026-11-17):** independent standards and spec reviews found no actionable issues; no application fixes were required. Targeted rerun passes **22 deployment/host/proxy PHP tests / 41 assertions**, **46 root + 8 headless JavaScript tests**, both frontend TypeScript checks, offline IaC validation and shell/Node syntax checks. The existing production image passes a fresh isolated boot, **16 SSR pages**, container recreation with persisted media/license/OAuth keys, both Node worker failure/recovery checks and the credential boundary (**11 public assets**). All **24 desktop/mobile contact, navigation and search browser checks** pass. The full-suite and screenshot-parity results above remain the latest full baselines; their artifacts were preserved. Temporary copied credentials, database and volumes were removed after checking. No deployment or Railway mutation occurred.
 
 ---

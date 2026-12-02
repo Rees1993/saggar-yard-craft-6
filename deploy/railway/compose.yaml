@@ -48,7 +48,6 @@ services:
       INERTIA_SSR_THROW_ON_ERROR: "true"
       SHOWCASE_RUNTIME_CHECKS: "true"
       SHOWCASE_HEALTHCHECK_HOST: healthcheck.railway.app
-      TRUSTED_PROXIES: "*"
     depends_on:
       database:
         condition: service_healthy

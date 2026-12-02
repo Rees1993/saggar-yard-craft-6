@@ -5,7 +5,7 @@
 <!DOCTYPE html>
 {% set settings = settings ?? entries({section: 'siteSettings'}).one() %}
 {% set pageTitle = pageTitle ?? entry.title ?? showcase.name %}
-{% set description = entry.summary ?? 'Exhibitions, workshops and stories from The Kiln House, a museum of making in Stoke-on-Trent.' %}
+{% set description = entry.summary ?? 'Exhibitions, workshops and stories from The Saggar Yard, a museum of ceramics and making in Stoke-on-Trent.' %}
 {% set pageNumber = app('request').query('page', '1') %}
 {% set pageNumber = pageNumber is not iterable and pageNumber matches '/^[1-9][0-9]*$/' ? pageNumber : '1' %}
 {% set canonical = (entry.url ?? null) ?: siteUrl(app('request').path() == '/' ? '' : app('request').path()) %}

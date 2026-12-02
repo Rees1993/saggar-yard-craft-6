@@ -1,10 +1,6 @@
 {
     auto_https off
     admin off
-    servers {
-        # Preserve Railway's HTTPS scheme through the additional Node reverse proxy.
-        trusted_proxies static private_ranges 100.64.0.0/10
-    }
     frankenphp {
         num_threads 4
     }
@@ -25,13 +21,20 @@
     handle @headless {
         @control path /{$CRAFT_CP_TRIGGER:admin} /{$CRAFT_CP_TRIGGER:admin}/* /{$CRAFT_ACTION_TRIGGER:actions} /{$CRAFT_ACTION_TRIGGER:actions}/*
         redir @control {$APP_URL}{uri} 302
-        reverse_proxy 127.0.0.1:3000
+        reverse_proxy 127.0.0.1:3000 {
+            # Use the configured public scheme, independent of incoming forwarding headers.
+            header_up X-Forwarded-Proto {$HEADLESS_SCHEME}
+            header_up -X-Forwarded-Port
+            header_up -Forwarded
+        }
     }
     handle /storage/* {
         file_server
     }
     handle {
-        php_server
+        php_server {
+            env HTTPS {$SHOWCASE_PHP_HTTPS}
+        }
     }
 }
 

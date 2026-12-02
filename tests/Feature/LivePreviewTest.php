@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Support\Showcase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Process\Process;
 use Tests\TestCase;
@@ -29,12 +30,13 @@ class LivePreviewTest extends TestCase
         }
     }
 
-    public function test_native_preview_tokens_substitute_drafts_on_every_renderer(): void
+    #[DataProvider('previewPages')]
+    public function test_native_preview_tokens_substitute_drafts_on_every_renderer(string $page): void
     {
         if (getenv('IS_DDEV_PROJECT') !== 'true') {
             $this->markTestSkipped('Run inside DDEV against the seeded showcase.');
         }
-        $process = new Process([PHP_BINARY, base_path('tests/Fixtures/live-preview.php')], base_path(), ['APP_ENV' => 'local', 'DB_CONNECTION' => false, 'DB_DATABASE' => false, 'DB_URL' => false]);
+        $process = new Process([PHP_BINARY, base_path('tests/Fixtures/live-preview.php'), $page], base_path(), ['APP_ENV' => 'local', 'DB_CONNECTION' => false, 'DB_DATABASE' => false, 'DB_URL' => false]);
         $process->setTimeout(180)->mustRun();
         $result = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
         foreach (['twig', 'blade', 'inertia', 'headless'] as $renderer) {
@@ -52,5 +54,10 @@ class LivePreviewTest extends TestCase
         foreach (['twig', 'blade', 'inertia', 'headless'] as $index => $renderer) {
             $this->assertSame(rtrim(Showcase::url($renderer), '/'), rtrim($result['homeTargets'][$index]['url'], '/'));
         }
+    }
+
+    public static function previewPages(): array
+    {
+        return [['about'], ['home']];
     }
 }

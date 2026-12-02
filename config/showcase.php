@@ -12,7 +12,8 @@
 
 return [
 
-    'name' => env('SHOWCASE_NAME', 'The Kiln House'),
+    'name' => env('SHOWCASE_NAME', 'The Saggar Yard'),
+    'subtitle' => 'A museum of ceramics and making',
 
     'landing_url' => env('APP_URL'),
 

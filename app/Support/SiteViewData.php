@@ -116,7 +116,7 @@ class SiteViewData
 
         return [
             'title' => $title,
-            'description' => $entry->summary ?? 'Exhibitions, workshops and stories from The Kiln House, a museum of making in Stoke-on-Trent.',
+            'description' => $entry->summary ?? 'Exhibitions, workshops and stories from The Saggar Yard, a museum of ceramics and making in Stoke-on-Trent.',
             'canonical' => $canonical.($pageNumber !== '1' ? '?page='.$pageNumber : ''),
             'site' => $this->site($path),
             'image' => $this->image($image, $entry?->section->handle === 'home' ? '50% 50%' : null),

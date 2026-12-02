@@ -3,14 +3,14 @@
 <x-layouts.site :page="$page">
 
 
-<section class="group pt-12 pb-6 md:pt-16" data-poster>
+<section class="pt-12 pb-6 md:pt-16" data-poster>
     <div class="wrap">
         @if ($page['homeEyebrow'])<p class="mb-8 max-w-[24ch] text-[0.6875rem] leading-[1.4] tracking-[0.06em] text-kiln uppercase md:mx-auto md:mb-10 md:max-w-none md:text-center md:text-eyebrow">{{ $page['homeEyebrow'] }}</p>@endif
-        <h1 class="mb-12 text-[17.9vw] leading-[0.88] font-[650] tracking-[-0.03em] text-nowrap uppercase group-data-[motion]:motion-safe:animate-poster-in md:mb-20 md:text-poster"><span class="block text-center">{{ count($words) > 2 ? implode(' ', array_slice($words, 0, -2)) : implode(' ', $words) }}</span> <span class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.85em] md:mt-6 md:flex-nowrap md:justify-between md:gap-6 md:text-[0.67em]">@if (count($words) > 2)<span>{{ $words[count($words) - 2] }}</span>@endif
+        <h1 class="mb-12 text-[17.9vw] leading-[0.88] font-[650] tracking-[-0.03em] text-nowrap uppercase md:mb-20 md:text-poster"><span class="block text-center">{{ count($words) > 2 ? implode(' ', array_slice($words, 0, -2)) : implode(' ', $words) }}</span> <span class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.85em] md:mt-6 md:flex-nowrap md:justify-between md:gap-6 md:text-[0.67em]">@if (count($words) > 2)<span>{{ $words[count($words) - 2] }}</span>@endif
 @if ($page['image'])<span class="relative order-3 mt-4 block h-37.5 w-full flex-none overflow-hidden md:order-none md:mt-0 md:h-[clamp(6.25rem,11vw,10.625rem)] md:w-auto md:flex-1" aria-hidden="true"><x-showcase.image :image="$page['image']" :eager="true" sizes="(min-width: 768px) 35vw, calc(100vw - 2rem)" class="block size-full object-cover" /></span>@endif
 @if (count($words) > 2) <span>{{ $words[count($words) - 1] }}</span>@endif</span></h1>
         <div class="max-w-150 md:mx-auto md:max-w-162.5">
-            <p class="font-serif text-[1.75rem] leading-[1.2] tracking-[-0.035em] md:text-lead">{{ $page['summary'] }}</p>
+            <p class="font-serif text-[1.75rem] leading-[1.2] tracking-[-0.035em] motion-safe:animate-poster-in md:text-lead">{{ $page['summary'] }}</p>
             <x-showcase.button :href="\App\Support\Showcase::url('blade', 'visit')" label="Plan your visit" class="mt-8" />
         </div>
         <div class="mt-12 flex items-end justify-between gap-4 text-xs md:mt-16 md:items-start md:gap-6 md:text-[0.8125rem]">

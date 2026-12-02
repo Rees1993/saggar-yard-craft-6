@@ -1,0 +1,23 @@
+{
+  "description": "Bypass CDN outside public Twig and Blade requests",
+  "priority": 30,
+  "enabled": true,
+  "if": {
+    "or": [
+      {
+        "not": {
+          "attr": "http.host",
+          "op": "in",
+          "value": ["twig.saggaryard.com", "blade.saggaryard.com"]
+        }
+      },
+      {"attr": "http.header", "key": "Cookie", "op": "matches", "value": "*"},
+      {"attr": "http.header", "key": "X-Craft-Token", "op": "matches", "value": "*"},
+      {"attr": "http.header", "key": "X-Craft-Preview-Token", "op": "matches", "value": "*"}
+    ]
+  },
+  "then": {
+    "action": "cache_override",
+    "params": {"bypass": true}
+  }
+}

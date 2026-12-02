@@ -96,7 +96,7 @@ Development diagnostics remain in `/tmp` and are excluded from the landing panel
 
 ## XIII Studios showcase quality targets
 
-Kiln House demonstrates how XIII Studios measures and improves performance and accessibility. The four Craft rendering approaches provide a consistent test case: the same content, design and journeys under each renderer.
+The Saggar Yard demonstrates how XIII Studios measures and improves performance and accessibility. The four Craft rendering approaches provide a consistent test case: the same content, design and journeys under each renderer.
 
 - **Performance:** compare repeatable mobile and desktop lab runs, with individual results and their range. Prioritise slow responses and visible layout shifts. On a hosted build, measure warm requests and requests that wake the Railway service separately. For real-user data, Google's good thresholds at the 75th percentile are LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1. [Core Web Vitals](https://web.dev/articles/vitals).
 - **Accessibility:** aim for WCAG 2.2 AA. Use automated scans alongside hands-on keyboard, screen-reader, zoom and contrast checks on the listings, search, navigation, media and contact journeys. Record unresolved manual checks with the results. [W3C evaluation guidance](https://www.w3.org/WAI/test-evaluate/).
@@ -154,3 +154,66 @@ The final production-asset rerun passed 28 axe scans, 96 reflow checks and all f
 Inertia stayed below 2.5 s across all three Lighthouse runs. TanStack Start's final three-run median exceeded the target by 25 ms. Its median across both complete series on the same final build was 2.428 s (1.716–2.670 s, six runs). Both series are retained in `docs/phase6-lighthouse.json`. The result remains sensitive to run conditions. Hosted cold starts and real-user LCP are still unmeasured.
 
 The final screenshot suite passed all 98 cases. Across 294 comparisons, all dimensions matched Twig, with zero changed pixels on desktop and at most one on mobile. A PHP check originally compared the text of the entire header, including the closed React disclosure. The revised check verifies that the desktop, dialog and fallback links match Twig and that the footer retains its markup. It passed on rerun. The other 89 targeted PHP checks, including native Live Preview, passed. Both frontend type checks, 54 JavaScript tests, Pint, the credential boundary and the refreshed landing page's mobile and desktop axe scans passed. The local headless HMR daemon was restored.
+
+## Serial launch check (30 November 2026)
+
+Rebuilt both frontends at Kiln House checkpoint `449ac2e`. Checked Twig, Blade, Inertia and TanStack Start in that order, completing each renderer's mobile measurements, media/map checks and visual pass before moving to the next. Each homepage has three samples per timing method, using the documented observed-browser throttling and Lighthouse 13.6.0 mobile simulation in Chrome 158.
+
+| Renderer | Observed mobile LCP median (range) | Simulated mobile LCP median (range) | Lighthouse performance median |
+| --- | ---: | ---: | ---: |
+| Twig | 1.088 s (1.056–1.808) | 1.844 s (1.749–1.949) | 99 |
+| Blade | 0.780 s (0.752–0.812) | 1.845 s (1.837–1.872) | 100 |
+| Inertia | 0.920 s (0.816–0.980) | 2.268 s (2.211–2.364) | 99 |
+| TanStack Start | 0.780 s (0.764–0.800) | 2.636 s (2.597–2.802) | 97 |
+
+Simulated CLS was zero in all 12 Lighthouse runs. Observed CLS stayed under 0.1 in every run. All three TanStack Start Lighthouse samples exceeded the 2.5 s target. Its traces identify the hero image as LCP and confirm discovery in the initial HTML and high fetch priority. The document latency insight reported 184–294 ms backend response times. Hosted cold starts and real-user performance still need separate measurement.
+
+Captured the 98 Twig reference screenshots first, then compared each other renderer across the same 49 routes and both viewports. All 294 comparisons passed with matching dimensions. Maximum changed pixels were zero on desktop and one on mobile under the existing capture rules. All 16 Liquid Light and map checks passed, including playback, caption loading and the descriptive transcript. The playback assertions were muted. VoiceOver was enabled temporarily to inspect the native Chrome path and then restored. The session exposed neither audible output nor the system caption panel, so spoken announcements, caption accuracy by ear and audio-description intelligibility remain open.
+
+## TanStack Start LCP investigation (30 November 2026)
+
+Reproduced the slow simulated mobile result on the built homepage. The five-sample baseline median was 2.765 s. In those traces the 720 px hero transferred about 34 KB, appeared in the initial HTML and had high fetch priority. The observed server response median was 196 ms. The mobile Lighthouse simulation reported a median 1.333 s LCP resource load delay. Its timing model estimates from an unthrottled trace. The observed browser lab uses live throttling, so the two series are reported separately. [Lighthouse throttling methodology](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md).
+
+| Local experiment | Simulated mobile LCP median (range) |
+| --- | ---: |
+| Production baseline, five runs | 2.765 s (1.861–2.802) |
+| Warm in-process cache for the published homepage GraphQL result, five runs | 2.736 s (2.563–2.788) |
+| Image origin preconnect, five runs | 2.753 s (2.559–2.815) |
+| Identical hero served from the page origin, five runs | 2.652 s (2.169–2.747) |
+| Module preload hints omitted, client entry retained, three runs | 2.664 s (2.411–2.714) |
+| Module preload hints and client entry omitted for diagnosis, five runs | 1.842 s (1.823–1.871) |
+| Homepage imports only the components it renders, five runs | 2.542 s (2.498–2.694) |
+
+The temporary cache bypassed the Craft request on all five measured hits and reduced observed median server response from 196 ms to 34 ms. The simulated LCP median moved by 29 ms. The additional cache was removed. Craft 6's native GraphQL cache still handles eligible results and bypasses caching when draft placeholders are active. Removing the client entry isolated the startup JavaScript cost in the simulation and disabled hydration for that experiment.
+
+The retained change lets TanStack's route splitting load the homepage component without the generic page dispatcher and unrelated entry, search, listing and credits components. The route chunk went from about 7.0 KB to 4.4 KB transferred. The shared hydration entry still transfers about 118 KB. The homepage retains server rendering, client navigation and the existing Craft loader and preview token flow. The five-sample median remains 42 ms above the original target. [TanStack automatic code splitting](https://tanstack.com/router/latest/docs/guide/automatic-code-splitting).
+
+Timing the exact generated homepage operation from the DDEV web container confirmed that Craft already provides a useful server cache. Nine normal warmed requests alternated with nine requests that bypassed only Craft's GraphQL cache. Median time to receive and parse the 17,437-byte JSON response was **40 ms (33–52)** with the native cache and **169 ms (153–223)** with it bypassed. A full HTML response also includes Node rendering and delivery.
+
+The final serial rerun used built Laravel frontend assets, built Inertia SSR and the built TanStack Nitro server with the seeded local Craft backend in DDEV. All 294 desktop and mobile screenshot comparisons passed. Maximum changed pixels were zero on desktop and one on mobile. Live Preview passed three cases and 102 assertions, including a saved homepage draft refreshed on every renderer and verified absent from ordinary responses. The 41 headless PHP checks, three applicable browser navigation checks, type check, eight Node tests and the built-client credential boundary passed.
+
+| Renderer | Observed mobile LCP median | Final simulated mobile LCP median (range) |
+| --- | ---: | ---: |
+| Twig | 0.788 s | 1.835 s (1.826–1.835) |
+| Blade | 0.700 s | 1.829 s (1.827–1.913) |
+| Inertia | 0.944 s | 2.231 s (2.199–2.289) |
+| TanStack Start | 0.732 s | 2.696 s (2.680–2.730) |
+
+TanStack Start also recorded **1.805 s (1.795–1.812)** over three Lighthouse runs with live DevTools throttling at Lighthouse's 412 × 823 viewport and 1.75 device pixel ratio. The final simulated rerun still misses the target. The route split reduces JavaScript transfer consistently, while its simulated timing gain varied. The production-build runs used local DDEV networking and did not exercise Railway's production image or hosted sleep and wake behaviour.
+
+## Railway production image on localhost (30 November 2026)
+
+Rebuilt the repository's Railway Dockerfile for Linux ARM64 and ran its release and start commands against an isolated copy of the seeded PostgreSQL database and public media. Browser requests used the local Compose HTTP origins on port 8090. The stack served through Caddy and FrankenPHP with built Inertia SSR, built TanStack Nitro and the production loopback Craft GraphQL route. The browser and application caches followed the lab methodology above. This run did not include hosted TLS, edge routing or service wake.
+
+| Renderer | Observed mobile LCP median | Simulated mobile LCP median (range) |
+| --- | ---: | ---: |
+| Twig | 0.752 s | 1.827 s (1.821–1.977) |
+| Blade | 0.744 s | 2.067 s (1.839–2.211) |
+| Inertia | 0.828 s | 2.517 s (2.457–2.597) |
+| TanStack Start | 0.776 s | 2.879 s (2.575–3.573) |
+
+Ran Twig, Blade, Inertia and TanStack Start in order, with three samples per method on the first three and five on TanStack. Lighthouse 13.6.0 reported zero simulated CLS throughout. All five TanStack simulated runs exceeded 2.5 s. Its measured document response time in those Lighthouse traces was 111–143 ms. Three additional TanStack runs using Lighthouse's live DevTools throttling at 412 × 823 and 1.75 DPR measured **1.818 s median (1.810–1.820)**. [Lighthouse throttling methodology](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md).
+
+All 294 desktop and mobile comparisons matched Twig within existing tolerances across 49 routes. The maximum pixel difference was zero on desktop and one on mobile. One desktop TanStack navigation was interrupted by Chrome's network suspension and passed on a focused rerun. The serial browser suite passed 42 navigation, contact, media and map cases with two planned desktop skips. Aggregate readiness and the 16 SSR smoke checks passed.
+
+Native Live Preview worked on all four renderers for saved and updated Home and About drafts, a new draft and an unpublished entry. Public requests excluded draft content. The first CLI preview probe ran as root and recreated the file-cache lock directory with ownership the web worker could not write to. Recreating the local web container restored ownership. The rerun used the production PHP user (`www-data`) with the same preview fixtures and image.

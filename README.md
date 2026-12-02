@@ -1,6 +1,6 @@
-# The Kiln House · Craft 6 showcase
+# The Saggar Yard · Craft 6 showcase
 
-A fictional museum of making, with one Craft content model and four working renderers: Twig, Blade, Inertia/React and TanStack Start/GraphQL. The renderer bar switches the same path and search query between hosts. Craft 6 is beta software; lockfiles pin the versions checked here. Deployment is Phase 7.
+A museum of ceramics and making. The fictional site shares one Craft content model across Twig, Blade, Inertia/React and TanStack Start/GraphQL. The renderer bar switches the same path and search query between hosts. The lockfiles pin the Craft 6 beta and the renderer versions used here. Deployment is Phase 7.
 
 ## Run locally
 
@@ -10,6 +10,7 @@ Requires Docker and DDEV. PHP and Node commands run inside DDEV; browser checks 
 ddev start
 ddev composer install
 ddev npm ci
+cp -n headless/.env.example headless/.env
 ddev exec --dir /var/www/html/headless npm ci
 ```
 
@@ -28,7 +29,11 @@ ddev exec supervisorctl restart webextradaemons:headless
 
 `showcase:graphql` configures the private read-only schema and writes its token to the ignored `headless/.env`; never put this token in a `VITE_` variable. The schema command is idempotent. Seeding fills missing content; `--fresh` deliberately replaces seeded content and is unnecessary for normal use. Image downloads are cached locally; credits are shown on `/credits`.
 
-Open [the showcase](https://my-craft-project.ddev.site). DDEV runs the headless development server and the built Inertia SSR worker automatically. The one-time headless restart above loads its newly generated API environment (and recovers a daemon started before dependencies existed). The first build supplies the SSR bundle; subsequent root builds restart that managed worker. Run `ddev npm run dev` for Twig/Blade/Inertia HMR; headless already has HMR. Remove a stale `public/hot` after an unclean Vite shutdown.
+For a database seeded for the Kiln House edition, set `APP_NAME` and `SHOWCASE_NAME` in `.env` and `VITE_SHOWCASE_NAME` in `headless/.env` to `The Saggar Yard`. Apply `ddev artisan craft:project-config:apply`, then run `ddev artisan db:seed --class=ShowcaseBrandSeeder` to update existing content in place. Restart the headless daemon to read the new name.
+
+When moving an existing DDEV checkout to the new project name, export the database first and import it into the renamed project. Update the hostnames in the existing ignored `.env` and `headless/.env` using their respective examples, preserving the application key and GraphQL token.
+
+Open [the showcase](https://saggar-yard-craft-6.ddev.site). DDEV runs the headless development server and the built Inertia SSR worker automatically. The one-time headless restart above loads its newly generated API environment (and recovers a daemon started before dependencies existed). The first build supplies the SSR bundle; subsequent root builds restart that managed worker. Run `ddev npm run dev` for Twig/Blade/Inertia HMR; headless already has HMR. Remove a stale `public/hot` after an unclean Vite shutdown.
 
 ## What each approach demonstrates
 
@@ -78,4 +83,4 @@ Automated axe and keyboard/reflow checks support the accessibility review; they 
 
 [Showcase plan](docs/showcase-plan.md) records phase status. [CLAUDE.md](CLAUDE.md) contains project conventions and Craft beta API findings. Content is invented; third-party images retain their credited licenses. The museum site is a demo, not a real venue or booking service.
 
-Railway Hobby deployment preparation is documented in [the deployment guide](docs/railway-deployment.md), including the production image, persistent storage, readiness, local restart checks and serverless cost assumptions. No Railway deployment has been performed.
+The showcase runs on Railway Hobby. The [deployment guide](docs/railway-deployment.md) documents the production image, persistent storage, readiness, CDN rules and sleep/wake checks.

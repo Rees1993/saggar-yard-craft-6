@@ -24,7 +24,7 @@ class ImageLibrary
 {
     private const API = 'https://commons.wikimedia.org/w/api.php';
 
-    private const USER_AGENT = 'KilnHouseShowcase/0.1 (Craft CMS 6 demo seeder)';
+    private const USER_AGENT = 'SaggarYardShowcase/0.1 (Craft CMS 6 demo seeder)';
 
     private const LICENCES = '/^(CC0|Public domain|PD|CC BY(-SA)? \d(\.\d)?( [a-z]+)?)$/i';
 

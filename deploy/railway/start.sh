@@ -5,9 +5,14 @@ cd /app
 : "${APP_URL:?Set APP_URL.}"
 : "${HEADLESS_URL:?Set HEADLESS_URL.}"
 export CRAFT_LICENSE_KEY_PATH="${CRAFT_LICENSE_KEY_PATH:-/app/storage/license.key}"
-export APP_HOST HEADLESS_HOST
+export APP_HOST HEADLESS_HOST HEADLESS_SCHEME SHOWCASE_PHP_HTTPS
 APP_HOST=$(php -r 'echo parse_url(getenv("APP_URL"), PHP_URL_HOST);')
 HEADLESS_HOST=$(php -r 'echo parse_url(getenv("HEADLESS_URL"), PHP_URL_HOST);')
+HEADLESS_SCHEME=$(php -r 'echo parse_url(getenv("HEADLESS_URL"), PHP_URL_SCHEME);')
+SHOWCASE_PHP_HTTPS=off
+if [[ $APP_URL == https://* ]]; then
+    SHOWCASE_PHP_HTTPS=on
+fi
 # Railway mounts an empty persistent volume over storage on the first boot.
 mkdir -p storage/app/public storage/app/private storage/framework/cache/data \
     storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \

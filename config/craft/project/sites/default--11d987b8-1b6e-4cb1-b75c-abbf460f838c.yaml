@@ -2,7 +2,7 @@ baseUrl: $PRIMARY_SITE_URL
 handle: default
 hasUrls: true
 language: en-GB
-name: 'The Kiln House'
+name: 'The Saggar Yard'
 primary: true
-siteGroup: a22847b1-8f04-401f-a87e-48e9d93ee1ae # The Kiln House
+siteGroup: a22847b1-8f04-401f-a87e-48e9d93ee1ae # The Saggar Yard
 sortOrder: 1

@@ -13,7 +13,7 @@ const summarize = (values) => {
     return { median: +ordered[Math.floor(ordered.length / 2)].toFixed(4), min: +ordered[0].toFixed(4), max: +ordered.at(-1).toFixed(4) };
 };
 for (const renderer of names) {
-    const url = process.env[`AUDIT_${renderer.toUpperCase()}_URL`] ?? `https://${renderer}.my-craft-project.ddev.site`;
+    const url = process.env[`AUDIT_${renderer.toUpperCase()}_URL`] ?? `https://${renderer}.saggar-yard-craft-6.ddev.site`;
     const runs = [];
     for (let index = 0; index < samples; index++) {
         console.log(`Lighthouse ${renderer} ${index + 1}/${samples}`);

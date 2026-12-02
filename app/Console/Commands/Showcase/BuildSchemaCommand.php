@@ -32,7 +32,7 @@ use Illuminate\Console\Command;
 use RuntimeException;
 
 /**
- * Builds The Kiln House content model (volume, fields, entry types, sections) through
+ * Builds The Saggar Yard content model (volume, fields, entry types, sections) through
  * Craft's own services, so everything lands in project config (config/craft/project).
  *
  * Idempotent: anything that already exists (by handle) is left alone.
@@ -43,7 +43,7 @@ class BuildSchemaCommand extends Command
 {
     protected $signature = 'showcase:schema';
 
-    protected $description = 'Create The Kiln House content model (fields, entry types, sections, volume).';
+    protected $description = 'Create The Saggar Yard content model (fields, entry types, sections, volume).';
 
     /** @var array<string, FieldInterface> */
     private array $fields = [];

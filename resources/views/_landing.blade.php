@@ -11,6 +11,7 @@
     <main class="wrap flex max-w-6xl flex-col gap-8 py-16 md:py-24">
         <p class="text-eyebrow text-kiln uppercase">Craft CMS 6 · Laravel 13</p>
         <h1 class="font-serif text-display text-balance">{{ $name }}</h1>
+        <p class="font-serif text-lead">{{ $subtitle }}</p>
         <p class="text-lg text-muted">One Craft 6 site, one set of content, rendered four different ways. Pick a renderer, then use the switcher bar to flip any page between them.</p>
 
         <div class="grid gap-4 sm:grid-cols-2">

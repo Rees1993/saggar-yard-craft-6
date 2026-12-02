@@ -10,7 +10,7 @@ export const renderers: Renderer[] = [
     { key: 'headless', label: 'Headless', url: env.VITE_HEADLESS_URL, stack: 'GraphQL → TanStack Start (React SSR)' },
 ];
 
-export const showcaseName: string = env.VITE_SHOWCASE_NAME ?? 'Showcase';
+export const showcaseName: string = env.VITE_SHOWCASE_NAME ?? 'The Saggar Yard';
 
 export function showcaseFor(path: string): ShowcaseData {
     return { name: showcaseName, current: 'headless', path, renderers };

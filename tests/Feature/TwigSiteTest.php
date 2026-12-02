@@ -63,6 +63,18 @@ class TwigSiteTest extends TestCase
         ];
     }
 
+    public function test_homepage_has_the_museum_subtitle_in_the_hero_and_metadata(): void
+    {
+        $response = $this->page('/');
+        $document = $this->document($response);
+        $subtitle = 'A museum of ceramics and making';
+
+        $this->assertSame(200, $response->status());
+        $this->assertSame($subtitle, $document->evaluate('string((//section[@data-poster]//h1/following-sibling::div)[1]/p)'));
+        $this->assertSame($subtitle, $document->evaluate('string(//meta[@name="description"]/@content)'));
+        $this->assertSame('The Saggar Yard', $document->evaluate('string(//meta[@property="og:site_name"]/@content)'));
+    }
+
     public function test_returns_a_useful_404_for_missing_and_private_template_paths(): void
     {
         foreach (['/this-page-does-not-exist', '/_twig/_partials/card', '/_twig/entries/home'] as $path) {
@@ -112,8 +124,8 @@ class TwigSiteTest extends TestCase
     {
         $document = $this->document($this->page('/exhibitions/fire-and-form'));
 
-        $this->assertSame('Fire & Form · The Kiln House', $document->evaluate('string(//title)'));
-        $this->assertSame('https://twig.my-craft-project.ddev.site/exhibitions/fire-and-form', $document->evaluate('string(//link[@rel="canonical"]/@href)'));
+        $this->assertSame('Fire & Form · The Saggar Yard', $document->evaluate('string(//title)'));
+        $this->assertSame('https://twig.saggar-yard-craft-6.ddev.site/exhibitions/fire-and-form', $document->evaluate('string(//link[@rel="canonical"]/@href)'));
         $this->assertNotSame('', $document->evaluate('string(//meta[@name="description"]/@content)'));
         $this->assertNotSame('', $document->evaluate('string(//meta[@property="og:image"]/@content)'));
         $this->assertStringContainsString('Meet the makers', $document->evaluate('string(//main)'));
@@ -249,7 +261,7 @@ class TwigSiteTest extends TestCase
 
     private function page(string $path): Response
     {
-        return Http::withHeaders(['Host' => 'twig.my-craft-project.ddev.site'])
+        return Http::withHeaders(['Host' => 'twig.saggar-yard-craft-6.ddev.site'])
             ->timeout(30)
             ->get(self::baseUrl().$path);
     }

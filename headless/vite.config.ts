@@ -6,14 +6,14 @@ import { nitro } from 'nitro/vite';
 import { fileURLToPath, URL } from 'node:url';
 
 // Runs inside DDEV as the `headless` web_extra_daemon; nginx proxies
-// https://headless.my-craft-project.ddev.site → 127.0.0.1:3000 (.ddev/nginx_full/headless.conf).
+// https://headless.saggar-yard-craft-6.ddev.site → 127.0.0.1:3000 (.ddev/nginx_full/headless.conf).
 export default defineConfig({
     server: {
         host: '0.0.0.0',
         port: 3000,
         strictPort: true,
         allowedHosts: ['.ddev.site'],
-        ws: { protocol: 'wss', host: 'headless.my-craft-project.ddev.site', clientPort: 443 },
+        ws: { protocol: 'wss', host: 'headless.saggar-yard-craft-6.ddev.site', clientPort: 443 },
         // Shared code lives outside this package. Allow only those folders (not the whole repo).
         fs: {
             allow: [

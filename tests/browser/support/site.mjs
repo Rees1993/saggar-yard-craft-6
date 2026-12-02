@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { expect } from '@playwright/test';
 
 export const renderers = ['twig', 'blade', 'inertia', 'headless'];
-export const origin = renderer => process.env[`${renderer.toUpperCase()}_URL`] || `https://${renderer}.my-craft-project.ddev.site`;
+export const origin = renderer => process.env[`${renderer.toUpperCase()}_URL`] || `https://${renderer}.saggar-yard-craft-6.ddev.site`;
 
 export function publicRoutes() {
     if (process.env.SHOWCASE_ROUTES) return process.env.SHOWCASE_ROUTES.split(',').map(path => path.trim());

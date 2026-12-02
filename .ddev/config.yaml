@@ -1,14 +1,14 @@
-name: my-craft-project
+name: saggar-yard-craft-6
 type: laravel
 docroot: public
 php_version: "8.5"
 webserver_type: nginx-fpm
 xdebug_enabled: false
 additional_hostnames:
-    - twig.my-craft-project
-    - blade.my-craft-project
-    - inertia.my-craft-project
-    - headless.my-craft-project
+    - twig.saggar-yard-craft-6
+    - blade.saggar-yard-craft-6
+    - inertia.saggar-yard-craft-6
+    - headless.saggar-yard-craft-6
 additional_fqdns: []
 database:
     type: postgres

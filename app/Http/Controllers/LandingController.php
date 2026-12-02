@@ -12,6 +12,7 @@ class LandingController
     {
         return view('_landing', [
             'name' => config('showcase.name'),
+            'subtitle' => config('showcase.subtitle'),
             'renderers' => Showcase::renderers(),
             'metrics' => ShowcaseMetrics::load(base_path('docs/phase6-metrics.json'), array_keys(Showcase::renderers())),
         ]);

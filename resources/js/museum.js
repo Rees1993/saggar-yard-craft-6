@@ -40,14 +40,3 @@ if (maps.length) {
     }, { rootMargin: '300px' });
     maps.forEach((map) => observer.observe(map.parentElement));
 }
-
-// Move the poster without hiding the heading or the hero image.
-const poster = document.querySelector('[data-poster]');
-if (poster && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const entrance = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        poster.setAttribute('data-motion', '');
-        entrance.disconnect();
-    }, { threshold: 0.1 });
-    entrance.observe(poster);
-}

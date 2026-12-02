@@ -2,7 +2,7 @@ isPublic: false
 name: 'Headless (read-only)'
 scope:
   - 'settings.sites:read'
-  - 'sites.11d987b8-1b6e-4cb1-b75c-abbf460f838c:read' # The Kiln House
+  - 'sites.11d987b8-1b6e-4cb1-b75c-abbf460f838c:read' # The Saggar Yard
   - 'elements.drafts:read'
   - 'elements.revisions:read'
   - 'elements.inactive:read'

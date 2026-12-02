@@ -273,7 +273,7 @@ async function keyboard(renderer, base) {
 }
 try {
     for (const renderer of names) {
-        const base = process.env[`AUDIT_${renderer.toUpperCase()}_URL`] ?? `https://${renderer}.my-craft-project.ddev.site`;
+        const base = process.env[`AUDIT_${renderer.toUpperCase()}_URL`] ?? `https://${renderer}.saggar-yard-craft-6.ddev.site`;
         console.log(`Auditing ${renderer}: ${base}`);
         if (sections.includes('performance')) try {
             // One unreported warm-up isolates browser delivery from first-time CMS transforms.

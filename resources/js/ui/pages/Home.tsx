@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
 import { Arrow } from '@ui/Arrow';
 import { Builder } from '@ui/Builder';
 import { Button, TextLink } from '@ui/Editorial';
@@ -7,24 +6,14 @@ import type { HomePageData } from '@ui/site-types';
 import type { SiteLayoutComponent, SiteLinkComponent } from '../site-types';
 
 export function HomeContent({ page, Layout, Link }: { page: HomePageData; Layout: SiteLayoutComponent; Link: SiteLinkComponent }) {
-    const poster = useRef<HTMLElement>(null);
-    const [motion, setMotion] = useState(false);
-    useEffect(() => {
-        if (!poster.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) { setMotion(true); observer.disconnect(); }
-        }, { threshold: .1 });
-        observer.observe(poster.current);
-        return () => observer.disconnect();
-    }, []);
     const words = page.words;
     const zoom = 'size-full object-cover motion-safe:transition-transform motion-safe:duration-600 motion-safe:ease-soft motion-safe:group-hover:scale-103';
     return <Layout page={page}>
-        <section ref={poster} className="group pt-12 pb-6 md:pt-16" data-poster="" data-motion={motion ? '' : undefined}>
+        <section className="pt-12 pb-6 md:pt-16" data-poster="">
             <div className="wrap">
                 {page.homeEyebrow && <p className="mb-8 max-w-[24ch] text-[0.6875rem] leading-[1.4] tracking-[0.06em] text-kiln uppercase md:mx-auto md:mb-10 md:max-w-none md:text-center md:text-eyebrow">{page.homeEyebrow}</p>}
-                <h1 className="mb-12 text-[17.9vw] leading-[0.88] font-[650] tracking-[-0.03em] text-nowrap uppercase group-data-[motion]:motion-safe:animate-poster-in md:mb-20 md:text-poster"><span className="block text-center">{words.length > 2 ? words.slice(0, -2).join(' ') : words.join(' ')}</span>{' '}<span className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.85em] md:mt-6 md:flex-nowrap md:justify-between md:gap-6 md:text-[0.67em]">{words.length > 2 && <span>{words[words.length - 2]}</span>}{page.image && <span className="relative order-3 mt-4 block h-37.5 w-full flex-none overflow-hidden md:order-none md:mt-0 md:h-[clamp(6.25rem,11vw,10.625rem)] md:w-auto md:flex-1" aria-hidden="true"><SiteImage image={page.image} eager sizes="(min-width: 768px) 35vw, calc(100vw - 2rem)" className="block size-full object-cover" /></span>}{words.length > 2 && <> <span>{words[words.length - 1]}</span></>}</span></h1>
-                <div className="max-w-150 md:mx-auto md:max-w-162.5"><p className="font-serif text-[1.75rem] leading-[1.2] tracking-[-0.035em] md:text-lead">{page.summary}</p><Button href={page.site.visitUrl} label="Plan your visit" Link={Link} className="mt-8" /></div>
+                <h1 className="mb-12 text-[17.9vw] leading-[0.88] font-[650] tracking-[-0.03em] text-nowrap uppercase md:mb-20 md:text-poster"><span className="block text-center">{words.length > 2 ? words.slice(0, -2).join(' ') : words.join(' ')}</span>{' '}<span className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.85em] md:mt-6 md:flex-nowrap md:justify-between md:gap-6 md:text-[0.67em]">{words.length > 2 && <span>{words[words.length - 2]}</span>}{page.image && <span className="relative order-3 mt-4 block h-37.5 w-full flex-none overflow-hidden md:order-none md:mt-0 md:h-[clamp(6.25rem,11vw,10.625rem)] md:w-auto md:flex-1" aria-hidden="true"><SiteImage image={page.image} eager sizes="(min-width: 768px) 35vw, calc(100vw - 2rem)" className="block size-full object-cover" /></span>}{words.length > 2 && <> <span>{words[words.length - 1]}</span></>}</span></h1>
+                <div className="max-w-150 md:mx-auto md:max-w-162.5"><p className="font-serif text-[1.75rem] leading-[1.2] tracking-[-0.035em] motion-safe:animate-poster-in md:text-lead">{page.summary}</p><Button href={page.site.visitUrl} label="Plan your visit" Link={Link} className="mt-8" /></div>
                 <div className="mt-12 flex items-end justify-between gap-4 text-xs md:mt-16 md:items-start md:gap-6 md:text-[0.8125rem]">{page.tagline && <span className="max-w-[16ch] md:max-w-none">{page.tagline}</span>}<a className="group inline-flex min-h-11 items-center gap-3 hover:underline md:gap-2" href="#exhibitions">Explore the galleries<Arrow direction="down" /></a></div>
             </div>
         </section>

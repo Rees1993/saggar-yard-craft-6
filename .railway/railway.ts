@@ -7,14 +7,22 @@ if (!domain || !/^[a-z0-9]+(?:[.-][a-z0-9]+)+$/i.test(domain)) {
 }
 
 export default defineRailway(() => {
-    const db = postgres('postgres');
+    const db = postgres('Postgres');
+    db.deploy = {
+        sleepApplication: true,
+        limitOverride: { containers: { cpu: 0.5, memoryBytes: 500_000_000 } },
+    };
     const storage = volume('showcase-storage', { sizeMB: 1024 });
     const web = service('showcase', {
         build: { builder: 'DOCKERFILE', dockerfilePath: 'Dockerfile' },
         preDeploy: 'bash deploy/railway/release.sh',
         healthcheck: '/up',
         healthcheckTimeout: 180,
-        deploy: { sleepApplication: true, preDeployTimeoutSeconds: 300 },
+        deploy: {
+            sleepApplication: true,
+            preDeployTimeoutSeconds: 300,
+            limitOverride: { containers: { cpu: 1, memoryBytes: 1_000_000_000 } },
+        },
         replicas: 1,
         domains: [{ domain, port: 8080 }, { domain: `*.${domain}`, port: 8080 }],
         volumeMounts: { '/app/storage': storage },
@@ -28,7 +36,7 @@ export default defineRailway(() => {
             BLADE_URL: `https://blade.${domain}`,
             INERTIA_URL: `https://inertia.${domain}`,
             HEADLESS_URL: `https://headless.${domain}`,
-            SHOWCASE_NAME: 'The Kiln House',
+            SHOWCASE_NAME: 'The Saggar Yard',
             DB_CONNECTION: 'pgsql',
             DB_URL: db.env.DATABASE_URL,
             LOG_CHANNEL: 'stderr',
@@ -43,7 +51,6 @@ export default defineRailway(() => {
             INERTIA_SSR_THROW_ON_ERROR: 'true',
             GRAPHQL_URL: 'http://127.0.0.1:8081/api',
             GRAPHQL_TOKEN: preserve(),
-            TRUSTED_PROXIES: '*',
             SHOWCASE_RUNTIME_CHECKS: 'true',
             SHOWCASE_HEALTHCHECK_HOST: 'healthcheck.railway.app',
         },

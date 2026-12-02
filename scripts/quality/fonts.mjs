@@ -16,7 +16,7 @@ try {
         page.on('console', (message) => {
             if (/preload|credentials|crossorigin/i.test(message.text())) warnings.push(message.text());
         });
-        const url = process.env[`AUDIT_${renderer.toUpperCase()}_URL`] ?? `https://${renderer}.my-craft-project.ddev.site`;
+        const url = process.env[`AUDIT_${renderer.toUpperCase()}_URL`] ?? `https://${renderer}.saggar-yard-craft-6.ddev.site`;
         const response = await page.goto(url, { waitUntil: 'load', timeout: 60000 });
         await page.evaluate(() => document.fonts.ready);
         // Chromium reports an unused-preload warning after the load event.

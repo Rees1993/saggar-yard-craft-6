@@ -13,7 +13,7 @@ use Illuminate\Console\Command;
 use RuntimeException;
 
 /**
- * Seeds The Kiln House demo content from database/seeders/showcase/content.php.
+ * Seeds The Saggar Yard demo content from database/seeders/showcase/content.php.
  *
  * Pass 1 creates every entry with its plain fields; pass 2 fills relations and
  * page-builder blocks (so entries can reference each other regardless of order).
@@ -23,7 +23,7 @@ class SeedContentCommand extends Command
 {
     protected $signature = 'showcase:seed {--fresh : Delete existing showcase entries and images first}';
 
-    protected $description = 'Seed The Kiln House demo content (entries, images, page builder blocks).';
+    protected $description = 'Seed The Saggar Yard demo content (entries, images, page builder blocks).';
 
     /** Seeded sections, in dependency order (topics/artists before the entries that relate to them). */
     private const SECTIONS = ['topics', 'artists', 'exhibitions', 'events', 'news', 'pages'];

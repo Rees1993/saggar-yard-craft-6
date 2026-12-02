@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Demo content for The Kiln House — a fictional museum of making in Stoke-on-Trent.
+ * Demo content for The Saggar Yard — a fictional museum of making in Stoke-on-Trent.
  * All copy is original. Images are fetched from Wikimedia Commons by the `img` search
  * queries (openly licensed, credited on each asset) — see App\Showcase\Seed\ImageLibrary.
  *
@@ -10,7 +10,6 @@
  *
  * Used by: ddev artisan showcase:seed
  */
-
 $d = fn (string $modify): string => now()->modify($modify)->format('Y-m-d');
 $dt = fn (string $modify, string $time): string => now()->modify($modify)->format('Y-m-d').' '.$time;
 
@@ -176,7 +175,7 @@ return [
         ['title' => 'Common Thread: what you told us', 'slug' => 'common-thread-what-you-told-us', 'img' => 'woven textile colourful', 'postDate' => '-4 weeks', 'topics' => ['topics:textiles'], 'related' => ['exhibitions:common-thread'],
             'summary' => 'More than 3,000 visitors left a thread on our community loom. Here\'s what they wove.',
             'body' => "The community loom at the heart of *Common Thread* is now a 14-metre length of cloth.\n\nIt will hang in the entrance hall from next month."],
-        ['title' => 'The Kiln House goes carbon-literate', 'slug' => 'carbon-literate', 'img' => 'solar panels roof historic building', 'postDate' => '-3 months', 'topics' => ['topics:craft-and-industry'], 'related' => [],
+        ['title' => 'The Saggar Yard goes carbon-literate', 'slug' => 'carbon-literate', 'img' => 'solar panels roof historic building', 'postDate' => '-3 months', 'topics' => ['topics:craft-and-industry'], 'related' => [],
             'summary' => 'Every member of staff has now completed carbon literacy training — here\'s what changes.',
             'body' => "From electric kilns on a green tariff to wood-fired firings only with certified fuel, we've published our full environmental plan.\n\nIt's a working document: tell us where we can do better."],
     ],
@@ -186,14 +185,14 @@ return [
         ['title' => 'About', 'slug' => 'about', 'parent' => null, 'img' => 'brick factory building courtyard',
             'summary' => 'A museum of making in a working pottery, in the heart of the Potteries.',
             'blocks' => [
-                ['textBlock', ['heading' => 'Who we are', 'body' => "The Kiln House is an independent museum of making, housed in a nineteenth-century potbank in Stoke-on-Trent.\n\nWe collect, show and — most importantly — **teach** the skills of making things by hand."]],
+                ['textBlock', ['heading' => 'Who we are', 'body' => "The Saggar Yard is an independent museum of making, housed in a nineteenth-century potbank in Stoke-on-Trent.\n\nWe collect, show and — most importantly — **teach** the skills of making things by hand."]],
                 ['relatedBlock', ['heading' => 'Find out more', 'relatedEntries' => ['pages:history', 'pages:the-building']]],
             ]],
         ['title' => 'Our History', 'slug' => 'history', 'parent' => 'about', 'img' => 'historic pottery factory',
             'summary' => 'From working potbank to museum: 180 years on one site.',
             'blocks' => [
                 ['textBlock', ['heading' => '1846 — 1964', 'body' => 'Built as a small earthenware works, the site made tableware for export until coal firing ended in 1964.']],
-                ['textBlock', ['heading' => '1964 — today', 'body' => 'Saved from demolition by a community trust in 1979, the buildings reopened as The Kiln House in 2012.']],
+                ['textBlock', ['heading' => '1964 — today', 'body' => 'Saved from demolition by a community trust in 1979, the buildings reopened as The Saggar Yard in 2012.']],
             ]],
         ['title' => 'The Building', 'slug' => 'the-building', 'parent' => 'about', 'img' => 'industrial heritage brick chimney',
             'summary' => 'A Grade II listed potbank with one of the last complete bottle ovens in the city.',
@@ -204,13 +203,13 @@ return [
             'summary' => 'Opening times, getting here and accessibility.',
             'blocks' => [
                 ['hoursBlock', ['heading' => 'Opening hours', 'openingHours' => [['days' => 'Tuesday – Sunday', 'hours' => '10:00 – 17:00'], ['days' => 'Thursday lates', 'hours' => '10:00 – 21:00'], ['days' => 'Monday', 'hours' => 'Closed (except bank holidays)']]]],
-                ['mapBlock', ['locationName' => 'The Kiln House, Saggar Lane, Stoke-on-Trent', 'latitude' => 53.0027, 'longitude' => -2.1794]],
+                ['mapBlock', ['locationName' => 'The Saggar Yard, Saggar Lane, Stoke-on-Trent', 'latitude' => 53.0027, 'longitude' => -2.1794]],
                 ['textBlock', ['heading' => 'Accessibility', 'body' => "Step-free access to all galleries except the inside of the bottle oven, which we show in full on a live camera in the courtyard.\n\nQuiet hours run every Sunday from 10:00 to 11:00."]],
             ]],
         ['title' => 'Contact', 'slug' => 'contact', 'parent' => null, 'img' => 'museum reception desk',
             'summary' => 'Questions, lending enquiries and group bookings.',
             'blocks' => [
-                ['textBlock', ['heading' => 'Get in touch', 'body' => 'Use the form below or email **hello@thekilnhouse.example**. We aim to reply within two working days.']],
+                ['textBlock', ['heading' => 'Get in touch', 'body' => 'Use the form below or email **hello@thesaggaryard.example**. We aim to reply within two working days.']],
             ]],
         ['title' => 'Support Us', 'slug' => 'support-us', 'parent' => null, 'img' => 'pottery workshop community',
             'summary' => 'Membership, donations and volunteering.',
@@ -222,14 +221,14 @@ return [
     'home' => [
         'img' => 'pottery studio shelves bisque',
         'heading' => 'A museum of making.',
-        'eyebrow' => 'The Kiln House · Stoke-on-Trent · Since 1846',
+        'eyebrow' => 'The Saggar Yard · Stoke-on-Trent · Since 1846',
         'tagline' => 'Clay, glass, wood & human hands.',
         'intro' => 'Clay, glass and wood. Three ways to see the work of human hands.',
         'visitImg' => 'bottle kiln gladstone pottery',
-        'summary' => 'A museum of making in the heart of the Potteries. See it made, learn to make it, take it home.',
+        'summary' => config('showcase.subtitle'),
         'featured' => ['exhibitions:fire-and-form', 'exhibitions:liquid-light', 'exhibitions:the-mended-chair'],
         'blocks' => [
-            ['textBlock', ['heading' => 'Made by hand, since 1846', 'body' => 'The Kiln House is a working potbank turned museum. Our galleries, studios and bottle oven are open six days a week — and entry to the permanent collection is always free.']],
+            ['textBlock', ['heading' => 'Made by hand, since 1846', 'body' => 'The Saggar Yard is a working potbank turned museum. Our galleries, studios and bottle oven are open six days a week — and entry to the permanent collection is always free.']],
             ['relatedBlock', ['heading' => 'What\'s on', 'relatedEntries' => ['events:kiln-side-tour', 'events:hot-shop-late', 'events:family-clay-morning']]],
             ['quoteBlock', ['quote' => 'The best museum I\'ve been to where they let you get your hands dirty.', 'attribution' => 'Visitor book, 2026']],
             ['ctaBlock', ['heading' => 'Plan your visit', 'summary' => 'Open Tuesday to Sunday, 10:00–17:00. Late on Thursdays.', 'linkField' => ['type' => 'entry', 'ref' => 'pages:visit', 'label' => 'Visiting information']]],
@@ -237,9 +236,9 @@ return [
     ],
 
     'siteSettings' => [
-        'summary' => 'The Kiln House is a fictional museum created to showcase Craft CMS 6. All content is invented.',
+        'summary' => 'The Saggar Yard is a fictional museum created to showcase Craft CMS 6. All content is invented.',
         'admission' => 'Permanent collection: free entry.',
-        'contactEmail' => 'hello@thekilnhouse.example',
+        'contactEmail' => 'hello@thesaggaryard.example',
         'locationName' => 'Saggar Lane, Stoke-on-Trent',
         'latitude' => 53.0027,
         'longitude' => -2.1794,

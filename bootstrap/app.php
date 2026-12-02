@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CachePublicShowcasePages;
 use App\Support\BladeErrorPages;
 use App\Support\Showcase;
 use Illuminate\Foundation\Application;
@@ -14,6 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(CachePublicShowcasePages::class);
+
         // GraphQL is token-authenticated, so the /api alias (routes/web.php) skips CSRF like Craft's own endpoint.
         $middleware->preventRequestForgery(except: ['api']);
 

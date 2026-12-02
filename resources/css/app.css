@@ -70,13 +70,13 @@
     --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 
     --animate-enter: enter 400ms var(--ease-soft) both;
-    --animate-poster-in: poster-in 400ms ease-out both;
+    --animate-poster-in: poster-in 240ms var(--ease-soft) both;
 
     @keyframes enter {
         from { transform: translateY(0.5rem); }
     }
     @keyframes poster-in {
-        from { transform: translateY(0.5rem); }
+        from { transform: translateY(0.25rem); }
     }
 }
 

@@ -11,7 +11,7 @@ import { showcaseName, renderers } from './showcase';
 const home = renderers.find(r=>r.key==='headless')!.url;
 const primary = renderers.find(r=>r.key==='twig')!.url;
 const publicSections = ['exhibitions','events','news','artists','pages','topics'];
-const description = 'Exhibitions, workshops and stories from The Kiln House, a museum of making in Stoke-on-Trent.';
+const description = 'Exhibitions, workshops and stories from The Saggar Yard, a museum of ceramics and making in Stoke-on-Trent.';
 type Entry = NonNullable<PageQuery['entry']>;
 
 function site(settings: SettingsQuery['entry'], path: string): SiteData {

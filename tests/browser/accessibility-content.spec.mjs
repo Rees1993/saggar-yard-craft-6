@@ -71,7 +71,7 @@ for (const renderer of cases) {
         try {
             const staticPage = await fallback.newPage();
             await staticPage.goto(visit);
-            await expect(staticPage.getByText('The Kiln House, Saggar Lane, Stoke-on-Trent', { exact: true }).first()).toBeVisible();
+            await expect(staticPage.getByText('The Saggar Yard, Saggar Lane, Stoke-on-Trent', { exact: true }).first()).toBeVisible();
             await expect(staticPage.getByRole('link', { name: 'Get directions on OpenStreetMap' })).toBeVisible();
             await expect(staticPage.locator('[data-museum-map] iframe')).toHaveCount(0);
         } finally {

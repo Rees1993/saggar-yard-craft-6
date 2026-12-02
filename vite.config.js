@@ -34,7 +34,7 @@ export default defineConfig({
         strictPort: true,
         origin: ddevUrl ? `${ddevUrl}:5173` : undefined,
         // All renderer subdomains load assets from the one dev server.
-        cors: { origin: /^https?:\/\/([a-z0-9-]+\.)*my-craft-project\.ddev\.site(:\d+)?$/ },
+        cors: { origin: /^https?:\/\/([a-z0-9-]+\.)*saggar-yard-craft-6\.ddev\.site(:\d+)?$/ },
         allowedHosts: ['.ddev.site'],
         watch: {
             ignored: ['**/storage/framework/views/**', '**/headless/**'],

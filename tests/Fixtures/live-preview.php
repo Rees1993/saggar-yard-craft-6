@@ -13,19 +13,25 @@ use Illuminate\Support\Facades\Http;
 require __DIR__.'/../../vendor/autoload.php';
 $app = require __DIR__.'/../../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
-$entry = Entry::find()->section('pages')->slug('about')->one();
+$home = ($argv[1] ?? 'about') === 'home';
+$entry = $home ? Entry::find()->section('home')->one() : Entry::find()->section('pages')->slug('about')->one();
+$path = $home ? '' : $entry->uri;
 $marker = 'Preview regression '.bin2hex(random_bytes(8));
 $draft = null;
 $token = null;
 try {
-    $draft = app(Drafts::class)->createDraft($entry, name: 'Temporary preview regression', newAttributes: ['title' => $marker]);
+    $draft = app(Drafts::class)->createDraft($entry, name: 'Temporary preview regression', newAttributes: $home ? [] : ['title' => $marker]);
+    if ($home) {
+        $draft->setFieldValue('summary', $marker);
+        app(Elements::class)->saveElement($draft);
+    }
     $token = app(RouteTokens::class)->createPreviewToken(['/actions/preview/preview', [
         'elementType' => Entry::class, 'canonicalId' => $entry->id, 'siteId' => $entry->siteId, 'draftId' => $draft->draftId,
     ]]);
     $query = http_build_query(['token' => $token, 'x-craft-live-preview' => Crypt::encrypt('preview-regression')]);
     $results = [];
     foreach (['twig', 'blade', 'inertia', 'headless'] as $renderer) {
-        $url = Showcase::url($renderer, $entry->uri);
+        $url = Showcase::url($renderer, $path);
         $preview = Http::withoutVerifying()->timeout(40)->get($url.'?'.$query);
         $ordinary = Http::withoutVerifying()->timeout(40)->get($url);
         $invalid = Http::withoutVerifying()->timeout(40)->get($url.'?token='.str_repeat('x', 32));
@@ -33,13 +39,17 @@ try {
             'status' => $preview->status(), 'draft' => str_contains($preview->body(), $marker),
             'ordinaryStatus' => $ordinary->status(), 'ordinaryDraft' => str_contains($ordinary->body(), $marker),
             'invalidDraft' => str_contains($invalid->body(), $marker),
-            'canonical' => str_contains($preview->body(), Showcase::url('twig', $entry->uri)),
+            'canonical' => str_contains($preview->body(), Showcase::url('twig', $path)),
         ];
     }
     $cp = Http::withoutVerifying()->withoutRedirecting()->get(Showcase::url('twig', 'admin').'?'.$query);
     $results['cp'] = ['status' => $cp->status(), 'draft' => str_contains($cp->body(), $marker)];
-    $draft->title = $marker.' updated';
-    $draft->slug = 'preview-regression-'.bin2hex(random_bytes(6));
+    if ($home) {
+        $draft->setFieldValue('summary', $marker.' updated');
+    } else {
+        $draft->title = $marker.' updated';
+        $draft->slug = 'preview-regression-'.bin2hex(random_bytes(6));
+    }
     app(Elements::class)->saveElement($draft);
     $draftTargets = array_values($draft->getPreviewTargets());
     foreach (['twig', 'blade', 'inertia', 'headless'] as $index => $renderer) {
