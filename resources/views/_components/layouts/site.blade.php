@@ -18,6 +18,7 @@
     <meta name="theme-color" content="#f6f0e6">
     <link rel="icon" href="/favicon.ico">
     <link rel="preload" href="{{ Vite::asset('node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="{{ Vite::asset('node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
     @vite(['resources/css/app.css', 'resources/js/museum.js'])
     @craftHead
 </head>

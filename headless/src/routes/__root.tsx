@@ -5,6 +5,7 @@ import { HeadContent, Outlet, Scripts, createRootRoute, useRouter } from '@tanst
 import type { BasePageData } from '@ui/site-types';
 import appCss from '../../../resources/css/app.css?url';
 import interTightFont from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import playfairFont from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
 import { Missing, Unavailable } from '../ErrorPage';
 import { missingHead, unavailableHead } from '../page-head';
 import { showcaseName } from '../showcase';
@@ -15,7 +16,7 @@ export const Route = createRootRoute({
         const error = matches.find(match=>match.error)?.error;
         const missing = missingHead(error);
         const head = error && !missing.meta.length ? {...unavailableHead(showcaseName,500),links:[]} : missing;
-        return {meta:[{charSet:'utf-8'},{name:'viewport',content:'width=device-width, initial-scale=1'},...(head.meta??[])],links:[{rel:'preload',href:interTightFont,as:'font',type:'font/woff2',crossOrigin:'anonymous'},{rel:'stylesheet',href:appCss},...(head.links??[])]};
+        return {meta:[{charSet:'utf-8'},{name:'viewport',content:'width=device-width, initial-scale=1'},...(head.meta??[])],links:[{rel:'preload',href:interTightFont,as:'font',type:'font/woff2',crossOrigin:'anonymous'},{rel:'preload',href:playfairFont,as:'font',type:'font/woff2',crossOrigin:'anonymous'},{rel:'stylesheet',href:appCss},...(head.links??[])]};
     },
     shellComponent: RootDocument,
     component: Outlet,

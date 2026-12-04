@@ -4,7 +4,6 @@
   "evidence": "local-lighthouse-lab",
   "mode": "built",
   "samples": 3,
-  "fullReports": "/var/folders/b5/7c44d2q94cg34wqsn6m9krdw0000gn/T/showcase-lighthouse-yq0btN",
   "renderers": {
     "twig": {
       "url": "https://twig.my-craft-project.ddev.site",

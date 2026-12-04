@@ -29,7 +29,7 @@ Craft 6 is a **Laravel package**, not a standalone app. This repo is a stock Lar
 ## Showcase renderers (Phase 0 in place, reviewed 2026-11-12)
 | Host (`*.saggar-yard-craft-6.ddev.site`) | Served by | Code |
 |---|---|---|
-| root | Landing page at `/`; every other non-reserved path 301s to the Twig host | `LandingController`, `resources/views/_landing.blade.php` |
+| root | Public paths redirect to Twig with a 301. Craft admin, API and assets stay on the root host. | `routes/web.php` |
 | `twig.` | Craft's own site routing, and **the primary site** (`baseUrl: $PRIMARY_SITE_URL`) | `resources/views/index.twig`, `resources/views/_twig/**`, `resources/views/errors/_<code>.twig` |
 | `blade.` | `Route::domain` group in `routes/web.php`, rendered via `pageTemplate()` | `app/Http/Controllers/Blade/*`, `resources/views/_blade/**`, components in `resources/views/_components/**` |
 | `inertia.` | `Route::domain` group + our `App\Http\Middleware\HandleInertiaRequests` | `app/Http/Controllers/Inertia/*`, root view `resources/views/_inertia/app.blade.php`, pages `resources/js/inertia/pages/` |
@@ -117,8 +117,8 @@ Craft 6 is a **Laravel package**, not a standalone app. This repo is a stock Lar
 - Beta preview gotchas: explicitly scope PHP URI queries to the current site and GraphQL Page to the configured single-site handle `default` (new drafts otherwise 404). Non-Twig targets use the canonical URI so renamed draft slugs still query their source. Existing/new/unpublished/renamed draft regression details: `docs/headless-renderer.md`.
 - `CollectionLoan` is the small native Eloquent-element demo, registered in `AppServiceProvider`; apply its Laravel migration with `ddev artisan migrate`. Craft supplies its CP editor/index and model synchronization. It is separate from contact, has no public route/API and inserts no example rows. See `docs/eloquent-element.md`.
 - Browser checks use installed Chrome and discover live routes: `npm run test:browser` / `test:parity` on host Node. Exact exclusions and artifact locations: `tests/browser/README.md`. Artifacts are ignored; no automatic baseline approval.
-- `resources/css/fonts.css` retains Inter Tight + Playfair. Native Vite asset URLs and TanStack head links preload the critical Inter Tight face; keep those preload paths aligned when changing the font files.
-- Quality scripts and committed local-lab reports live under `scripts/quality/` and `docs/phase6-*`. Run measurements serially with built assets and the production headless worker, then restore the managed headless dev daemon. Built checks inspect loaded resource URLs, not script tags/HTML alone (TanStack can import its dev client indirectly). The root landing accepts only complete, successful built reports through `ShowcaseMetrics`; audit timing is not field CWV or proof of WCAG conformance. README has the full workflow.
+- `resources/css/fonts.css` retains Inter Tight + Playfair. Native Vite asset URLs and TanStack head links preload the Inter Tight and Playfair Display faces; keep those preload paths aligned when changing the font files.
+- Quality scripts and committed local-lab reports live under `scripts/quality/` and `docs/phase6-*`. Run measurements serially with built assets and the production headless worker, then restore the managed headless dev daemon. Built checks inspect loaded resource URLs, not script tags/HTML alone (TanStack can import its dev client indirectly). Audit timing is not field CWV or proof of WCAG conformance. README has the full workflow.
 
 ## Railway deployment (Phase 7)
 - Current IaC, production image, edge rules and hosted sleep/wake checks: `docs/railway-deployment.md`. One Serverless web service contains all four renderers and Postgres uses Serverless too. Preserve mounted storage and stable keys. Deployments require explicit user approval.

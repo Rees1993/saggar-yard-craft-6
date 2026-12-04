@@ -1,6 +1,6 @@
 # Railway Hobby preparation
 
-[The Saggar Yard](https://saggaryard.com) is running on Railway with Serverless enabled and a `/up` health check. Railway manages DNS for `saggaryard.com` and `*.saggaryard.com`. PostgreSQL 18 has its own persistent volume and no public TCP proxy. The app's `DB_URL` references `Postgres.DATABASE_URL` over Railway's private network. The Craft dump was restored over a private tunnel and verified at 300 elements and 63 asset records. `APP_KEY` and `GRAPHQL_TOKEN` are sealed. The 1 GB `showcase-storage` volume is mounted at `/app/storage`. The first deployment used a source snapshot from the local checkout. After the mount became available, the media archive was uploaded, verified and extracted, and Craft issued a fresh Solo key on the volume. [Railway project](https://railway.com/project/35707a19-e955-4072-9b41-7baab360ef1d)
+[The Saggar Yard](https://saggaryard.com) is running on Railway with Serverless enabled and a `/up` health check. Railway manages DNS for `saggaryard.com` and `*.saggaryard.com`. PostgreSQL 18 has its own persistent volume and no public TCP proxy. The app's `DB_URL` references `Postgres.DATABASE_URL` over Railway's private network. The Craft dump was restored over a private tunnel and verified at 300 elements and 63 asset records. `APP_KEY` and `GRAPHQL_TOKEN` are sealed. The 1 GB `showcase-storage` volume is mounted at `/app/storage`. The first deployment used a source snapshot from the local checkout. After the mount became available, the media archive was uploaded, verified and extracted, and Craft issued a fresh Solo key on the volume.
 
 ### Proxy trust before rollout
 
@@ -16,7 +16,7 @@ The base domain and one wildcard are the web service's **two custom domains**, w
 
 | Host | Renderer |
 | --- | --- |
-| `museum.example.com` | Landing, Craft control panel, public media, GraphQL |
+| `museum.example.com` | Public requests redirect to Twig. Craft control panel, public media and GraphQL are served here. |
 | `twig.museum.example.com` | Native Twig |
 | `blade.museum.example.com` | Native Blade |
 | `inertia.museum.example.com` | Inertia + React SSR |
@@ -26,7 +26,7 @@ Use Railway's exact CNAME/TXT/ACME records for the base and wildcard domains. DN
 
 ## Public page CDN caching
 
-The origin opts anonymous Twig and Blade HTML into a 15-minute shared cache with `public, max-age=0, s-maxage=900`. It excludes query strings, cookies, authorization, Craft preview/token headers, search, contact, Craft admin/actions, GraphQL, and health checks. HTML from Inertia, TanStack, and the landing page does not opt in.
+The origin opts anonymous Twig and Blade HTML into a 15-minute shared cache with `public, max-age=0, s-maxage=900`. It excludes query strings, cookies, authorization, Craft preview/token headers, search, contact, Craft admin/actions, GraphQL, and health checks. HTML from Inertia and TanStack does not opt in.
 
 Before enabling the CDN, append [the bypass rule](../deploy/railway/cdn-bypass-rule.json) to the existing Edge Rules in the Railway dashboard. Retain the unknown-host and scanner rules and adapt the two hostnames when using a different domain. The rule bypasses cache lookup for Craft token headers and cookies even when the anonymous URL is already cached. It also bypasses the CDN for all other hosts. Then enable CDN caching in **Auto** mode. Railway automatically bypasses requests with Authorization and includes the full query string in its cache key, so ordinary tokenized Live Preview URLs use a separate key and keep their origin `no-store` policy.
 

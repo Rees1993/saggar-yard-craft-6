@@ -2,10 +2,10 @@
 
 use App\Http\Controllers\Blade\PageController as BladePageController;
 use App\Http\Controllers\Inertia\PageController as InertiaPageController;
-use App\Http\Controllers\LandingController;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Support\Showcase;
 use CraftCms\Cms\Http\Controllers\Gql\ApiController as GqlApiController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Route;
 | blade.*     → domain group below, Blade views rendered through Craft's page lifecycle.
 | inertia.*   → domain group below, Inertia + React.
 | headless.*  → TanStack Start (Node), proxied by DDEV nginx; reads /api.
-| (root)      → landing page; every other path redirects to the Twig renderer.
+| (root)      → public paths redirect to the Twig renderer.
 |
 | Precedence: Laravel 13 matches domain routes before non-domain routes, and Craft's
 | site route is registered with ->fallback(), so these groups win on their hosts.
@@ -38,8 +38,12 @@ Route::domain(Showcase::host('landing'))
     ->withLazySession()
     ->name('showcase.landing.')
     ->group(function () {
-        Route::get('/', LandingController::class)->name('home');
-        Route::get('{path}', fn (string $path) => redirect()->away(Showcase::url('twig', $path), 301))
+        Route::get('{path?}', function (Request $request, string $path = '') {
+            $url = Showcase::url('twig', $path);
+            $query = $request->getQueryString();
+
+            return redirect()->away($query === null ? $url : $url.'?'.$query, 301);
+        })
             ->where('path', Showcase::reservedPaths())
             ->name('redirect');
     });

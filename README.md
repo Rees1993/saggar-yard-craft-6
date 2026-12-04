@@ -1,6 +1,8 @@
 # The Saggar Yard · Craft 6 showcase
 
-A museum of ceramics and making. The fictional site shares one Craft content model across Twig, Blade, Inertia/React and TanStack Start/GraphQL. The renderer bar switches the same path and search query between hosts. The lockfiles pin the Craft 6 beta and the renderer versions used here. Deployment is Phase 7.
+A museum of ceramics and making. The fictional site shares one Craft content model across Twig, Blade, Inertia/React and TanStack Start/GraphQL. The renderer bar switches the same path and search query between hosts. The lockfiles pin the Craft 6 beta and the renderer versions used here.
+
+**[Open the live showcase](https://saggaryard.com/)** or open the same exhibition in [Twig](https://twig.saggaryard.com/exhibitions/liquid-light), [Blade](https://blade.saggaryard.com/exhibitions/liquid-light), [Inertia](https://inertia.saggaryard.com/exhibitions/liquid-light) or [TanStack Start](https://headless.saggaryard.com/exhibitions/liquid-light). Use the bar at the top of each page to switch renderers.
 
 ## Run locally
 
@@ -20,6 +22,7 @@ For a fresh database, copy `.env.example` to `.env` if needed, generate the app 
 ddev artisan craft:up
 ddev artisan migrate
 ddev artisan showcase:schema
+ddev artisan storage:link
 ddev artisan showcase:seed
 ddev artisan showcase:graphql
 ddev artisan showcase:preview-targets
@@ -29,9 +32,13 @@ ddev exec supervisorctl restart webextradaemons:headless
 
 `showcase:graphql` configures the private read-only schema and writes its token to the ignored `headless/.env`; never put this token in a `VITE_` variable. The schema command is idempotent. Seeding fills missing content; `--fresh` deliberately replaces seeded content and is unnecessary for normal use. Image downloads are cached locally; credits are shown on `/credits`.
 
+### Migrating an earlier local checkout
+
 For a database seeded for the Kiln House edition, set `APP_NAME` and `SHOWCASE_NAME` in `.env` and `VITE_SHOWCASE_NAME` in `headless/.env` to `The Saggar Yard`. Apply `ddev artisan craft:project-config:apply`, then run `ddev artisan db:seed --class=ShowcaseBrandSeeder` to update existing content in place. Restart the headless daemon to read the new name.
 
 When moving an existing DDEV checkout to the new project name, export the database first and import it into the renamed project. Update the hostnames in the existing ignored `.env` and `headless/.env` using their respective examples, preserving the application key and GraphQL token.
+
+### Development servers
 
 Open [the showcase](https://saggar-yard-craft-6.ddev.site). DDEV runs the headless development server and the built Inertia SSR worker automatically. The one-time headless restart above loads its newly generated API environment (and recovers a daemon started before dependencies existed). The first build supplies the SSR bundle; subsequent root builds restart that managed worker. Run `ddev npm run dev` for Twig/Blade/Inertia HMR; headless already has HMR. Remove a stale `public/hot` after an unclean Vite shutdown.
 
@@ -46,7 +53,7 @@ Open [the showcase](https://saggar-yard-craft-6.ddev.site). DDEV runs the headle
 
 Twig is the parity reference. Inertia and headless share presentational React components; all renderers use the same Tailwind tokens, images, typography and listing definitions. Native framework routing and URL APIs handle navigation; portable Markdown uses relative internal links. Headless keeps API credentials in server-only functions. No HTML rewriting or custom PHP query parser is required. Runtime details: [Inertia](docs/inertia-runtime.md), [headless](docs/headless-renderer.md).
 
-The root landing displays measured TTFB, HTML payload, LCP and CLS from the committed [lab report](docs/phase6-metrics.json). These are local synthetic results for built home pages under the documented throttle, not universal framework rankings or field Core Web Vitals. [Quality methodology and limitations](docs/phase6-quality.md) explain the timings, payload accounting and accessibility coverage.
+The main domain redirects to Twig. The committed [lab report](docs/phase6-metrics.json) records TTFB, HTML payload, LCP and CLS. These are local synthetic results for built home pages under the documented throttle, not universal framework rankings or field Core Web Vitals. [Quality methodology and limitations](docs/phase6-quality.md) explain the timings, payload accounting and accessibility coverage.
 
 ## Contact demo
 
@@ -81,6 +88,12 @@ Automated axe and keyboard/reflow checks support the accessibility review; they 
 
 ## Project notes
 
-[Showcase plan](docs/showcase-plan.md) records phase status. [CLAUDE.md](CLAUDE.md) contains project conventions and Craft beta API findings. Content is invented; third-party images retain their credited licenses. The museum site is a demo, not a real venue or booking service.
+[Showcase plan](docs/showcase-plan.md) records phase status. [CLAUDE.md](CLAUDE.md) contains project conventions and Craft beta API findings. The museum, its programme and its booking links are fictional.
 
 The showcase runs on Railway Hobby. The [deployment guide](docs/railway-deployment.md) documents the production image, persistent storage, readiness, CDN rules and sleep/wake checks.
+
+## Licence and media credits
+
+The [ISC licence](LICENSE.md) covers the showcase code, including the Craft starter files with their original copyright notice. Third-party dependencies retain their own licences.
+
+The photographs are credited individually on [the live credits page](https://twig.saggaryard.com/credits). The original film is by [Holger Ellgaard](https://commons.wikimedia.org/wiki/File:Kosta-Boda_vinglas%2C_2018.webm). The re-encoded film and its captioned and audio-described editions are distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

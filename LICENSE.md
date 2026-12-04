@@ -1,4 +1,5 @@
 Copyright (c) Pixel & Tonic, Inc.
+Copyright (c) 2026 Alex Rees
 
 Permission to use, copy, modify, and/or distribute this software for any
 purpose with or without fee is hereby granted.

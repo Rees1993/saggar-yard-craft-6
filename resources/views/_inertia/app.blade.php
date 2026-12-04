@@ -6,6 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="preload" href="{{ Vite::asset('node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="{{ Vite::asset('node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
     @viteReactRefresh
     @vite(['resources/css/app.css', 'resources/js/inertia/app.tsx'])
     <x-inertia::head>

@@ -99,7 +99,7 @@ class Showcase
     }
 
     /**
-     * Which renderer is serving this request (null for the landing page / control panel).
+     * Which renderer is serving this request (null for the apex host or control panel).
      */
     public static function current(?Request $request = null): ?string
     {

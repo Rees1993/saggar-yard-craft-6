@@ -27,7 +27,7 @@ Shared: Tailwind 4 design tokens + markup contract · React components (resource
 | `blade.…` | `Route::domain()` group in `routes/web.php`, plus its own catch-all so it never falls through to Twig | `Entries` facade / element queries in controllers |
 | `inertia.…` | `Route::domain()` group + its own `HandleInertiaRequests` middleware and root view (Craft's is CP-only) | Controllers → arrays/API resources → `Inertia::render()` |
 | `headless.…` | TanStack Start dev server as a DDEV `web_extra_daemons` process, exposed via `web_extra_exposed_ports` | GraphQL at `/api` (private read-only "Headless" schema + token) |
-| `saggar-yard-craft-6.ddev.site` | Landing page: what this is, links to all four, CP link | — |
+| `saggar-yard-craft-6.ddev.site` | Redirects public requests to Twig. Serves Craft admin, GraphQL and assets. | — |
 
 **Routing facts (verified in source):**
 - `ResolveSite` matches the request host to a site base URL and falls back to the primary site. One Craft site is enough; the Blade and Inertia hosts resolve to it.
