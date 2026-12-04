@@ -48,8 +48,7 @@ Railway health checks gate deployment; they are not a continuous uptime monitor.
 The project uses current Railway IaC in `.railway/railway.ts`; it deliberately does not use deprecated `railway.json` or `railway.toml`. Its SDK lives separately from app dependencies.
 
 ```sh
-npm ci --prefix .railway
-npm run check --prefix .railway
+(cd .railway && npm ci && npm run check)
 ```
 
 For a future **read-only plan**, after explicitly linking the intended Railway project/environment:
@@ -58,7 +57,7 @@ For a future **read-only plan**, after explicitly linking the intended Railway p
 SHOWCASE_DOMAIN=museum.example.com railway config plan
 ```
 
-`SHOWCASE_DOMAIN` is a public authoring value, without a scheme or path. It defines both domains and all public URLs. No project is linked in this checkout, so a live plan has not been generated. The offline check evaluates the authoring file and TypeScript; it does not validate remote limits, DNS or account state.
+`SHOWCASE_DOMAIN` is a public authoring value, without a scheme or path. It defines both domains and all public URLs. The Saggar Yard domain defaults to the existing storage volume’s region. When planning against another project with an existing volume, set `SHOWCASE_STORAGE_REGION` to that volume’s assigned region. Review any volume changes in the plan before applying. The offline check evaluates the authoring file and TypeScript. Use a linked plan to check production drift.
 
 A future apply/provision/deploy is a separate action. No automatic deploy workflow is installed. Attach the repo root or upload the root checkout to the `showcase` service; do not deploy only `headless/`. Public URLs are Docker build arguments, so rebuild after changing the domain. Keep one replica because the volume belongs to this one service.
 

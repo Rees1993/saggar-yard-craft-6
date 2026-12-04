@@ -12,7 +12,11 @@ export default defineRailway(() => {
         sleepApplication: true,
         limitOverride: { containers: { cpu: 0.5, memoryBytes: 500_000_000 } },
     };
-    const storage = volume('showcase-storage', { sizeMB: 1024 });
+    const storage = volume('showcase-storage', {
+        sizeMB: 1024,
+        // Keep the existing volume in its assigned region when planning against production.
+        region: process.env.SHOWCASE_STORAGE_REGION ?? (domain === 'saggaryard.com' ? 'europe-west4-drams3a' : undefined),
+    });
     const web = service('showcase', {
         build: { builder: 'DOCKERFILE', dockerfilePath: 'Dockerfile' },
         preDeploy: 'bash deploy/railway/release.sh',
