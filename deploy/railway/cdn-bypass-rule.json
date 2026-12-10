@@ -1,6 +1,5 @@
 {
-  "description": "Bypass CDN outside public Twig and Blade requests",
-  "priority": 30,
+  "description": "Bypass CDN outside public pages, renderer build assets and public WebP images",
   "enabled": true,
   "if": {
     "or": [
@@ -8,16 +7,88 @@
         "not": {
           "attr": "http.host",
           "op": "in",
-          "value": ["twig.saggaryard.com", "blade.saggaryard.com"]
+          "value": [
+            "twig.saggaryard.com",
+            "blade.saggaryard.com",
+            "inertia.saggaryard.com",
+            "headless.saggaryard.com",
+            "saggaryard.com"
+          ]
         }
       },
-      {"attr": "http.header", "key": "Cookie", "op": "matches", "value": "*"},
-      {"attr": "http.header", "key": "X-Craft-Token", "op": "matches", "value": "*"},
-      {"attr": "http.header", "key": "X-Craft-Preview-Token", "op": "matches", "value": "*"}
+      {
+        "and": [
+          {
+            "attr": "http.host",
+            "op": "eq",
+            "value": "inertia.saggaryard.com"
+          },
+          {
+            "not": {
+              "attr": "http.path",
+              "op": "matches",
+              "value": "/build/assets/*"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "attr": "http.host",
+            "op": "eq",
+            "value": "headless.saggaryard.com"
+          },
+          {
+            "not": {
+              "attr": "http.path",
+              "op": "matches",
+              "value": "/assets/*"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "attr": "http.host",
+            "op": "eq",
+            "value": "saggaryard.com"
+          },
+          {
+            "not": {
+              "attr": "http.path",
+              "op": "matches",
+              "value": "/storage/*.webp"
+            }
+          }
+        ]
+      },
+      {
+        "attr": "http.header",
+        "key": "Cookie",
+        "op": "matches",
+        "value": "*"
+      },
+      {
+        "attr": "http.header",
+        "key": "X-Craft-Token",
+        "op": "matches",
+        "value": "*"
+      },
+      {
+        "attr": "http.header",
+        "key": "X-Craft-Preview-Token",
+        "op": "matches",
+        "value": "*"
+      }
     ]
   },
+  "priority": 30,
   "then": {
     "action": "cache_override",
-    "params": {"bypass": true}
+    "params": {
+      "bypass": true
+    }
   }
 }

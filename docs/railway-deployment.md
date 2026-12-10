@@ -24,13 +24,15 @@ The base domain and one wildcard are the web service's **two custom domains**, w
 
 Use Railway's exact CNAME/TXT/ACME records for the base and wildcard domains. DNS-only records avoid needing a second wildcard certificate from a proxy/CDN. There is no need for four individual custom domains. The application still validates exact configured hosts.
 
-## Public page CDN caching
+## CDN caching
 
 The origin opts anonymous Twig and Blade HTML into a 15-minute shared cache with `public, max-age=0, s-maxage=900`. It excludes query strings, cookies, authorization, Craft preview/token headers, search, contact, Craft admin/actions, GraphQL, and health checks. HTML from Inertia and TanStack does not opt in.
 
-Before enabling the CDN, append [the bypass rule](../deploy/railway/cdn-bypass-rule.json) to the existing Edge Rules in the Railway dashboard. Retain the unknown-host and scanner rules and adapt the two hostnames when using a different domain. The rule bypasses cache lookup for Craft token headers and cookies even when the anonymous URL is already cached. It also bypasses the CDN for all other hosts. Then enable CDN caching in **Auto** mode. Railway automatically bypasses requests with Authorization and includes the full query string in its cache key, so ordinary tokenized Live Preview URLs use a separate key and keep their origin `no-store` policy.
+Before enabling the CDN, add or replace [the bypass rule](../deploy/railway/cdn-bypass-rule.json) in the Railway dashboard. Retain the unknown-host and scanner rules and adapt the hostnames when using a different domain. The rule bypasses cache lookup for requests with cookies or Craft token headers even when the anonymous URL is already cached. On Inertia and Headless it permits caching only under `/build/assets/*` and `/assets/*` respectively. Caddy sets a one-year immutable header on existing fingerprinted Inertia build files, and Nitro sets it on Headless build assets. Enable CDN caching in **Auto** mode. Railway bypasses requests with Authorization and includes the full query string in its cache key, so ordinary tokenized Live Preview URLs use a separate key and keep their origin `no-store` policy.
 
 Publishing in Craft takes effect at the origin immediately. A previously cached anonymous page can show its old content until its 15-minute TTL expires. Use **Settings → Edge → Purge HTML** (or `railway cdn purge html` for the linked `showcase` service) when a correction or unpublish needs to take effect immediately. This clears all cached HTML for the service. Live Preview goes to the origin and can show draft edits while the public copy is warm. [Railway CDN](https://docs.railway.com/networking/cdn) · [Railway Edge Rules](https://docs.railway.com/networking/edge-rules)
+
+The main domain serves Craft's public WebP images under `/storage/`. The bypass rule permits caching those URLs, and Caddy adds `public, max-age=0, s-maxage=300` to existing WebP files on that host. The edge can serve a replaced image for up to five minutes, and browsers revalidate their cached copy. To remove a cached image immediately, use **Purge All**, which clears both HTML and static files for the service.
 
 ## Files and readiness
 

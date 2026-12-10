@@ -5,10 +5,11 @@ cd /app
 : "${APP_URL:?Set APP_URL.}"
 : "${HEADLESS_URL:?Set HEADLESS_URL.}"
 export CRAFT_LICENSE_KEY_PATH="${CRAFT_LICENSE_KEY_PATH:-/app/storage/license.key}"
-export APP_HOST HEADLESS_HOST HEADLESS_SCHEME SHOWCASE_PHP_HTTPS
+export APP_HOST HEADLESS_HOST HEADLESS_SCHEME INERTIA_HOST SHOWCASE_PHP_HTTPS
 APP_HOST=$(php -r 'echo parse_url(getenv("APP_URL"), PHP_URL_HOST);')
 HEADLESS_HOST=$(php -r 'echo parse_url(getenv("HEADLESS_URL"), PHP_URL_HOST);')
 HEADLESS_SCHEME=$(php -r 'echo parse_url(getenv("HEADLESS_URL"), PHP_URL_SCHEME);')
+INERTIA_HOST=$(php -r 'echo parse_url(getenv("INERTIA_URL") ?: "", PHP_URL_HOST);')
 SHOWCASE_PHP_HTTPS=off
 if [[ $APP_URL == https://* ]]; then
     SHOWCASE_PHP_HTTPS=on

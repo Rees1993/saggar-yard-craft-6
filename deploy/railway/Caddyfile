@@ -12,6 +12,12 @@
     # Built modules/fonts are public and shared across the renderer subdomains.
     @publicAssets path /build/* /storage/* /vendor/* /cpresources/*
     header @publicAssets Access-Control-Allow-Origin "*"
+    @inertiaBuildAssets {
+        host {$INERTIA_HOST:inertia.invalid}
+        path_regexp ^/build/assets/[^/]+-[A-Za-z0-9_-]{8}\.[A-Za-z0-9]+$
+        file
+    }
+    header @inertiaBuildAssets Cache-Control "public, max-age=31536000, immutable"
     # Health always uses Laravel, including on the headless hostname.
     @health path /up
     handle @health {
@@ -29,6 +35,12 @@
         }
     }
     handle /storage/* {
+        @publicWebp {
+            host {$APP_HOST}
+            path_regexp ^/storage/.+\.webp$
+            file
+        }
+        header @publicWebp Cache-Control "public, max-age=0, s-maxage=300"
         file_server
     }
     handle {
